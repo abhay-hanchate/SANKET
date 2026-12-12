@@ -31,9 +31,13 @@ class RouteError(Exception):
 
 def graphhopper_route(origin: tuple[float, float], dest: tuple[float, float],
                       custom_model: dict | None = None, client: httpx.Client | None = None) -> dict:
-    """origin/dest are (lat, lon). Returns {distance_m, time_s, coordinates[[lon, lat], ...]}."""
+    """origin/dest are (lat, lon). Returns {distance_m, time_s, coordinates[[lon, lat], ...], instructions}.
+
+    S5.2: instructions keep only GraphHopper's language-neutral fields (sign, street_name, interval into
+    coordinates, distance, roundabout exit). GraphHopper 11.1 has no hi/mr translation, so the screen builds the
+    sentence itself in en/hi/mr; street names stay as written in OpenStreetMap."""
     body = {"points": [[origin[1], origin[0]], [dest[1], dest[0]]], "profile": "car",
-            "points_encoded": False, "instructions": False}
+            "points_encoded": False, "instructions": True}
     if custom_model:
         body["custom_model"] = custom_model
     c = client or httpx.Client(timeout=30.0)
@@ -45,7 +49,9 @@ def graphhopper_route(origin: tuple[float, float], dest: tuple[float, float],
         msg = r.json().get("message", "") if r.headers.get("content-type", "").startswith("application/json") else ""
         raise RouteError(f"GraphHopper HTTP {r.status_code}: {msg}"[:200])
     p = r.json()["paths"][0]
-    return {"distance_m": p["distance"], "time_s": p["time"] / 1000, "coordinates": p["points"]["coordinates"]}
+    return {"distance_m": p["distance"], "time_s": p["time"] / 1000, "coordinates": p["points"]["coordinates"],
+            "instructions": [{"sign": i["sign"], "street_name": i.get("street_name") or None, "distance_m": i["distance"],
+                              "interval": i["interval"], "exit_number": i.get("exit_number")} for i in p.get("instructions", [])]}
 
 
 def _hav_m(a: list[float], b: list[float]) -> float:
@@ -130,6 +136,7 @@ def ranges_for(origin: tuple[float, float], dests: dict[str, tuple[float, float]
                    "flood_avoided": avoided, "flood_not_avoided": not_avoided}
             if geometry:  # the driver map needs the line itself (S5.1)
                 out["coordinates"] = route["coordinates"]
+                out["instructions"] = route.get("instructions", [])
             return hid, out
         except RouteError as e:
             return hid, {"error": str(e), "range_min": None, "free_flow_min": None}

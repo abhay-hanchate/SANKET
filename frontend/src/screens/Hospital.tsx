@@ -140,7 +140,7 @@ function IncomingCard({ c, readyMin }: { c: Incoming; readyMin: number }) {
         {r ? (r[0] === r[1] ? t('incoming.etaOne', { a: r[0] }) : t('incoming.eta', { a: r[0], b: r[1] })) : t('incoming.etaUnknown')}
       </p>
       <p className="text-sm text-muted-foreground">
-        {t('incoming.basis')}{c.eta ? ` · ${t('incoming.updated', { time: time(c.eta.at) })}` : ''}
+        {c.eta?.basis === 'ambulance_position' && c.eta.position_at ? t('incoming.basisBy.ambulance_position', { time: time(c.eta.position_at) }) : t('incoming.basisBy.pickup_to_hospital')}{c.eta ? ` · ${t('incoming.updated', { time: time(c.eta.at) })}` : ''}
       </p>
       {c.team_ready ? (
         <div role="alert" className="rounded-md border-2 border-red-800 bg-red-50 p-3 text-red-950">

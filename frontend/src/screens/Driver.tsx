@@ -1,13 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { LngLatBounds, type GeoJSONSource, type Map as MlMap } from 'maplibre-gl'
-import { CircleCheck, CornerUpRight, Hourglass, HelpCircle, Wifi, WifiOff } from 'lucide-react'
+import { CircleCheck, CornerUpRight, Hourglass, HelpCircle, LocateFixed, LocateOff, Navigation, Wifi, WifiOff } from 'lucide-react'
 import { MumbaiMap } from '@/components/MumbaiMap'
 import { Button } from '@/components/ui/button'
 import { BASEMAP_SOURCES } from '@/lib/basemap'
 import { useScreenSources } from '@/lib/data-sources-context'
-import { DEST_SOURCE, ROUTE_SOURCE, fetchDrive, type Chip, type DriveView } from '@/lib/drive'
+import { DEST_SOURCE, ME_SOURCE, ROUTE_SOURCE, fetchDrive, type Chip, type DriveView } from '@/lib/drive'
+import { useGeolocation, type Fix, type GeoStatus } from '@/lib/geo'
+import { offRoute, progress, signKey, type Instruction } from '@/lib/progress'
 import { useLive } from '@/lib/handshake'
 import type { ScreenSource } from '@/lib/provenance'
 
@@ -15,6 +18,7 @@ const SOURCES: ScreenSource[] = [
   ...BASEMAP_SOURCES,
   { id: 'graphhopper', name: 'GraphHopper 11.1 routes on OpenStreetMap roads', kind: 'computed', url: 'https://www.graphhopper.com/open-source/', licence: 'Apache 2.0 (software); map data ODbL 1.0', usedForKey: 'dataSources.usedFor.routes' },
   { id: 'tomtom_flow', name: 'TomTom Traffic Flow API (flowSegmentData)', kind: 'live', url: 'https://developer.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data', usedForKey: 'dataSources.usedFor.traffic' },
+  { id: 'device_geolocation', name: 'This device’s location (browser Geolocation API)', kind: 'live', usedForKey: 'dataSources.usedFor.devicePosition' },
   { id: 'sanket_events', name: 'SANKET event log (this system’s database)', kind: 'live', usedForKey: 'dataSources.usedFor.handshake' },
 ]
 const STORE = 'sanket.driver.case'
@@ -23,6 +27,31 @@ const CHIP_STYLE: Record<Chip, string> = {
 }
 const CHIP_ICON = { confirmed: CircleCheck, waiting: Hourglass, rerouting: CornerUpRight, not_asked: HelpCircle }
 const ROUTE_COLOUR = '#0b5cad'
+const REFRESH_MS = 60_000   // fresh route + traffic from the live position, in step with the 60 s ETA heartbeat
+const REROUTE_MIN_MS = 15_000  // off the route: ask again, but not more often than this
+
+function drawMe(map: MlMap, fix: Fix | null) {
+  const data: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: fix
+    ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [fix.lon, fix.lat] } }] : [] }
+  const src = map.getSource<GeoJSONSource>(ME_SOURCE)
+  if (src) { src.setData(data); return }
+  map.addSource(ME_SOURCE, { type: 'geojson', data })
+  map.addLayer({ id: 'drive-me', type: 'circle', source: ME_SOURCE, paint: { 'circle-radius': 10, 'circle-color': '#15803d', 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } })
+}
+
+const LOC_STYLE: Record<GeoStatus, string> = { live: 'text-green-300', waiting: 'text-amber-300', denied: 'text-red-300', unavailable: 'text-red-300', unsupported: 'text-red-300' }
+
+function useDistance() {
+  const { t, i18n } = useTranslation()
+  return (m: number) => m < 1000
+    ? t('driver.m', { n: new Intl.NumberFormat(i18n.language).format(Math.round(m / 10) * 10) })
+    : t('driver.km', { n: new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(m / 1000) })
+}
+
+function turnText(t: TFunction, i: Instruction): string {
+  const action = t(signKey(i.sign) as 'driver.sign.other', { n: i.exit_number ?? '?' })
+  return i.street_name && i.sign !== 4 ? t('driver.onto', { action, street: i.street_name }) : action
+}
 
 function drawRoute(map: MlMap, v: DriveView | null) {
   const line: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: v?.route?.coordinates?.length
@@ -67,12 +96,32 @@ export default function Driver() {
   const mapRef = useRef<MlMap | null>(null)
   const viewRef = useRef<DriveView | null>(null)
 
+  const geo = useGeolocation(!!token)
+  const fixRef = useRef<Fix | null>(null)
+  const lastAsked = useRef(0)
+  const seq = useRef(0)
+  useEffect(() => { fixRef.current = geo.status === 'live' ? geo.fix : null }, [geo])
+
   const load = useCallback(() => {
     if (!token) return
-    fetchDrive(token, null).then((v) => { setView(v); setErr(false) }).catch((e: unknown) => { console.error(e); setErr(true) })
+    lastAsked.current = Date.now()
+    const n = ++seq.current  // only the newest answer counts: an older pickup-based answer must not replace a live one
+    fetchDrive(token, fixRef.current).then((v) => { if (n === seq.current) { setView(v); setErr(false) } }).catch((e: unknown) => { console.error(e); setErr(true) })
   }, [token])
   useEffect(load, [load])
   useEffect(() => { viewRef.current = view; if (mapRef.current) drawRoute(mapRef.current, view) }, [view])
+  const prog = useMemo(() => geo.status === 'live' && geo.fix && view?.route?.coordinates?.length
+    ? progress(geo.fix, view.route.coordinates, view.route.instructions ?? []) : null, [geo, view])
+  const isOff = !!prog && offRoute(prog.offM, geo.fix?.accuracy ?? null)
+  // first live fix, every REFRESH_MS, and when off the route: ask /drive again from the live position
+  const hadDeviceView = view?.origin?.basis === 'device'
+  useEffect(() => {
+    if (geo.status !== 'live') return
+    const since = Date.now() - lastAsked.current
+    if (!hadDeviceView || since >= REFRESH_MS || (isOff && since >= REROUTE_MIN_MS)) load()
+  }, [geo, hadDeviceView, isOff, load])
+  useEffect(() => { if (mapRef.current) drawMe(mapRef.current, fixRef.current) }, [geo])
+  const dist = useDistance()
   const live = useLive(token ? `/ws/case/${encodeURIComponent(token)}` : null, load)
 
   if (!token) return <TokenEntry onSet={(tk) => { localStorage.setItem(STORE, tk); setParams({ case: tk }) }} />
@@ -99,11 +148,27 @@ export default function Driver() {
             {live ? <Wifi aria-hidden className="size-5" /> : <WifiOff aria-hidden className="size-5" />}{live ? t('hospitalScreen.live') : t('hospitalScreen.offline')}
           </span>
         </div>
+        <p className={`flex items-center gap-2 text-base ${LOC_STYLE[geo.status]}`} aria-live="polite">
+          {geo.status === 'live' ? <LocateFixed aria-hidden className="size-5" /> : <LocateOff aria-hidden className="size-5" />}
+          {geo.status === 'live' ? (geo.fix?.accuracy != null ? t('driver.loc.live', { m: Math.round(geo.fix.accuracy) }) : t('driver.loc.liveNoAcc')) : t(`driver.loc.${geo.status}`)}
+          {prog ? <span className="ms-auto font-semibold text-white">{t('driver.left', { d: dist(prog.remainingM) })}</span> : null}
+        </p>
         {view?.origin?.basis === 'pickup' ? <p className="text-sm text-slate-300">{t('driver.fromPickup')}</p> : null}
         {err ? <p role="alert" className="text-base text-amber-300">{t('driver.loadError')}</p> : null}
       </div>
+      {prog?.next ? (
+        <div className="flex items-center gap-3 border-b-4 border-black bg-white p-3 sm:p-4" aria-live="polite">
+          <Navigation aria-hidden className="size-10 shrink-0" />
+          <p className="text-2xl font-bold leading-tight sm:text-3xl">
+            <span className="me-2 text-blue-900">{t('driver.inDist', { d: dist(prog.toNextM ?? 0) })}</span>
+            <span>{turnText(t, prog.next)}</span>
+            <span className="block text-sm font-normal text-slate-600">{t('driver.turnSource')}</span>
+          </p>
+        </div>
+      ) : null}
+      {isOff ? <p role="status" className="bg-amber-300 p-2 text-lg font-semibold text-black">{t('driver.offRoute')}</p> : null}
       <div className="relative min-h-[50vh] flex-1">
-        <div className="absolute inset-0"><MumbaiMap onLoad={(m) => { mapRef.current = m; drawRoute(m, viewRef.current) }} /></div>
+        <div className="absolute inset-0"><MumbaiMap onLoad={(m) => { mapRef.current = m; drawRoute(m, viewRef.current); drawMe(m, fixRef.current) }} /></div>
       </div>
     </section>
   )

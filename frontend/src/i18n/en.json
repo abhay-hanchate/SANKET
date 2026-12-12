@@ -57,7 +57,8 @@
       "bypass": "Bypass check threshold (stroke)",
       "holdCard": "Case details on the hold card (no name)",
       "handshake": "Requests and answers",
-      "eta": "ETA to this hospital"
+      "eta": "ETA to this hospital",
+      "devicePosition": "Your live position on the route"
     }
   },
   "dispatcher": {
@@ -333,11 +334,14 @@
     "eta": "Arrives in {{a}}–{{b}} min",
     "etaOne": "Arrives in {{a}} min",
     "etaUnknown": "Arrival time unknown",
-    "basis": "Live drive time from the pickup point; the ambulance's own position is not live yet",
     "updated": "updated {{time}}",
     "teamReady": "Get the team ready: arriving in ≤ {{m}} min",
     "noChecklist": "The protocol lists no condition-specific checklist for this case: receive in the emergency department.",
-    "notYet": "Team-ready checklist appears at ≤ {{m}} min."
+    "notYet": "Team-ready checklist appears at ≤ {{m}} min.",
+    "basisBy": {
+      "ambulance_position": "Live drive time from the ambulance's position at {{time}}",
+      "pickup_to_hospital": "Live drive time from the pickup point; the ambulance's live position is unknown"
+    }
   },
   "checklist": {
     "activate_cath_lab": "Activate cath lab",
@@ -355,13 +359,46 @@
     "go": "Go to {{name}}, {{a}}–{{b}} min",
     "goOne": "Go to {{name}}, {{a}} min",
     "goNoTime": "Go to {{name}} (time unknown)",
-    "fromPickup": "Time from the pickup point; your live position comes next.",
+    "fromPickup": "Time from the pickup point, because your live position is unknown.",
     "loadError": "Could not load the route. Is the backend running?",
     "chip": {
       "confirmed": "Hospital confirmed",
       "waiting": "Waiting for hospital",
       "rerouting": "Re-routing",
       "not_asked": "Hospital not asked yet"
+    },
+    "sign": {
+      "u": "Make a U-turn",
+      "-7": "Keep left",
+      "-6": "Leave the roundabout",
+      "-3": "Turn sharp left",
+      "-2": "Turn left",
+      "-1": "Turn slightly left",
+      "0": "Continue",
+      "1": "Turn slightly right",
+      "2": "Turn right",
+      "3": "Turn sharp right",
+      "4": "Arrive at the hospital",
+      "5": "Reach the stop",
+      "6": "At the roundabout, take exit {{n}}",
+      "7": "Keep right",
+      "8": "Make a U-turn",
+      "other": "Follow the route"
+    },
+    "onto": "{{action}} onto {{street}}",
+    "inDist": "In {{d}}:",
+    "m": "{{n}} m",
+    "km": "{{n}} km",
+    "left": "{{d}} left",
+    "offRoute": "Off the route: getting a new one",
+    "turnSource": "Turns from GraphHopper; street names from OpenStreetMap.",
+    "loc": {
+      "live": "Your location: live (±{{m}} m)",
+      "liveNoAcc": "Your location: live",
+      "waiting": "Waiting for your location…",
+      "denied": "Your location: unknown (permission denied)",
+      "unavailable": "Your location: unknown (no signal)",
+      "unsupported": "Your location: unknown (not supported on this device)"
     }
   }
 }

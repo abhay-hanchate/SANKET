@@ -22,7 +22,7 @@ export type HoldCard = {
 export type InboxItem = HsStatus & { card: HoldCard }
 export type Incoming = {
   case_token: string; condition: string | null; age_band: string | null; sex: string | null
-  eta: { range_min: [number, number] | null; free_flow_min: number | null; error: string | null; basis: string; at: string } | null
+  eta: { range_min: [number, number] | null; free_flow_min: number | null; error: string | null; basis: string; position_at?: string | null; at: string } | null
   team_ready: { checklist: string[]; eta_fast_min: number; at: string } | null
 }
 export type Inbox = { hospital_id: string; requests: InboxItem[]; incoming: Incoming[]; team_ready_min: number; heartbeat_s: number; hold_timeout_s: number; decline_reasons: string[] }

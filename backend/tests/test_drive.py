@@ -2,6 +2,7 @@ import pytest
 
 import app as app_module
 import db
+import eta
 import handshake as hs
 
 
@@ -39,3 +40,13 @@ def test_pickup_basis_then_device_basis_and_chip(env):
     assert v["origin"] == {"lat": 19.02, "lon": 72.85, "basis": "device"} and v["hold"]["chip"] == "confirmed"
     assert v["route"]["coordinates"][0] == [72.85, 19.02]
     assert app_module.drive_view(conn, "C-NONE00", None, None, fake) is None
+
+
+def test_device_position_is_recorded_for_the_eta_heartbeat(env):
+    conn, a = env
+    conn.execute("UPDATE cases SET destination_hospital_id = ? WHERE case_token = 'C-TEST01'", (a,)); conn.commit()
+    app_module.drive_view(conn, "C-TEST01", 19.02, 72.85, fake, accuracy_m=12.0)
+    p = eta.latest_position(conn, "C-TEST01")
+    assert (p["lat"], p["lon"], p["accuracy_m"], p["source"]) == (19.02, 72.85, 12.0, "device_geolocation")
+    app_module.drive_view(conn, "C-TEST01", None, None, fake)  # no position: nothing new recorded
+    assert conn.execute("SELECT COUNT(*) FROM events WHERE type = 'driver_position'").fetchone()[0] == 1

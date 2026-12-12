@@ -5,7 +5,11 @@ import { DataSourcesProvider } from '@/components/DataSources'
 import Driver from '@/screens/Driver'
 
 vi.mock('@/components/MumbaiMap', () => ({ MumbaiMap: () => <div data-testid="map" /> }))
-afterEach(() => { vi.unstubAllGlobals(); localStorage.clear() })
+afterEach(() => { vi.unstubAllGlobals(); localStorage.clear(); Object.defineProperty(navigator, 'geolocation', { value: undefined, configurable: true }) })
+
+function geolocation(cb: (ok: PositionCallback, fail: PositionErrorCallback) => void) {
+  Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { watchPosition: (ok: PositionCallback, fail: PositionErrorCallback) => { cb(ok, fail); return 1 }, clearWatch: () => {} } })
+}
 
 // Shape and values from the live /drive response for a stroke case at Hindmata (2026-12-13).
 const VIEW = { case_token: 'C-GVX5EW', condition: 'stroke',
@@ -23,6 +27,29 @@ describe('Driver screen', () => {
     expect(await screen.findByText('Go to P D Hinduja Hospital & Medical Research Centre (Mahim), 3–4 min')).toBeInTheDocument()
     expect(screen.getByText('Hospital confirmed')).toBeInTheDocument()
     expect(screen.getByText(/from the pickup point/)).toBeInTheDocument()
+  })
+
+  it('shows "unknown" when location permission is denied and keeps the pickup-based route', async () => {
+    geolocation((_ok, fail) => fail({ code: 1, PERMISSION_DENIED: 1, POSITION_UNAVAILABLE: 2, TIMEOUT: 3, message: '' } as GeolocationPositionError))
+    const f = vi.fn(() => ok(VIEW)); vi.stubGlobal('fetch', f)
+    renderAt('/driver?case=C-GVX5EW')
+    expect(await screen.findByText('Your location: unknown (permission denied)')).toBeInTheDocument()
+    expect(f).toHaveBeenCalledWith('/api/cases/C-GVX5EW/drive', expect.anything())
+  })
+
+  it('sends the live position to /drive and shows the next turn', async () => {
+    geolocation((ok) => ok({ coords: { latitude: 19.0101, longitude: 72.842, accuracy: 12 }, timestamp: 0 } as GeolocationPosition))
+    const dev = { ...VIEW, origin: { lat: 19.0101, lon: 72.842, basis: 'device' },
+      route: { ...VIEW.route, coordinates: [[72.842, 19.0096], [72.842, 19.0106], [72.842, 19.0116], [72.843, 19.0116]],
+        instructions: [{ sign: 0, street_name: 'Vincent Road', distance_m: 222, interval: [0, 2], exit_number: null },
+          { sign: 2, street_name: 'Lady Jamshedji Road', distance_m: 105, interval: [2, 3], exit_number: null },
+          { sign: 4, street_name: null, distance_m: 0, interval: [3, 3], exit_number: null }] } }
+    const f = vi.fn(() => ok(dev)); vi.stubGlobal('fetch', f)
+    renderAt('/driver?case=C-GVX5EW')
+    expect(await screen.findByText('Turn right onto Lady Jamshedji Road')).toBeInTheDocument()
+    expect(screen.getByText('In 170 m:')).toBeInTheDocument()
+    expect(screen.getByText('Your location: live (±12 m)')).toBeInTheDocument()
+    expect(f).toHaveBeenCalledWith('/api/cases/C-GVX5EW/drive?lat=19.0101&lon=72.842&acc=12', expect.anything())
   })
 
   it('asks for the case token when none is set', () => {

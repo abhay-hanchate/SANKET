@@ -302,7 +302,8 @@ CHIP = {"accepted": "confirmed", "hold_pending": "waiting", "heads_up": "waiting
         "declined": "rerouting", "timeout": "rerouting", None: "not_asked"}
 
 
-def drive_view(conn, case_token: str, lat: float | None, lon: float | None, ranges=live_ranges) -> dict | None:
+def drive_view(conn, case_token: str, lat: float | None, lon: float | None, ranges=live_ranges,
+               accuracy_m: float | None = None) -> dict | None:
     case = conn.execute("SELECT * FROM cases WHERE case_token = ?", (case_token,)).fetchone()
     if case is None:
         return None
@@ -316,6 +317,7 @@ def drive_view(conn, case_token: str, lat: float | None, lon: float | None, rang
     out["hold"] = {"state": st["state"], "chip": CHIP[st["state"]], "deadline": st["deadline"]}
     if lat is not None and lon is not None:
         origin, basis = (lat, lon), "device"
+        eta.record_position(conn, case_token, lat, lon, accuracy_m)  # the ETA heartbeat uses it (S5.2)
     elif case["pickup_lat"] is not None:
         origin, basis = (case["pickup_lat"], case["pickup_lon"]), "pickup"
     else:
@@ -328,9 +330,9 @@ def drive_view(conn, case_token: str, lat: float | None, lon: float | None, rang
 
 @app.get("/api/cases/{case_token}/drive")
 def case_drive(case_token: str, lat: float | None = Query(None, ge=18.8, le=19.5), lon: float | None = Query(None, ge=72.6, le=73.4),
-               svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+               acc: float | None = Query(None, ge=0, le=100000), svc: HandshakeService = Depends(get_handshake_service)) -> dict:
     """Driver view: destination, live route + drive-time range from the device position (or the pickup point), hospital answer."""
-    out = svc.run(drive_view, case_token, lat, lon)
+    out = svc.run(lambda c: drive_view(c, case_token, lat, lon, accuracy_m=acc))
     if out is None:
         raise HTTPException(status_code=404, detail="unknown case token")
     return out
