@@ -1,0 +1,52 @@
+{
+ "2011.06058": {
+  "title": "Forecasting Emergency Department Capacity Constraints for COVID Isolation Beds",
+  "authors": "Erik Drysdale; Devin Singh; Anna Goldenberg",
+  "year": "2020"
+ },
+ "2611.02479": {
+  "title": "Time-Aware Urban Flood Routing with Sticky Edge Closure on Forecast Depth: A Hanoi Case Study",
+  "authors": "Mai Anh Tran; Vy Nguyen; Vova Nguyen; Minh Hoa Bui",
+  "year": "2026"
+ },
+ "2605.23378": {
+  "title": "Selective Ambulance Dispatch Under Contextual Travel-Time Uncertainty",
+  "authors": "Zikun Lin; Daniel Zhuoyu Long; Viet Anh Nguyen",
+  "year": "2026"
+ },
+ "2610.31968": {
+  "title": "Beyond Heuristics and Commercial Navigation: An AI-Augmented Decision-Support for Ambulance Travel Time Estimation",
+  "authors": "Muhammad Adil Abid; Johan Holmgren; Fabian Lorig; Jesper Petersson",
+  "year": "2026"
+ },
+ "2104.02276": {
+  "title": "Spatio-Temporal Graph Convolutional Networks for Road Network Inundation Status Prediction during Urban Flooding",
+  "authors": "Faxi Yuan; Yuanchang Xu; Qingchun Li; Ali Mostafavi",
+  "year": "2021"
+ },
+ "2411.04153": {
+  "title": "Urban Flood Mapping Using Satellite Synthetic Aperture Radar Data: A Review of Characteristics, Approaches and Datasets",
+  "authors": "Jie Zhao; Ming Li; Yu Li; Patrick Matgen; Marco Chini",
+  "year": "2024"
+ },
+ "2406.04111": {
+  "title": "UrbanSARFloods: Sentinel-1 SLC-Based Benchmark Dataset for Urban and Open-Area Flood Mapping",
+  "authors": "Jie Zhao; Zhitong Xiong; Xiao Xiang Zhu",
+  "year": "2024"
+ },
+ "2610.31944": {
+  "title": "Towards Trustworthy AI-Enabled Emergency Medical Dispatch: Uncertainty-Aware Ambulance Travel Time Estimation",
+  "authors": "Muhammad Adil Abid; Johan Holmgren; Fabian Lorig; Jesper Petersson",
+  "year": "2026"
+ },
+ "2201.01846": {
+  "title": "Modelling Hospital Strategies in City-Scale Ambulance Dispatching",
+  "authors": "Xinyu Fu; Valeria Krzhizhanovskaya; Alexey Yakovlev; Sergey Kovalchuk",
+  "year": "2022"
+ },
+ "titco": {
+  "title": "The original anonymized TITCO cohort",
+  "authors": "Towards Improved Trauma Care Outcomes (TITCO) Collaborators",
+  "year": 2020
+ }
+}

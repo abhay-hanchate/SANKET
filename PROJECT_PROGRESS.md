@@ -9,7 +9,7 @@ _Last updated: 2026-12-12_
 - Research for ranking, flood threshold, flood spots, payment scope → `BUILD_SECTIONS.md` §1.
 
 ## Current tasks
-- **F00b `BUILD_SECTIONS.md`:** waiting for user approval (PR on `docs/build-sections`).
+- **F00c research register** (`research/`): waiting for user approval (PR #2). F00b merged as PR #1.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -26,5 +26,5 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 - Open-Meteo has no tide data, so the flood threshold ignores tide.
 
 ## Next steps
-1. User reviews and approves the `BUILD_SECTIONS.md` PR.
+1. User reviews and approves PR #2 (research register).
 2. Start S0.1 on `feat/s0-foundation`.

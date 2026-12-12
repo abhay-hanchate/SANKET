@@ -1,0 +1,14 @@
+﻿ID,Name,Provider,URL / endpoint,Licence / access,Key needed,What we use it for,Feature / section,Real or live input,Status,Notes
+DS01,India Hospital Directory (Living Atlas),Esri India / NHP-MoHFW,https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0,Open REST,No,"Hospital names, locations, types",S1.3; S2.2,Real,Tested (3 records pulled); ~38 hospital-class rows in Mumbai box,
+DS02,OpenStreetMap (Geofabrik western-zone extract),OSM contributors / Geofabrik,https://download.geofabrik.de/asia/india.html,ODbL,No,"Roads, amenity=hospital, tunnel=yes, flood-spot coordinates",S1.1; S1.4; S1.6; S1.7,Real,To fetch,Overpass not used (robots disallow)
+DS03,GraphHopper (self-hosted),GraphHopper GmbH (Apache-2.0),https://github.com/graphhopper/graphhopper,Apache-2.0,No,"Routes, drive times, flood-area avoidance via custom models",S1.2; S3.3; S3.4,Real (computed on OSM),To set up,
+DS04,TomTom Traffic Flow API (flowSegmentData),TomTom,https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10/json,Freemium/Evaluation,Yes (backend/.env),Live speed vs free-flow for drive-time range,S1.10; S3.3,Real (live),Key tested 2026-12-12,Never log the key; 2-min cache
+DS05,Open-Meteo Forecast API,Open-Meteo,https://api.open-meteo.com/v1/forecast,"Free, CC BY 4.0",No,Live hourly precipitation at each flood spot,S1.9; S2.3; S3.4,Real (live),To integrate,No tide data
+DS06,OpenFreeMap tiles,OpenFreeMap,https://openfreemap.org,"Free, OSM data",No,Base map tiles,S2.1,Real,To integrate,
+DS07,TITCO-I anonymised cohort,TITCO collaborators (Zenodo),https://github.com/titco/titco-I,CC BY 4.0,No,Real patient-flow facts shown on screen,S1.11,Real (our analysis),Analysed: sim/out_titco.json,
+DS08,BMC chronic waterlogging spots (via news),MCGM / BMC (reported),see Online Sources OS10-OS15,Public reports,No,Flood spot names,S1.6,Real (reported),No consolidated official list found,
+DS09,Hospital websites (curated capabilities),Each hospital,per row in curated_hospitals.csv,Public pages,No,"Capability evidence (cath lab, trauma, NICU...)",S1.5,Real (URL per value),To research,
+DS10,Driver device geolocation,Browser Geolocation API,https://developer.mozilla.org/docs/Web/API/Geolocation_API,Browser,No,Live ambulance position,S5.2; S7.1,Live input,To build,'unknown' if denied
+DS11,Hospital readiness / replies,Hospital screen users,n/a,n/a,No,Accept / decline / ready status,S4.2,Live human input,To build,Only readiness source in MVP
+DS12,ABDM Health Facility Registry,NHA,https://abdm.gov.in,Integrator onboarding,Yes,Not used in MVP (no live bed API),Deck,n/a,Directory only,Future: HFR IDs
+DS13,e-RaktKosh,MoHFW,https://eraktkosh.mohfw.gov.in,Public portal,n/a,Not used in MVP (API terms unchecked),Deck,n/a,Future,
