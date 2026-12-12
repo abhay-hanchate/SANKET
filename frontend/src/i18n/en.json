@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "SANKET",
+    "screensHeading": "SANKET screens"
+  },
+  "nav": {
+    "label": "Screens"
+  },
+  "screens": {
+    "dispatcher": "Dispatcher",
+    "hospital": "Hospital",
+    "driver": "Driver",
+    "family": "Family",
+    "trust": "Trust",
+    "messages": "Message log"
+  },
+  "placeholder": {
+    "builtIn": "Built in section {{section}}"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "hi": "हिंदी",
+    "mr": "मराठी"
+  },
+  "dataSources": {
+    "button": "Data sources",
+    "title": "Data sources",
+    "description": "Where every value on this screen comes from.",
+    "rule": "Every value is real data with its source, or live input. Missing values show “unknown”. Nothing is invented.",
+    "empty": "This screen shows no data yet.",
+    "usedForLabel": "Used for",
+    "fetchedAt": "Fetched",
+    "licence": "Licence",
+    "openSource": "Open source",
+    "close": "Close",
+    "unknown": "unknown",
+    "kind": {
+      "real": "Real data",
+      "live": "Live input",
+      "computed": "Computed from real data"
+    }
+  }
+}

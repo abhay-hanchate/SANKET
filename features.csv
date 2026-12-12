@@ -1,11 +1,11 @@
 Feature ID,Feature name,Description,Priority,Status,Related PR,Notes
 F00,Workflow setup,"Git repo, CLAUDE.md, features.csv, PROJECT_PROGRESS.md, .gitignore",P0,Completed,,Bootstrap commit on main
 F00b,Build sections + research decisions,"BUILD_SECTIONS.md: small sections, ranking/flood/threshold decisions from research",P0,Completed,#1,Merged by user
-F00c,Research source register,"research/*.csv + SANKET_research_sources.xlsx: papers (DOI-verified), online sources, datasets/APIs, repos/tools, legal/standards",P0,Testing,#2,Awaiting user approval
-S0.1,Backend skeleton,"FastAPI app, /health, .env loading, requirements.txt",P0,Planned,,feat/s0-foundation
-S0.2,Frontend skeleton,"Vite+React+TS, Tailwind, shadcn, router with 6 screens",P0,Planned,,feat/s0-foundation
-S0.3,i18n en/hi/mr,i18next JSON files + toggle on every screen,P0,Planned,,feat/s0-foundation
-S0.4,Data-sources panel,Reusable ⓘ panel + provenance format,P0,Planned,,feat/s0-foundation
+F00c,Research source register,"research/*.csv + SANKET_research_sources.xlsx: papers (DOI-verified), online sources, datasets/APIs, repos/tools, legal/standards",P0,Completed,#2,Merged by user
+S0.1,Backend skeleton,"FastAPI app, /health, .env loading, requirements.txt",P0,Completed,#3,feat/s0-foundation; 3 pytest tests pass; live /health ok; key never exposed
+S0.2,Frontend skeleton,"Vite+React+TS, Tailwind, shadcn, router with 6 screens",P0,Completed,#3,"feat/s0-foundation; build+typecheck pass; Playwright: 8 routes x 4 viewports, links >=48px, no h-scroll, 0 page errors"
+S0.3,i18n en/hi/mr,i18next JSON files + toggle on every screen,P0,Completed,#3,"feat/s0-foundation; key-parity check OK (14 keys x 3); Playwright: phone-language detection hi-IN/mr-IN/en/fr->en, toggle on all routes, persists on reload, html lang synced, Devanagari font loaded, 0 errors. hi/mr wording is a draft -> S10.3"
+S0.4,Data-sources panel,Reusable ⓘ panel + provenance format,P0,Completed,#3,"feat/s0-foundation; Provenance model (backend pydantic + TS type; kinds real/live/computed only); ⓘ panel on every screen via shell; pytest 8/8, vitest 3/3; Playwright 8 routes x 4 viewports: 48px button+close, fits, Escape closes, focus returns, 0 errors"
 S1.1,OSM extract + MMR crop,Geofabrik western zone → pyosmium crop,P0,Planned,,feat/s1-data
 S1.2,GraphHopper running,"Jar + config, KEM→Sion test",P0,Planned,,feat/s1-data
 S1.3,Living Atlas hospitals,REST fetch with source,P0,Planned,,feat/s1-data
@@ -45,5 +45,5 @@ S9.1,Trust metrics,Matched ÷ all claims; 2+ hospitals counter,P1,Planned,,feat/
 S9.2,Trust dashboard UI,Live updates,P1,Planned,,feat/s9-trust
 S10.1,Viewport tests,Playwright at 4 sizes,P1,Planned,,feat/s10-polish
 S10.2,Accessibility,"AA, labels, 48 px",P1,Planned,,feat/s10-polish
-S10.3,Translation review,Native hi/mr sign-off,P1,Planned,,feat/s10-polish
+S10.3,Translation review,Native hi/mr sign-off,P1,Planned,,feat/s10-polish; review the draft hi/mr strings in frontend/src/i18n
 S10.4,README + screenshots,"3-command run, 2× shots",P1,Planned,,feat/s10-polish

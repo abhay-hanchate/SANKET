@@ -6,10 +6,15 @@ _Last updated: 2026-12-12_
 - **F00 Workflow setup:** git repo, `CLAUDE.md`, `features.csv`, `PROJECT_PROGRESS.md`, `.gitignore` (on `main`).
 - Tooling: Context7, Playwright MCP, Chrome DevTools MCP, shadcn MCP, frontend-design skill, Java (Temurin 21), pyosmium.
 - TomTom key: `backend/.env` copied into MVP (git-ignored); key removed from `plan.md`, now present only in `.env` files.
-- Research for ranking, flood threshold, flood spots, payment scope → `BUILD_SECTIONS.md` §1.
+- Research for ranking, flood threshold, flood spots, payment scope → `BUILD_SECTIONS.md` §1 (PR #1, merged).
+- Research source register `research/` (PR #2, merged).
+- **S0.1 Backend skeleton:** FastAPI `/health`, `.env` via pydantic-settings (SecretStr), CORS for Vite, `requirements*.txt`, 3 pytest tests passing; live check ok; key never in logs or responses.
+- **S0.2 Frontend skeleton:** Vite 8 + React 19 + TS 7, Tailwind 4, shadcn (radix-nova), React Router 8; launcher + 6 empty screens (`/dispatcher`, `/hospital`, `/driver`, `/family[/:token]`, `/trust`, `/messages`). Build passes; Playwright checked 8 routes × 4 viewports (links ≥ 48 px, no sideways scroll, 0 errors).
+- **S0.3 i18n:** i18next with bundled `src/i18n/{en,hi,mr}.json`; opens in the saved choice, else the phone's language (hi-IN → हिंदी, mr-IN → मराठी, others → English); toggle on every screen (labelled in its own script, 48 px); `<html lang>` kept in sync; Noto Sans Devanagari added; `npm run check:i18n` enforces identical keys. Browser-tested on all routes.
+- **S0.4 Data-sources panel:** `Provenance` format (`id, name, kind, url, fetched_at, licence`) in `backend/models.py` + `frontend/src/lib/provenance.ts`; kind is only `real` / `live` / `computed`, so mock/random sources can't exist. ⓘ button in the shell on every screen; screens register their sources with `useScreenSources()`; panel shows each source's kind (colour + icon + word), what it is used for, fetch time (or "unknown"), licence and verify link. Empty screens say so. Tests: pytest 8/8, Vitest 3/3, Playwright 32/32.
 
 ## Current tasks
-- **F00c research register** (`research/`): waiting for user approval (PR #2). F00b merged as PR #1.
+- **S0 Foundation complete**: PR #3 (`feat/s0-foundation` → `main`) awaiting user review. Next: S1 Data and routing.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -22,9 +27,24 @@ _Last updated: 2026-12-12_
 S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Handshake → S5 Driver → S6 Backup → S7 Family → S8 Message log → S9 Trust → S10 Polish. See `features.csv`.
 
 ## Known blockers
-- None technical. A native Hindi/Marathi reviewer is needed for S10.3.
+- None technical. A native Hindi/Marathi reviewer is needed for S10.3 (all hi/mr strings so far are Claude's drafts).
 - Open-Meteo has no tide data, so the flood threshold ignores tide.
+- Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User reviews and approves PR #2 (research register).
-2. Start S0.1 on `feat/s0-foundation`.
+1. User reviews/merges the S0 PR.
+2. S1.1 OSM extract + MMR crop on `feat/s1-data`.
+
+## How to run (so far)
+```
+cd backend
+python -m venv .venv && .venv\Scripts\pip install -r requirements.txt -r requirements-dev.txt
+.venv\Scripts\python -m pytest -q
+.venv\Scripts\python -m uvicorn app:app --reload   # http://localhost:8000/health
+
+cd ..\frontend
+npm install
+npm run dev        # http://localhost:5173 (also on LAN IP for tablets)
+npm test           # Vitest component tests
+npm run check:i18n # en/hi/mr key parity
+```
