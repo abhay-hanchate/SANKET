@@ -38,3 +38,35 @@ backend\.venv\Scripts\python scripts\build_hospitals.py  # applies same-as + cap
   - `verified`
   - `quote_missing` (fails the run)
   - `not_reachable` (the site refuses scripted requests, so the quote was read by hand on `checked_on`)
+
+## flood_spots.csv (S1.6)
+One row per chronic flooding / waterlogging spot that BMC or the news names repeatedly (BUILD_SECTIONS.md 1.3).
+BMC counts about 450-500 spots but publishes no consolidated list, so this is a short list of well-known spots, not a complete one.
+
+| Column | Meaning |
+|---|---|
+| `spot_id`, `name` | Our id and the name used in the news |
+| `osm_refs` | The OSM object(s) that are the spot, `;`-separated (`way/N`, `node/N`). Coordinates come only from these. |
+| `anchor` | What the OSM object is. Precision differs: an underpass way is exact; a bus stop marks the named junction; a `place` label is area-level. |
+| `source_url`, `evidence_quote`, `checked_on` | A page naming the spot as a flooding / waterlogging spot, with the exact sentence |
+| `location_source_url`, `location_quote` | Only when the OSM object does not carry the spot's name: a page saying where the spot is |
+| `note` | How the object was picked, flyovers over the spot, caveats |
+
+- `scripts/build_flood_spots.py` reads the coordinates from `routing/mmr.osm.pbf`.
+  - It writes `data/derived/flood_spots.geojson` and `data/derived/flood_spots.csv`.
+  - The point is the mean of the member objects' coordinates.
+  - A ref missing from the OSM file fails the build.
+- Flyovers: Hindmata, King's Circle and Dadar TT have flyovers (OSM `bridge=yes`) over or beside the flooded road.
+  - Only the road below floods.
+  - S3.4 must not block the flyover when it blocks the spot.
+
+**Andheri Subway** has no named object in OSM. It is placed on way/1122281531:
+- Between Andheri station and the Balasaheb Thackeray Flyover, this is the only motor road that crosses the railway where the rail ways are tagged `bridge=yes`.
+- The source puts the subway "between Andheri and Jogeshwari railway stations".
+
+**Named in sources but not placed (left out; location unknown):**
+- Kurla LBS Road: the source names a road several km long, not a point.
+- Wadala Fire Station Road: there is no OSM road with this name.
+- Khar Subway, Dahisar Subway: named in the 2016 BMC list, but no source said which underpass it is.
+- Parel, Dadar station area: area names only. Hindmata, in Parel, is in the list.
+- Sion Junction: "Sion Junction" may be Sion Circle, but no source said so.

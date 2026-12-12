@@ -1,8 +1,8 @@
-"""S1.5: check every curated capability quote and same-as address quote against its source page.
+"""S1.5/S1.6: check every curated quote (capabilities, same-as addresses, flood spots) against its source page.
 
     backend\\.venv\\Scripts\\python scripts\\verify_curated.py
 
-For each URL in data/curated/*.csv: fetch it (HTML or PDF), reduce to normalised text
+For each URL in data/curated/*.csv (hospitals, capabilities, flood_spots): fetch it (HTML or PDF), reduce to normalised text
 (scripts/page_text.py) and look for the stored quote. Result per row:
   verified        page fetched and the quote is on it
   quote_missing   page fetched but the quote is NOT on it   -> run fails
@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 import httpx
 
 import curated
+import flood
 from page_text import fetch_text, make_client, normalise
 
 OUT = curated.ROOT / "data" / "sources" / "curated_checks.json"
@@ -50,12 +51,14 @@ def check(page, quote):
 
 def main():
     hospitals, capabilities = curated.load()
-    errors = curated.validate(hospitals, capabilities)
+    spots = flood.load()
+    errors = curated.validate(hospitals, capabilities) + flood.validate_spots(spots)
     if errors:
         print("VALIDATION FAILED:\n  " + "\n  ".join(errors))
         sys.exit(1)
 
-    urls = {c["source_url"] for c in capabilities} | {h["address_source_url"] for h in hospitals if h["address_source_url"]}
+    urls = ({c["source_url"] for c in capabilities} | {h["address_source_url"] for h in hospitals if h["address_source_url"]}
+            | {s["source_url"] for s in spots} | {s["location_source_url"] for s in spots if s["location_source_url"]})
     pages = fetch_all(urls)
 
     cap_results = []
@@ -73,6 +76,16 @@ def main():
                              "source_url": h["address_source_url"], "status": check(p, h["address_quote"]),
                              "fetched_at": p["fetched_at"], "error": p["error"]})
 
+    flood_results = []
+    for s in spots:
+        for kind, url, quote in (("flooding", s["source_url"], s["evidence_quote"]),
+                                 ("location", s["location_source_url"], s["location_quote"])):
+            if not url:
+                continue
+            p = pages[url]
+            flood_results.append({"spot_id": s["spot_id"], "kind": kind, "source_url": url,
+                                  "status": check(p, quote), "fetched_at": p["fetched_at"], "error": p["error"]})
+
     page_log = {u: {"http_status": p["http_status"], "fetched_at": p["fetched_at"], "error": p["error"],
                     "text_sha256": hashlib.sha256(p["text"].encode()).hexdigest() if p["text"] else None}
                 for u, p in pages.items()}
@@ -80,7 +93,7 @@ def main():
         "id": "curated_checks", "kind": "computed",
         "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "tool": "scripts/verify_curated.py (httpx + pypdf; quote search on normalised page text)",
-        "capabilities": cap_results, "addresses": addr_results, "pages": page_log,
+        "capabilities": cap_results, "addresses": addr_results, "flood_spots": flood_results, "pages": page_log,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 
     def summary(rows, label):
@@ -88,12 +101,13 @@ def main():
         print(f"{label}: {len(rows)} rows -> " + ", ".join(f"{k} {v}" for k, v in counts.items()))
         for r in rows:
             if r["status"] != "verified":
-                what = r.get("capability") or r.get("member")
-                print(f"  {r['status']:<14} {r['key']}/{what}  {r['error'] or ''}  {r['source_url']}")
+                what = r.get("capability") or r.get("member") or r.get("kind")
+                print(f"  {r['status']:<14} {r.get('key') or r['spot_id']}/{what}  {r['error'] or ''}  {r['source_url']}")
         return counts["quote_missing"]
 
     print(f"pages fetched: {len(pages)} ({sum(p['text'] is not None for p in pages.values())} readable)")
-    missing = summary(cap_results, "capabilities") + summary(addr_results, "same-as addresses")
+    missing = (summary(cap_results, "capabilities") + summary(addr_results, "same-as addresses")
+               + summary(flood_results, "flood spots"))
     print("Wrote", OUT.relative_to(curated.ROOT))
     if missing:
         print("VERIFY FAILED: quotes not found on reachable pages")

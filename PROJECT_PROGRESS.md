@@ -24,9 +24,15 @@ _Last updated: 2026-12-12_
   - `scripts/verify_curated.py` (httpx + pypdf) checks each quote against the live page: 98/111 capability and 31/33 address quotes found, 0 missing. 13 rows are not machine-checkable (Nanavati and Fortis return 403, rgmctmc.edu.in is down) and were read by hand on 12 Dec.
   - `build_hospitals.py` applies the links and capabilities: 11 split records joined, 1,581 → 1,570 hospitals, and curated hospitals show their official name.
   - Tests: 22 script tests pass.
+- **S1.6 Flood spots:**
+  - `data/curated/flood_spots.csv`: 10 chronic spots (Hindmata, Gandhi Market, King's Circle, Dadar TT Circle, Road No. 24 Sion, Milan / Andheri / Malad subways, Chunabhatti, Masjid Bunder). Each row has a source URL and a verbatim quote; `verify_curated.py` found all 11 quotes (10 flooding + 1 location), 0 missing.
+  - `scripts/build_flood_spots.py` takes coordinates only from the OSM objects named in the CSV (12 objects in `routing/mmr.osm.pbf`) → `data/derived/flood_spots.geojson` (point + member geometries + sources) and `data/derived/flood_spots.csv`.
+  - Andheri Subway has no named OSM object: placed on way/1122281531, the only road under the railway bridges between Andheri and Jogeshwari (PTI: "between Andheri and Jogeshwari railway stations").
+  - Not placed (named only as a long road or an area, or no source says which underpass): Kurla LBS Road, Wadala Fire Station Road, Khar and Dahisar subways, Parel / Dadar station areas, Sion Junction.
+  - Tests: 29 script tests pass (7 new in `test_flood.py`).
 
 ## Current tasks
-- S1.5 done on `feat/s1-data`; waiting for user OK before **S1.6 flood spots**.
+- S1.6 done on `feat/s1-data`; waiting for user OK before **S1.7 tunnels → deadzones.geojson**.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -41,6 +47,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 ## Known blockers
 - None technical. A native Hindi/Marathi reviewer is needed for S10.3 (all hi/mr strings so far are Claude's drafts).
 - Open-Meteo has no tide data, so the flood threshold ignores tide.
+- Flood spots with a flyover over them (Hindmata, King's Circle, Dadar TT): the flyover stays dry. S3.4 must block only the road below (e.g. exclude `bridge=yes` edges from the avoid area), or flyovers get blocked too.
+- Flood-spot precision differs: underpass ways are exact, bus stops mark the named junction, and Masjid Bunder is an area label. S3.4 picks the avoid-area size; no radius has been chosen yet.
 - Big campuses split in S1.4 are now joined by the reviewed same-as list (S1.5), not by a bigger radius. Non-curated hospitals can still be split.
 - Capability gaps, because no official page states them:
   - KEM: 24×7 casualty is unknown;
@@ -59,8 +67,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 - Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User checks S1.5.
-2. S1.6 flood spots CSV (BUILD_SECTIONS.md §1.3): named spots, OSM coordinates + OSM id, source URL per row.
+1. User checks S1.6.
+2. S1.7 OSM tunnels → `deadzones.geojson` (Coastal Road and Eastern Freeway tunnels present).
 
 ## How to run (so far)
 ```
@@ -84,5 +92,6 @@ backend\.venv\Scripts\python scripts\route_smoke_test.py   # from MVP, in anothe
 backend\.venv\Scripts\python scripts\fetch_living_atlas.py   # hospital directory -> data/sources/
 backend\.venv\Scripts\python scripts\verify_curated.py       # check curated quotes on live pages -> data/sources/curated_checks.json
 backend\.venv\Scripts\python scripts\build_hospitals.py      # merged list + same-as + capabilities -> data/derived/hospitals.geojson
+backend\.venv\Scripts\python scripts\build_flood_spots.py    # flood spots, coords from OSM -> data/derived/flood_spots.geojson + .csv
 backend\.venv\Scripts\python -m pytest scripts\tests          # merge-rule tests
 ```
