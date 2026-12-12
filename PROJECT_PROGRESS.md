@@ -125,7 +125,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 25. S6 merged (PR #9). Fix PR #11 (closes issue #10): driver headline no longer marked lang=en. From now on one PR per subtask (user request).
 26. S7.1 family page on feat/s7-family (PR open): /family/<token> with hospital, answer, ETA, switch, tunnel pause, Maps link, address/phone with source, what to do; no diagnosis or payment text. Gaps: staff nav visible to the family; many hospitals have no address/phone in our data.
 27. S7.2 on feat/s7-family-lang (PR open, stacked on S7.1 PR #12): family page opens in the phone's language (hi-IN, mr-IN; others English) and remembers a choice; family routes show no staff screen links.
-28. Next: S8 message log.
+28. S7 merged (PRs #12, #13). S8.1 on feat/s8-sms-log (PR open): send_sms() logs family messages on destination set / hospital changed / arrived, in the family's language, to a fully masked demo recipient (no number collected; user decision). New: family language on the case form; driver Arrived button (case → arrived). Vitest's start failure lasted several runs this time (setup not loaded), then passed 3/3 with no change; still the known flake.
+29. Next: S8.2 message log screen (filters + phone-bubble preview; family link works).
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.

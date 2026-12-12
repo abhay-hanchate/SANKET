@@ -54,6 +54,7 @@ export type NewCaseInput = {
   vitals: Partial<Record<VitalKey, number>>
   pickup_lat: number | null
   pickup_lon: number | null
+  family_language?: 'en' | 'hi' | 'mr' | null
 }
 
 export async function createCase(input: NewCaseInput): Promise<{ case_token: string; created_at: string }> {

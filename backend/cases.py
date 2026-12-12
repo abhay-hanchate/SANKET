@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 import db
 import handshake
+import sms
 
 # Conditions the ranking rules know (BUILD_SECTIONS.md 1.1). The first three use stabilise-first.
 Condition = Literal["cardiac_arrest", "airway", "imminent_delivery", "stemi", "stroke", "major_trauma",
@@ -45,6 +46,7 @@ class NewCase(BaseModel):
     vitals: Vitals = Vitals()
     pickup_lat: float | None = Field(None, ge=18.8, le=19.5)  # device geolocation inside the MMR box, or unknown
     pickup_lon: float | None = Field(None, ge=72.6, le=73.4)
+    family_language: Literal["en", "hi", "mr"] | None = None  # S8.1: language of the family's SMS
 
 
 # Crockford base32 without look-alikes (no I, L, O, U): easy to read out over a phone line.
@@ -63,10 +65,10 @@ def create(conn: sqlite3.Connection, case: NewCase) -> dict:
             token = new_token()
             try:
                 conn.execute(
-                    """INSERT INTO cases(case_token, created_at, status, condition, age_band, sex, vitals, pickup_lat, pickup_lon)
-                       VALUES(?,?, 'open', ?,?,?,?,?,?)""",
+                    """INSERT INTO cases(case_token, created_at, status, condition, age_band, sex, vitals, pickup_lat, pickup_lon, family_language)
+                       VALUES(?,?, 'open', ?,?,?,?,?,?,?)""",
                     (token, now, case.condition, case.age_band, case.sex, json.dumps(vitals) if vitals else None,
-                     case.pickup_lat, case.pickup_lon))
+                     case.pickup_lat, case.pickup_lon, case.family_language))
                 break
             except sqlite3.IntegrityError:
                 continue
@@ -102,9 +104,12 @@ def choose_destination(conn: sqlite3.Connection, case_token: str, hospital_id: s
         raise ValueError("unknown hospital")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     override = recommended_id is not None and recommended_id != hospital_id
+    before = conn.execute("SELECT destination_hospital_id FROM cases WHERE case_token = ?", (case_token,)).fetchone()[0]
     with conn:
         conn.execute("UPDATE cases SET destination_hospital_id = ?, updated_at = ? WHERE case_token = ?",
                      (hospital_id, now, case_token))
+        if before != hospital_id:  # S8.1: tell the family (first choice, or a change by the dispatcher)
+            sms.send_sms(conn, case_token, "destination_set" if before is None else "hospital_changed")
         conn.execute("INSERT INTO events(case_token, hospital_id, type, actor, payload, created_at) "
                      "VALUES(?, ?, 'destination_chosen', 'dispatcher', ?, ?)",
                      (case_token, hospital_id, json.dumps({"recommended_id": recommended_id, "override": override}), now))

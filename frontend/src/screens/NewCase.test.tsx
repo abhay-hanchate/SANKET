@@ -23,7 +23,7 @@ describe('NewCase form', () => {
     await userEvent.click(create)
     expect(await screen.findByText('C-7F3K2Q')).toBeInTheDocument()
     const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)
-    expect(body).toEqual({ condition: 'stroke', age_band: '60_plus', sex: null, vitals: { heart_rate: 96 }, pickup_lat: null, pickup_lon: null })
+    expect(body).toEqual({ condition: 'stroke', age_band: '60_plus', sex: null, vitals: { heart_rate: 96 }, pickup_lat: null, pickup_lon: null, family_language: 'en' })
     expect(Object.keys(body)).not.toContain('name')
   })
 

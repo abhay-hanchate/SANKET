@@ -11,6 +11,8 @@ import sqlite3
 from datetime import datetime, timezone
 from typing import Literal
 
+import sms
+
 Trend = Literal["better", "same", "worse"]
 
 
@@ -33,3 +35,20 @@ def latest(conn: sqlite3.Connection, token: str) -> dict | None:
     e = conn.execute("SELECT payload, created_at FROM events WHERE case_token = ? AND type = 'crew_update' ORDER BY id DESC LIMIT 1",
                      (token,)).fetchone()
     return {**json.loads(e["payload"]), "at": e["created_at"]} if e else None
+
+
+def arrive(conn: sqlite3.Connection, token: str, now: datetime | None = None) -> dict | None:
+    """S8.1: the crew taps Arrived. The case becomes 'arrived' (no longer active), an arrived event is logged,
+    and the family is told. Tapping again changes nothing."""
+    case = conn.execute("SELECT status, destination_hospital_id FROM cases WHERE case_token = ?", (token,)).fetchone()
+    if case is None:
+        return None
+    at = (now or datetime.now(timezone.utc)).isoformat(timespec="seconds")
+    if case["status"] != "open":
+        return {"type": "arrived", "case_token": token, "hospital_id": case["destination_hospital_id"], "already": True, "at": at}
+    with conn:
+        conn.execute("UPDATE cases SET status = 'arrived', updated_at = ? WHERE case_token = ?", (at, token))
+        conn.execute("INSERT INTO events(case_token, hospital_id, type, actor, payload, created_at) VALUES(?, ?, 'arrived', 'crew', NULL, ?)",
+                     (token, case["destination_hospital_id"], at))
+        sms.send_sms(conn, token, "arrived", now)
+    return {"type": "arrived", "case_token": token, "hospital_id": case["destination_hospital_id"], "already": False, "at": at}

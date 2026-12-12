@@ -35,6 +35,13 @@ export async function sendCrewUpdate(token: string, condition: string, trend: Tr
   return (await r.json()) as { at: string }
 }
 
+/** S8.1 crew taps Arrived: the case closes as arrived and the family message is logged. */
+export async function sendArrived(token: string): Promise<{ at: string }> {
+  const r = await fetch(`/api/cases/${encodeURIComponent(token)}/arrived`, { method: 'POST' })
+  if (!r.ok) throw new Error(`/arrived: HTTP ${r.status}`)
+  return (await r.json()) as { at: string }
+}
+
 /** Map source ids for the driver route line and destination dot. */
 export const ROUTE_SOURCE = 'drive-route'
 export const DEST_SOURCE = 'drive-dest'
