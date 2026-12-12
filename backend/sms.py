@@ -49,3 +49,14 @@ def send_sms(conn: sqlite3.Connection, token: str, trigger: str, now: datetime |
     return {"type": "sms", "id": cur.lastrowid, "case_token": token, "recipient_role": "family", "phone_masked": phone,
             "demo_recipient": phone == DEMO_RECIPIENT, "language": lang, "text": text, "channel": "sms", "trigger": trigger,
             "created_at": at, "status": "logged"}
+
+
+def listing(conn: sqlite3.Connection, case: str | None = None, role: str | None = None, language: str | None = None,
+            limit: int = 500) -> list[dict]:
+    """S8.2: logged messages, newest first, optionally filtered by case token, recipient role and language."""
+    where, args = [], []
+    for col, v in (("case_token", case), ("recipient_role", role), ("language", language)):
+        if v:
+            where.append(f"{col} = ?"); args.append(v)
+    q = "SELECT * FROM sms_log" + (" WHERE " + " AND ".join(where) if where else "") + " ORDER BY id DESC LIMIT ?"
+    return [{**dict(r), "demo_recipient": r["phone_masked"] == DEMO_RECIPIENT} for r in conn.execute(q, (*args, limit))]

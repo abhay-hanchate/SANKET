@@ -45,7 +45,7 @@ export async function sendHandshake(token: string, hospital_id: string, event: '
 }
 
 export type DestinationMsg = { type: 'destination'; case_token: string; from: string; to: string | null; at: string }
-export type LiveMsg = (HsStatus & { type: 'handshake' }) | DestinationMsg | { type: 'eta' | 'team_ready' | 'dead_zone' | 'crew_update'; case_token: string; hospital_id: string }
+export type LiveMsg = (HsStatus & { type: 'handshake' }) | DestinationMsg | { type: 'eta' | 'team_ready' | 'dead_zone' | 'crew_update' | 'arrived'; case_token: string; hospital_id: string }
 
 export const RECONNECT_MS = 3000
 
