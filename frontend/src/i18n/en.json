@@ -59,7 +59,8 @@
       "handshake": "Requests and answers",
       "eta": "ETA to this hospital",
       "devicePosition": "Your live position on the route",
-      "messages": "All messages SANKET would send"
+      "messages": "All messages SANKET would send",
+      "trust": "Trust scores: claims, arrivals and refusals"
     }
   },
   "dispatcher": {
@@ -531,5 +532,19 @@
     "list": "{{n}} messages",
     "preview": "Phone preview",
     "noPreview": "Pick a message to preview it."
+  },
+  "trust": {
+    "title": "Hospital trust: claims vs. reality",
+    "rule": "A claim is a hospital saying “yes, we can take this patient”. It counts as matched when the ambulance then arrives there, and as failed when the crew is turned away at the door. Score = matched ÷ (matched + turned away). Claims still under way are pending and not scored.",
+    "unknown": "unknown: no settled claim yet",
+    "score": "{{pct}}% kept",
+    "counts": "{{claims}} claims · {{matched}} matched · {{away}} turned away",
+    "pending": "{{n}} pending",
+    "overall": "All hospitals",
+    "triedLabel": "Cases that had to try 2+ hospitals",
+    "tried": "{{n}} of {{total}} cases",
+    "list": "{{n}} hospitals",
+    "empty": "No hospital has said yes to a case yet.",
+    "loadError": "Could not load the trust scores. Retrying…"
   }
 }
