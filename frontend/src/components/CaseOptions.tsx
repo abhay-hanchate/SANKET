@@ -27,7 +27,7 @@ function Reason({ c }: { c: RoutedCandidate }) {
   return <span className="block text-sm">{main}{r.fastest_in_tier && r.range_min ? ` · ${t('options.fastest')}` : ''}</span>
 }
 
-const TIER_STYLE = { 1: 'border-green-800 bg-green-50 text-green-950', 2: 'border-[#0b5cad] bg-blue-50 text-blue-950', 3: 'border-slate-600 bg-slate-100 text-slate-900' } as const
+const TIER_STYLE = { 1: 'border-green-800 bg-green-50 text-green-950', 2: 'border-[#1D3FAF] bg-blue-50 text-blue-950', 3: 'border-slate-600 bg-slate-100 text-slate-900' } as const
 
 function Row({ c, onPick, busy, card }: { c: RoutedCandidate; onPick?: Pick; busy?: boolean; card?: boolean }) {
   const { t } = useTranslation()
@@ -43,7 +43,7 @@ function Row({ c, onPick, busy, card }: { c: RoutedCandidate; onPick?: Pick; bus
         </span>
       ) : null}
       <span className="flex min-w-0 items-center gap-2">
-        {ok ? <CircleCheck aria-hidden className="size-5 shrink-0 text-[#0b5cad]" /> : <CircleHelp aria-hidden className="size-5 shrink-0 text-slate-600" />}
+        {ok ? <CircleCheck aria-hidden className="size-5 shrink-0 text-[#1D3FAF]" /> : <CircleHelp aria-hidden className="size-5 shrink-0 text-slate-600" />}
         <span className="min-w-0">
           <span className="block text-base font-semibold" lang="en">{c.name}</span>
           <span className="block text-sm text-muted-foreground">
@@ -55,7 +55,7 @@ function Row({ c, onPick, busy, card }: { c: RoutedCandidate; onPick?: Pick; bus
       </span>
       <span className="flex items-center gap-1.5 text-base"><Clock aria-hidden className="size-5" /><DriveTime r={c.route} /></span>
       {c.route.flood_avoided?.length ? (
-        <span className="flex w-full items-center gap-1.5 text-sm text-[#0b5cad]"><CloudRain aria-hidden className="size-4 shrink-0" />{t('options.floodAvoided', { spots: c.route.flood_avoided.join(', ') })}</span>
+        <span className="flex w-full items-center gap-1.5 text-sm text-[#1D3FAF]"><CloudRain aria-hidden className="size-4 shrink-0" />{t('options.floodAvoided', { spots: c.route.flood_avoided.join(', ') })}</span>
       ) : null}
       {c.route.flood_not_avoided?.length ? (
         <span className="flex w-full items-center gap-1.5 text-sm font-semibold text-amber-900"><TriangleAlert aria-hidden className="size-4 shrink-0" />{t('options.floodNotAvoided', { spots: c.route.flood_not_avoided.join(', ') })}</span>
@@ -88,7 +88,7 @@ function HoldStatus({ h, name }: { h: HsStatus | 'error'; name: string }) {
   const { t } = useTranslation()
   const left = useSecondsLeft(h !== 'error' && h.state === 'hold_pending' ? h.deadline : null)
   if (h === 'error') return <p role="alert" className="text-base text-amber-900">{t('hold.error')}</p>
-  const style = h.state === 'accepted' ? 'border-green-800 bg-green-50 text-green-950' : h.state === 'hold_pending' ? 'border-[#0b5cad] bg-blue-50 text-blue-950' : 'border-red-800 bg-red-50 text-red-950'
+  const style = h.state === 'accepted' ? 'border-green-800 bg-green-50 text-green-950' : h.state === 'hold_pending' ? 'border-[#1D3FAF] bg-blue-50 text-blue-950' : 'border-red-800 bg-red-50 text-red-950'
   const Icon = h.state === 'accepted' ? CircleCheck : h.state === 'hold_pending' ? Clock : TriangleAlert
   const text = h.state === 'accepted' ? t('hold.accepted', { name }) : h.state === 'declined' ? t('hold.declined', { name, reason: t(`declineReason.${h.reason ?? 'other'}`) })
     : h.state === 'timeout' ? t('hold.timeout', { name }) : t('hold.sent', { name })
@@ -152,7 +152,7 @@ export function CaseOptions({ token }: { token: string }) {
       <h2 id="opt-title" className="text-xl font-semibold">{t('options.title')}</h2>
       <p className="text-sm text-muted-foreground">{t('options.how', { limit: d.time_limit_min })}</p>
       {d.flood?.active.length ? (
-        <p role="status" className="flex items-start gap-2 rounded-md border border-[#0b5cad] bg-blue-50 p-2 text-base text-blue-950">
+        <p role="status" className="flex items-start gap-2 rounded-md border border-[#1D3FAF] bg-blue-50 p-2 text-base text-blue-950">
           <CloudRain aria-hidden className="mt-0.5 size-5 shrink-0" />
           {t('options.floodBanner', { spots: d.flood.active.map((a) => a.name).join(', '), mm: d.flood.threshold_mm_per_h, r: d.flood.block_radius_m })}
         </p>

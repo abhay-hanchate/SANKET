@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "SANKET",
-    "screensHeading": "SANKET screens"
+    "name": "Goldline",
+    "screensHeading": "Goldline screens"
   },
   "nav": {
     "label": "Screens"
@@ -59,8 +59,10 @@
       "handshake": "Requests and answers",
       "eta": "ETA to this hospital",
       "devicePosition": "Your live position on the route",
-      "messages": "All messages SANKET would send",
-      "trust": "Trust scores: claims, arrivals and refusals"
+      "messages": "All messages Goldline would send",
+      "trust": "Trust scores: claims, arrivals and refusals",
+      "homeCases": "Count of active cases",
+      "homeHospitals": "Count of hospitals on the map"
     }
   },
   "dispatcher": {
@@ -508,7 +510,7 @@
   },
   "messages": {
     "title": "Message log",
-    "rule": "Every SMS SANKET would send is written here. No message actually leaves the system (no SMS provider in the MVP).",
+    "rule": "Every SMS Goldline would send is written here. No message actually leaves the system (no SMS provider in the MVP).",
     "case": "Case code",
     "role": "Recipient",
     "language": "Message language",
@@ -546,5 +548,25 @@
     "list": "{{n}} hospitals",
     "empty": "No hospital has said yes to a case yet.",
     "loadError": "Could not load the trust scores. Retrying…"
+  },
+  "home": {
+    "title": "Who is using this screen?",
+    "for": {
+      "dispatcher": "Control room: new cases, the map, hospital choice",
+      "hospital": "Emergency desk: incoming patients and the 90-second answer",
+      "driver": "Ambulance crew: where to go, turns, condition updates",
+      "family": "Relatives: which hospital, when, and what to do",
+      "trust": "How often hospitals kept their yes",
+      "messages": "Every SMS the system would send"
+    },
+    "tagline": "The golden hour, routed.",
+    "sub": "Mumbai ambulances get a hospital that can treat the patient, a warned team at the door, and a family that knows where to go.",
+    "start": "Start a case",
+    "openDesk": "Open the dispatcher desk",
+    "stats": {
+      "cases": "cases on the road now",
+      "hospitals": "hospitals on the map",
+      "kept": "of hospital yeses kept"
+    }
   }
 }

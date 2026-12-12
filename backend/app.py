@@ -1,4 +1,4 @@
-"""SANKET MVP backend entry point. Run: uvicorn app:app --reload (from backend/)."""
+"""Goldline MVP backend entry point. Run: uvicorn app:app --reload (from backend/)."""
 import asyncio
 import logging
 from contextlib import asynccontextmanager
@@ -301,7 +301,7 @@ async def turned_away(case_token: str, svc: HandshakeService = Depends(get_hands
 def trust_summary(svc: HandshakeService = Depends(get_handshake_service)) -> dict:
     """S9.1 trust metrics from this session's events (claims matched at the door; 2+ hospitals tried)."""
     return {**svc.run(trust.summary),
-            "provenance": {"id": "sanket_events", "name": "SANKET event log (this system's database)", "kind": "live",
+            "provenance": {"id": "sanket_events", "name": "Goldline event log (this system's database)", "kind": "live",
                            "url": None, "fetched_at": None, "licence": None}}
 
 
@@ -337,9 +337,9 @@ async def dead_zone(case_token: str, d: DeadZone, svc: HandshakeService = Depend
 @app.get("/api/messages")
 def messages(case: str | None = Query(None, max_length=20), role: Literal["family", "hospital", "crew"] | None = None,
              language: Literal["en", "hi", "mr"] | None = None, svc: HandshakeService = Depends(get_handshake_service)) -> dict:
-    """S8.2 message log: every SMS SANKET would send (plan.md §5), newest first."""
+    """S8.2 message log: every SMS Goldline would send (plan.md §5), newest first."""
     return {"messages": svc.run(sms.listing, case.upper() if case else None, role, language),
-            "provenance": {"id": "sanket_sms_log", "name": "SANKET message log (this system's database)", "kind": "live",
+            "provenance": {"id": "sanket_sms_log", "name": "Goldline message log (this system's database)", "kind": "live",
                            "url": None, "fetched_at": None, "licence": None},
             "demo_recipient": sms.DEMO_RECIPIENT}
 

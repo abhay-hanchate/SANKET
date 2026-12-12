@@ -24,7 +24,7 @@ type FamilyView = {
 
 const SOURCES: ScreenSource[] = [
   { id: 'osm', name: 'Hospital record (OpenStreetMap and public hospital lists, linked per value)', kind: 'real', url: 'https://www.openstreetmap.org/copyright', licence: 'ODbL 1.0', usedForKey: 'dataSources.usedFor.hospitalsOsm' },
-  { id: 'sanket_events', name: 'SANKET event log (this system’s database)', kind: 'live', usedForKey: 'dataSources.usedFor.handshake' },
+  { id: 'sanket_events', name: 'Goldline event log (this system’s database)', kind: 'live', usedForKey: 'dataSources.usedFor.handshake' },
   { id: 'graphhopper', name: 'GraphHopper 11.1 routes on OpenStreetMap roads', kind: 'computed', url: 'https://www.graphhopper.com/open-source/', licence: 'Apache 2.0 (software); map data ODbL 1.0', usedForKey: 'dataSources.usedFor.eta' },
   { id: 'tomtom_flow', name: 'TomTom Traffic Flow API (flowSegmentData)', kind: 'live', url: 'https://developer.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data', usedForKey: 'dataSources.usedFor.traffic' },
 ]
@@ -49,7 +49,7 @@ function TokenEntry() {
   return (
     <form className="mx-auto flex w-full max-w-md flex-col gap-3 p-6" onSubmit={(e) => { e.preventDefault(); if (v.trim()) void nav(`/family/${v.trim().toUpperCase()}`) }}>
       <label className="flex flex-col gap-2 text-lg font-medium">{t('family.enterToken')}
-        <input className="min-h-14 rounded-md border px-3 font-mono text-2xl" value={v} onChange={(e) => setV(e.target.value)} placeholder="C-XXXXXX" autoCapitalize="characters" />
+        <input className="min-h-14 rounded-md border px-3 token text-2xl" value={v} onChange={(e) => setV(e.target.value)} placeholder="C-XXXXXX" autoCapitalize="characters" />
       </label>
       <Button type="submit" className="min-h-14 text-lg">{t('family.open')}</Button>
     </form>
@@ -88,7 +88,7 @@ export default function Family() {
   return (
     <section className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="font-mono text-base">{token}</span>
+        <span className="token text-base">{token}</span>
         <span className={`flex items-center gap-1 text-base ${live ? 'text-green-800' : 'text-amber-800'}`}>
           {live ? <Wifi aria-hidden className="size-5" /> : <WifiOff aria-hidden className="size-5" />}{live ? t('hospitalScreen.live') : t('hospitalScreen.offline')}
         </span>

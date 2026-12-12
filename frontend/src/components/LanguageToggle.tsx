@@ -9,7 +9,7 @@ export function LanguageToggle() {
   const current = i18n.resolvedLanguage
   return (
     <div role="group" aria-label={t('language.label')} className="flex items-center gap-1">
-      <Languages aria-hidden className="size-5 text-muted-foreground" />
+      <Languages aria-hidden className="size-5 text-white/70 max-[1439px]:hidden" />
       {SUPPORTED_LANGUAGES.map((lng) => (
         <button
           key={lng}
@@ -18,8 +18,8 @@ export function LanguageToggle() {
           aria-pressed={current === lng}
           onClick={() => void i18n.changeLanguage(lng)}
           className={cn(
-            'min-h-12 min-w-12 rounded-md border px-3 text-base font-medium hover:bg-muted',
-            current === lng && 'border-primary bg-primary text-primary-foreground hover:bg-primary',
+            'min-h-12 min-w-12 rounded-md border border-white/25 px-2 sm:px-3 text-base font-medium text-white hover:bg-white/10',
+            current === lng && 'border-white bg-white text-ink hover:bg-white',
           )}
         >
           {t(`language.${lng}`)}

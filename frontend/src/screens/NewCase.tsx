@@ -31,8 +31,8 @@ function Choice<T extends string>({ value, options, onChange, label, render }: {
         const on = value === o
         return (
           <button key={o} type="button" aria-pressed={on} onClick={() => onChange(on ? null : o)}
-            className={cn('flex min-h-12 items-center gap-2 rounded-lg border-2 px-3 text-base font-medium',
-              on ? 'border-[#0b5cad] bg-[#0b5cad] text-white' : 'border-slate-300 hover:bg-muted')}>
+            className={cn('flex min-h-12 items-center gap-2 rounded-lg border-2 bg-white px-3 text-base font-medium',
+              on ? 'border-[#1D3FAF] bg-[#1D3FAF] text-white' : 'border-slate-300 hover:bg-muted')}>
             {on ? <Check aria-hidden className="size-5" /> : null}
             {render(o)}
           </button>
@@ -92,7 +92,7 @@ export default function NewCase() {
       <section className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4">
         <h1 className="text-2xl font-semibold">{t('newCase.created')}</h1>
         <p className="text-base">{t('newCase.tokenIs')}</p>
-        <p className="rounded-lg border-2 border-[#0b5cad] p-4 text-center font-mono text-4xl font-bold tracking-widest" lang="en">{submit.token}</p>
+        <p className="rounded-lg border-2 border-[#1D3FAF] p-4 text-center token text-4xl font-bold tracking-widest" lang="en">{submit.token}</p>
         <CaseOptions token={submit.token} />
         <Link to="/dispatcher" className="flex min-h-12 items-center justify-center gap-2 rounded-lg border px-4 text-base font-medium hover:bg-muted">
           <ArrowLeft aria-hidden className="size-5" />{t('newCase.back')}
@@ -151,7 +151,7 @@ export default function NewCase() {
                 <span>{t(`vital.${key}`)}</span>
                 <input inputMode="numeric" value={raw} aria-invalid={bad}
                   onChange={(e) => setVitals((v) => ({ ...v, [key]: e.target.value.replace(/[^0-9]/g, '') }))}
-                  className={cn('min-h-12 rounded-md border-2 px-3 text-lg', bad ? 'border-red-700' : 'border-slate-300')} />
+                  className={cn('min-h-12 rounded-md border-2 bg-white px-3 text-lg', bad ? 'border-red-700' : 'border-slate-300')} />
                 {bad ? <span className="text-sm text-red-800">{t('newCase.outOfRange', { min, max })}</span> : null}
               </label>
             )
@@ -161,7 +161,7 @@ export default function NewCase() {
 
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-lg font-semibold">{t('newCase.pickup')}</legend>
-        <button type="button" onClick={locate} className="flex min-h-12 items-center gap-2 self-start rounded-lg border-2 px-3 text-base font-medium hover:bg-muted">
+        <button type="button" onClick={locate} className="flex min-h-12 items-center gap-2 self-start rounded-lg border-2 bg-white px-3 text-base font-medium hover:bg-muted">
           <LocateFixed aria-hidden className="size-5" />{t('newCase.useLocation')}
         </button>
         <p role="status" className="text-base">
@@ -176,7 +176,7 @@ export default function NewCase() {
       ) : null}
       <button type="submit" disabled={!condition || submit.status === 'sending' || VITALS.some(({ key, min, max }) => {
         const raw = vitals[key]?.trim(); if (!raw) return false; const n = Number(raw); return n < min || n > max })}
-        className="flex min-h-14 items-center justify-center gap-2 rounded-lg bg-[#0b5cad] px-4 text-lg font-semibold text-white disabled:opacity-50">
+        className="flex min-h-14 items-center justify-center gap-2 rounded-lg bg-[#1D3FAF] px-4 text-lg font-semibold text-white disabled:opacity-50">
         <Send aria-hidden className="size-5" />{submit.status === 'sending' ? t('newCase.sending') : t('newCase.create')}
       </button>
       {!condition ? <p className="text-sm text-muted-foreground">{t('newCase.pickCondition')}</p> : null}

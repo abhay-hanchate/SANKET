@@ -1,14 +1,36 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/anek-latin/standard.css";
+@import "@fontsource-variable/anek-devanagari/standard.css";
 @import "@fontsource-variable/noto-sans-devanagari";
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+    /* Goldline palette. Greys lean toward the navy ink so every screen reads as one system. */
+    --color-black: #13203A;
+    --color-slate-50: #F2F5F8;
+    --color-slate-100: #E8EDF3;
+    --color-slate-200: #D6DEE8;
+    --color-slate-300: #B9C5D4;
+    --color-slate-400: #8D9DB3;
+    --color-slate-500: #66778F;
+    --color-slate-600: #4C5C73;
+    --color-slate-700: #36455C;
+    --color-slate-800: #233149;
+    --color-slate-900: #13203A;
+    --color-blue-50: #EDF1FC;
+    --color-blue-700: #1D3FAF;
+    --color-blue-800: #183594;
+    --color-blue-950: #0E1F59;
+    --color-gold: #F5B700;
+    --color-ink: #13203A;
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', 'Noto Sans Devanagari Variable', sans-serif;
+    --font-sans: 'Anek Latin Variable', 'Anek Devanagari Variable', 'Noto Sans Devanagari Variable', system-ui, sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -50,30 +72,30 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --background: #F2F5F8;
+    --foreground: #13203A;
+    --card: #FFFFFF;
+    --card-foreground: #13203A;
+    --popover: #FFFFFF;
+    --popover-foreground: #13203A;
+    --primary: #1D3FAF;
+    --primary-foreground: #FFFFFF;
+    --secondary: #E8EDF3;
+    --secondary-foreground: #13203A;
+    --muted: #E8EDF3;
+    --muted-foreground: #4C5C73;
+    --accent: #E8EDF3;
+    --accent-foreground: #13203A;
+    --destructive: #B42318;
+    --border: #D6DEE8;
+    --input: #B9C5D4;
+    --ring: #1D3FAF;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
+    --radius: 0.5rem;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);
@@ -129,3 +151,51 @@
     @apply font-sans;
     }
 }
+
+@layer base {
+  html {
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-weight: 450;
+    font-feature-settings: "tnum" 0;
+  }
+  h1, h2, h3 {
+    font-stretch: 87.5%;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  h1 { font-size: 1.85rem; }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-blue-700);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@utility nums { font-variant-numeric: tabular-nums; }
+
+
+/* Case tokens and other codes: same-width digits and open spacing instead of a monospace face. */
+@utility token {
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+/* Home: the single orchestrated moment. The pulse draws once, the name settles, the tiles follow. */
+.pulse-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pulse-draw 1.6s cubic-bezier(0.76, 0, 0.24, 1) 0.2s forwards; filter: drop-shadow(0 0 6px oklch(0.84 0.17 85 / 0.6)); }
+.hero-word { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.role-tile { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms; }
+.role-tile:nth-child(3) { animation-delay: 60ms } .role-tile:nth-child(4) { animation-delay: 120ms } .role-tile:nth-child(5) { animation-delay: 180ms }
+.role-tile:nth-child(6) { animation-delay: 240ms } .role-tile:nth-child(7) { animation-delay: 300ms }
+@media (hover: hover) { .role-tile:hover { transform: translateY(-3px); } }
+@keyframes pulse-draw { to { stroke-dashoffset: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .pulse-line { stroke-dashoffset: 0; animation: none; } .hero-word, .role-tile { animation: none; } }

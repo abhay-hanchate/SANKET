@@ -56,7 +56,7 @@ class TrafficService:
                 "licence": "TomTom API terms (evaluation key)",
                 "fetched_at": fetched_at.isoformat() if fetched_at else None,
                 "notes": ["Speeds are for the TomTom road segment nearest the point",
-                          "speed_ratio = currentSpeed / freeFlowSpeed is computed by SANKET"]}
+                          "speed_ratio = currentSpeed / freeFlowSpeed is computed by Goldline"]}
 
     @staticmethod
     def _parse(body: dict) -> dict:

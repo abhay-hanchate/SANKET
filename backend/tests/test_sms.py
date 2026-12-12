@@ -42,7 +42,7 @@ def test_same_destination_again_sends_nothing_and_language_defaults_to_english(c
     cases.choose_destination(conn, t, a, None)
     cases.choose_destination(conn, t, a, None)
     [r] = rows(conn, t)
-    assert r["language"] == "en" and r["text"].startswith("SANKET: The ambulance is taking your family member to P D Hinduja")
+    assert r["language"] == "en" and r["text"].startswith("Goldline: The ambulance is taking your family member to P D Hinduja")
 
 
 def test_listing_filters_newest_first(conn):

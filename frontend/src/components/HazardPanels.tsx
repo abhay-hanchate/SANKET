@@ -7,7 +7,7 @@ import { RAIN_COLOURS, RAIN_TEXT, type FloodSpotRain, type RainLevel, type RainR
 export function LevelBadge({ level }: { level: RainLevel }) {
   const { t } = useTranslation()
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0b1f5c] px-2.5 py-1 text-sm font-semibold"
+    <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#13203A] px-2.5 py-1 text-sm font-semibold"
       style={{ background: RAIN_COLOURS[level], color: RAIN_TEXT[level] }}>
       <span aria-hidden>≈</span>{t(`flood.level.${level}`)}
     </span>

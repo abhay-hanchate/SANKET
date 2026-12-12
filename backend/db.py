@@ -1,4 +1,4 @@
-"""SANKET database: plain SQLite (BUILD_SECTIONS.md 1.5: no SpatiaLite), stdlib sqlite3.
+"""Goldline database: plain SQLite (BUILD_SECTIONS.md 1.5: no SpatiaLite), stdlib sqlite3.
 
     cd backend
     .venv\\Scripts\\python db.py          # create backend/sanket.sqlite, load hospitals, check counts

@@ -152,7 +152,7 @@ class CaseService:
         conn = db.connect(self.path)
         try:
             return {"cases": list_active(conn),
-                    "provenance": {"id": "sanket_cases", "name": "SANKET case log (this system's database)",
+                    "provenance": {"id": "sanket_cases", "name": "Goldline case log (this system's database)",
                                    "kind": "live", "url": None, "fetched_at": None, "licence": None}}
         finally:
             conn.close()
