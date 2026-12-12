@@ -124,4 +124,13 @@ describe('CasesPanel', () => {
     expect(screen.getByText('T2')).toBeInTheDocument()
     expect(screen.getAllByText('unknown')).toHaveLength(2)
   })
+
+  it('active case shows an automatic switch to the standby', async () => {
+    const { CasesPanel } = await import('@/components/CasesPanel')
+    const { MemoryRouter } = await import('react-router')
+    render(<MemoryRouter><CasesPanel failed={false} cases={[{ case_token: 'T3', created_at: '2026-12-12T11:00:00+00:00', updated_at: null, status: 'open',
+      condition: 'stroke', age_band: null, sex: null, destination_hospital_id: 'h:2', destination_name: 'Bombay Hospital', standby_hospital_id: null, standby_name: null,
+      switch: { from: { id: 'h:1', name: 'Hinduja' }, to: { id: 'h:2', name: 'Bombay Hospital' }, why: 'declined', reason: 'on_diversion', at: '2026-12-12T11:05:00+00:00' } }]} /></MemoryRouter>)
+    expect(screen.getByText(/Re-routed: Hinduja said no \(On diversion\)\. Now go to Bombay Hospital\./)).toBeInTheDocument()
+  })
 })

@@ -134,3 +134,21 @@ def test_decline_via_api_reroutes(env):
         assert cl.get(f"/api/inbox/{b}").json()["requests"][0]["state"] == "hold_pending"
     finally:
         app_module.app.dependency_overrides.clear()
+
+
+def test_last_switch_names_who_said_no_and_the_new_destination(tmp_path):
+    import cases
+    conn = db.connect(tmp_path / "s.sqlite"); db.init_schema(conn); db.load_hospitals(conn)
+    a, b = [r[0] for r in conn.execute("SELECT id FROM hospitals LIMIT 2")]
+    with conn:
+        conn.execute("INSERT INTO cases(case_token, created_at, condition, destination_hospital_id, standby_hospital_id) "
+                     "VALUES('C-SW0001', ?, 'stroke', ?, ?)", (hs.now_iso(), a, b))
+    assert hs.last_switch(conn, "C-SW0001") is None
+    hs.apply(conn, "C-SW0001", a, "hold_sent")
+    hs.apply(conn, "C-SW0001", a, "declined", {"reason": "no_bed"})
+    hs.after_no(conn, "C-SW0001", a)
+    sw = hs.last_switch(conn, "C-SW0001")
+    assert (sw["from"]["id"], sw["to"]["id"], sw["why"], sw["reason"]) == (a, b, "declined", "no_bed")
+    assert sw["from"]["name"] and sw["to"]["name"]
+    [row] = cases.list_active(conn)
+    assert row["switch"]["to"]["id"] == b and row["destination_hospital_id"] == b

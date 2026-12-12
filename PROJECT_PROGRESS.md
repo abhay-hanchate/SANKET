@@ -121,7 +121,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 21. S5.5 offline PWA: deferred after the MVP (user decision 2026-12-13). Not built; the pitch shows it with screenshots and the 02 §6 description only.
 22. S5.6 part 1 done: 3-tap condition update on the driver screen (condition → trend → send), live on the hospital card; the case condition changes if the crew picks another. Gap: a changed condition does not re-check the hospital's capabilities yet (S6 backup switch).
 23. S5.6 voice note deferred after the MVP (user decision 2026-12-13); pitch only. S5 PR opened (awaiting approval).
-24. Next: S6 backup switch shown on driver + family screens.
+24. S5 merged (PR #8). S6.1 done on feat/s6-backup: the switch to the standby (or "no backup yet") is shown on the driver (banner + voice) and the dispatcher's active-cases panel (live). The family screen gets it in S7. Gap: the driver's new line takes ~8 s because /drive re-routes with live traffic.
+25. Next: S7 family dashboard.
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.

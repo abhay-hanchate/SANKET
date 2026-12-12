@@ -343,7 +343,8 @@ def drive_view(conn, case_token: str, lat: float | None, lon: float | None, rang
     case = conn.execute("SELECT * FROM cases WHERE case_token = ?", (case_token,)).fetchone()
     if case is None:
         return None
-    out = {"case_token": case_token, "condition": case["condition"], "destination": None, "route": None, "hold": None}
+    out = {"case_token": case_token, "condition": case["condition"], "destination": None, "route": None, "hold": None,
+           "switch": handshake.last_switch(conn, case_token)}
     hid = case["destination_hospital_id"]
     if hid is None:
         return out

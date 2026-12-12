@@ -207,6 +207,20 @@ def after_no(conn: sqlite3.Connection, case_token: str, hospital_id: str, now: d
     return out
 
 
+def last_switch(conn: sqlite3.Connection, case_token: str) -> dict | None:
+    """S6.1: the latest automatic switch for a case, for the driver and dispatcher screens:
+    who said no (declined with reason / cannot_take / timeout = no answer in 90 s), and the new destination (None = no standby)."""
+    e = conn.execute("SELECT type, payload, created_at FROM events WHERE case_token = ? AND type IN ('destination_changed', 'no_standby') "
+                     "ORDER BY id DESC LIMIT 1", (case_token,)).fetchone()
+    if e is None:
+        return None
+    p = json.loads(e["payload"])
+    name = lambda hid: (conn.execute("SELECT name FROM hospitals WHERE id = ?", (hid,)).fetchone() or [None])[0] if hid else None
+    st = state_of(conn, case_token, p["from"])
+    return {"from": {"id": p["from"], "name": name(p["from"])}, "to": {"id": p["to"], "name": name(p["to"])} if p["to"] else None,
+            "why": st["state"], "reason": st["reason"], "at": e["created_at"]}
+
+
 async def publish_all(changes: list[dict]):
     for c in changes:
         if c.get("type") == "destination":
