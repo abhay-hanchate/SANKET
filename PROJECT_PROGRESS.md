@@ -104,7 +104,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 7. S2 merged (PR #5, 2026-12-12, approved by the user). S3 on `feat/s3-recommendation`.
 8. S3.1 done: new-case form at /dispatcher/new (button on the cases panel). `POST /api/cases` validates input, refuses any extra field (no name can be stored), returns a token like C-V3Z9C7 and logs a `case_created` event. Vitals optional (blank = unknown; bounds only catch typos). Pickup = device geolocation or unknown. `SANKET_DB` env var points the backend at another database (used for browser tests so the real DB gets no test cases).
    Known gap: about one vitest run in five right after adding test files fails to start (duplicate-suite / jest-dom not loaded), then passes on rerun; not the dep optimizer (off by default) nor drive-letter case (tested).
-9. Next: S3.2 candidate filter (stabilise-first, capability gate, 60-min limit).
+9. S3.2 done: `backend/candidates.py`, `GET /api/cases/{token}/candidates`. Gate per condition (STEMI cath_lab; stroke CT + thrombolysis; trauma trauma_centre; obstetric obstetrics_emergency + blood_bank + NICU, standing in for "OT" which is not in our data; burns; stabilise-first/other emergency_24x7). Unconfirmed hospitals kept with the missing capability named. Real data from Hindmata: stroke confirmed = 4 (Hinduja 2.6 km first); STEMI confirmed = 15. Data gap seen: KEM has no quoted 24×7-emergency source, so it is "unconfirmed" for cardiac arrest.
+10. Next: S3.3 route + traffic range per candidate (GraphHopper × sampled TomTom).
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.

@@ -4,6 +4,7 @@ from functools import lru_cache
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
+import candidates
 import cases
 import deadzones
 import hospitals
@@ -98,3 +99,17 @@ def active_cases(svc: cases.CaseService = Depends(get_case_service)) -> dict:
 def create_case(case: cases.NewCase, svc: cases.CaseService = Depends(get_case_service)) -> dict:
     """Create a case from the desk form (S3.1). Returns its token; no patient name is ever stored."""
     return svc.create(case)
+
+
+@lru_cache
+def get_candidate_service() -> candidates.CandidateService:
+    return candidates.CandidateService()
+
+
+@app.get("/api/cases/{case_token}/candidates")
+def case_candidates(case_token: str, svc: candidates.CandidateService = Depends(get_candidate_service)) -> dict:
+    """Capability-gated shortlist for a case (S3.2). Unconfirmed hospitals are kept and labelled."""
+    out = svc.get(case_token)
+    if out is None:
+        raise HTTPException(status_code=404, detail="unknown case token")
+    return out
