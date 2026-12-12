@@ -20,6 +20,7 @@ import db
 import floodblock
 import handshake
 import sms
+import trust
 import hospitals
 import routing
 import traffic
@@ -282,6 +283,26 @@ async def crew_update(case_token: str, u: CrewUpdate, svc: HandshakeService = De
         raise HTTPException(status_code=404, detail="unknown case token")
     await publish_eta([m])
     return m
+
+
+@app.post("/api/cases/{case_token}/turned-away")
+async def turned_away(case_token: str, svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+    """S9.1: refused at the door. Logged for the trust score, then re-routed to the standby at once."""
+    r = svc.run(crew.turned_away, case_token)
+    if r is None:
+        raise HTTPException(status_code=404, detail="unknown case token or no destination")
+    m, changes = r
+    await publish_eta([m])
+    await handshake.publish_all(changes)
+    return {**m, "rerouted": next((c for c in changes if c.get("type") == "destination"), None)}
+
+
+@app.get("/api/trust")
+def trust_summary(svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+    """S9.1 trust metrics from this session's events (claims matched at the door; 2+ hospitals tried)."""
+    return {**svc.run(trust.summary),
+            "provenance": {"id": "sanket_events", "name": "SANKET event log (this system's database)", "kind": "live",
+                           "url": None, "fetched_at": None, "licence": None}}
 
 
 @app.post("/api/cases/{case_token}/arrived")

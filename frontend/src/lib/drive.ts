@@ -42,6 +42,13 @@ export async function sendArrived(token: string): Promise<{ at: string }> {
   return (await r.json()) as { at: string }
 }
 
+/** S9.1 refused at the door: logged for the trust score; the case re-routes to the standby at once. */
+export async function sendTurnedAway(token: string): Promise<{ at: string }> {
+  const r = await fetch(`/api/cases/${encodeURIComponent(token)}/turned-away`, { method: 'POST' })
+  if (!r.ok) throw new Error(`/turned-away: HTTP ${r.status}`)
+  return (await r.json()) as { at: string }
+}
+
 /** Map source ids for the driver route line and destination dot. */
 export const ROUTE_SOURCE = 'drive-route'
 export const DEST_SOURCE = 'drive-dest'

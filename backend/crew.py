@@ -11,6 +11,7 @@ import sqlite3
 from datetime import datetime, timezone
 from typing import Literal
 
+import handshake
 import sms
 
 Trend = Literal["better", "same", "worse"]
@@ -52,3 +53,20 @@ def arrive(conn: sqlite3.Connection, token: str, now: datetime | None = None) ->
                      (token, case["destination_hospital_id"], at))
         sms.send_sms(conn, token, "arrived", now)
     return {"type": "arrived", "case_token": token, "hospital_id": case["destination_hospital_id"], "already": False, "at": at}
+
+
+def turned_away(conn: sqlite3.Connection, token: str, now: datetime | None = None) -> tuple[dict, list[dict]] | None:
+    """S9.1: the crew was refused at the door of the current destination. Logged as turned_away (the trust score's
+    "not matched"), then the case re-routes to the standby at once, as for a decline (Never-Wait)."""
+    case = conn.execute("SELECT status, destination_hospital_id FROM cases WHERE case_token = ?", (token,)).fetchone()
+    if case is None or case["destination_hospital_id"] is None:
+        return None
+    t = now or datetime.now(timezone.utc)
+    at = t.isoformat(timespec="seconds")
+    hid = case["destination_hospital_id"]
+    with conn:
+        conn.execute("INSERT INTO events(case_token, hospital_id, type, actor, payload, created_at) VALUES(?, ?, 'turned_away', 'crew', NULL, ?)",
+                     (token, hid, at))
+        if case["status"] == "arrived":  # refused after the Arrived tap: the case is active again
+            conn.execute("UPDATE cases SET status = 'open', updated_at = ? WHERE case_token = ?", (at, token))
+    return {"type": "turned_away", "case_token": token, "hospital_id": hid, "at": at}, handshake.after_no(conn, token, hid, t)

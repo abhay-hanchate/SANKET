@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ClipboardPen, Flag, Send, X } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Ban, Check, ClipboardPen, Flag, Send, X } from 'lucide-react'
 import { CONDITIONS } from '@/lib/cases'
-import { sendArrived, sendCrewUpdate, type Trend } from '@/lib/drive'
+import { sendArrived, sendCrewUpdate, sendTurnedAway, type Trend } from '@/lib/drive'
 import { useTime } from '@/lib/format'
 
 /** S5.6 condition update in 3 taps: condition (current one pre-selected) → trend → send. */
@@ -26,6 +26,11 @@ export function CrewUpdate({ token, current }: { token: string; current: string 
     setArrived({ kind: 'sending' })
     sendArrived(token).then((r) => setArrived({ kind: 'done', at: r.at })).catch((e: unknown) => { console.error(e); setArrived({ kind: 'error' }) })
   }
+  const [refused, setRefused] = useState<'idle' | 'confirm' | 'sending' | 'done' | 'error'>('idle')
+  const turnAway = () => {
+    setRefused('sending')
+    sendTurnedAway(token).then(() => { setRefused('done'); setArrived({ kind: 'idle' }) }).catch((e: unknown) => { console.error(e); setRefused('error') })
+  }
   const chosen = condition ?? (CONDITIONS.includes(current as Condition) ? (current as Condition) : null)
 
   if (!open) {
@@ -39,6 +44,21 @@ export function CrewUpdate({ token, current }: { token: string; current: string 
           className="inline-flex min-h-14 items-center gap-2 rounded-md border-2 border-green-800 bg-green-50 px-5 text-xl font-semibold text-green-950 disabled:opacity-60">
           <Flag aria-hidden className="size-6" />{t('driver.arrived.button')}
         </button>
+        {refused === 'confirm' ? (
+          <span className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={turnAway} className="inline-flex min-h-14 items-center gap-2 rounded-md bg-red-800 px-5 text-xl font-bold text-white">
+              <Ban aria-hidden className="size-6" />{t('driver.refused.confirm')}
+            </button>
+            <button type="button" onClick={() => setRefused('idle')} className="min-h-14 rounded-md border px-4 text-lg">{t('crewUpdate.close')}</button>
+          </span>
+        ) : (
+          <button type="button" onClick={() => setRefused('confirm')} disabled={refused === 'sending'}
+            className="inline-flex min-h-14 items-center gap-2 rounded-md border-2 border-red-800 px-5 text-xl font-semibold text-red-900 disabled:opacity-60">
+            <Ban aria-hidden className="size-6" />{t('driver.refused.button')}
+          </button>
+        )}
+        {refused === 'done' ? <p role="status" className="text-lg font-semibold text-red-900">{t('driver.refused.done')}</p> : null}
+        {refused === 'error' ? <p role="alert" className="text-lg font-semibold text-red-800">{t('driver.refused.error')}</p> : null}
         {arrived.kind === 'done' ? <p role="status" className="flex items-center gap-2 text-lg text-green-900"><Check aria-hidden className="size-6" />{t('driver.arrived.done', { time: time(arrived.at) })}</p> : null}
         {arrived.kind === 'error' ? <p role="alert" className="text-lg font-semibold text-red-800">{t('driver.arrived.error')}</p> : null}
         {state.kind === 'sent' ? <p role="status" className="flex items-center gap-2 text-lg text-green-900"><Check aria-hidden className="size-6" />{t('crewUpdate.sent', { time: time(state.at) })}</p> : null}
