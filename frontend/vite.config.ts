@@ -16,6 +16,10 @@ export default defineConfig({
     host: true,
     port: 5173,
     // backend (uvicorn, port 8000) behind the same origin: no CORS setup needed on tablets
-    proxy: { '/api': process.env.SANKET_API ?? 'http://127.0.0.1:8000' },
+    // /ws: live handshake updates (WebSocket), same backend
+    proxy: {
+      '/api': process.env.SANKET_API ?? 'http://127.0.0.1:8000',
+      '/ws': { target: process.env.SANKET_API ?? 'http://127.0.0.1:8000', ws: true },
+    },
   },
 })

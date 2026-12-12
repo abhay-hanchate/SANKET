@@ -70,6 +70,6 @@ describe('CaseOptions', () => {
     expect(screen.getByText(/43 min .*This gap is within it/)).toBeInTheDocument()
     fireEvent.click(screen.getAllByRole('button', { name: 'Send here' })[1])
     expect(await screen.findByText(/Destination set: Tata Memorial Cancer Hospital \(your choice/)).toBeInTheDocument()
-    expect(JSON.parse(String(f.mock.calls[1]?.[1]?.body))).toEqual({ hospital_id: 'b', recommended_id: 'a' })
+    expect(JSON.parse(String(f.mock.calls[1]?.[1]?.body))).toEqual({ hospital_id: 'b', recommended_id: 'a', standby_id: 'a' })
   })
 })

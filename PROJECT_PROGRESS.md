@@ -109,7 +109,11 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
     Gaps: GraphHopper free-flow is optimistic for Mumbai, so ranges lean short; 3 samples per route cannot see every junction.
 11. S3.4 done: flood avoidance. Live rain ≥ 25 mm/h at a spot blocks a 150 m circle (GraphHopper custom model, priority 0); routes that cross it are re-routed and say "Avoids flooded X"; if no route avoids it, a warning names the spot. 69 backend + 24 frontend tests.
 12. S3.5 done: tiered ranking (T1 accepted / T2 confirmed / T3 unconfirmed, then slow end of range), one-line reasons, top-3 cards, bypass-check text (stroke 43 min, D'Anna 2026), one-tap "Send here" override logged as destination_chosen. Live stroke case from Hindmata: Hinduja 3–5, Reliance 6–7, Bombay 7–8 min. 74 backend + 25 frontend tests.
-13. Next: S3 PR to main (awaiting user approval to merge), then S4 hospital handshake.
+13. S3 merged (PR #6). S4.1 done: handshake state machine + WebSocket hub (backend/handshake.py).
+14. S4.2 done: hospital screen (live inbox, 90 s countdown, Accept / Decline + reason); dispatcher Send here sends the hold and shows the answer live. Countdown uses the device clock against the server deadline.
+15. S4.3 done: server 90 s timer (silence = decline), warm standby with heads-up, automatic switch to standby on decline/timeout, all steps logged. Found the cause of the "flaky" vitest start: a stale node_modules/.vite/lock file left when the Vite dev server is force-stopped; delete it after stopping Vite.
+16. S4.4 done: 60 s ETA heartbeat + team-ready checklist at ETA ≤ 10 min (basis: pickup→hospital drive time until S5 gives the live ambulance position).
+17. Next: S4 PR to main (awaiting user approval to merge), then S5 driver dashboard.
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.

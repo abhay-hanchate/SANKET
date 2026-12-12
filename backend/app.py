@@ -1,21 +1,89 @@
 """SANKET MVP backend entry point. Run: uvicorn app:app --reload (from backend/)."""
+import asyncio
+import logging
+from contextlib import asynccontextmanager
 from functools import lru_cache
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from typing import Literal
+
+from fastapi import Depends, FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
+from pydantic import BaseModel, ConfigDict
 from fastapi.middleware.cors import CORSMiddleware
 
 import candidates
 import cases
 import deadzones
+import eta
+import db
 import floodblock
+import handshake
 import hospitals
+import routing
 import traffic
 import weather
 from config import Settings, get_settings
 
 settings = get_settings()
 
-app = FastAPI(title=settings.app_name)
+log = logging.getLogger("sanket")
+
+
+async def _sweep_holds():
+    """S4.3: every SWEEP_S seconds, turn holds past their 90 s deadline into 'timeout' and switch to the standby."""
+    while True:
+        try:
+            conn = db.connect(db.DEFAULT_DB)
+            try:
+                changes = handshake.expire_due(conn)
+            finally:
+                conn.close()
+            await handshake.publish_all(changes)
+        except Exception:  # keep the timer alive; the next sweep retries
+            log.exception("hold sweep failed")
+        await asyncio.sleep(handshake.SWEEP_S)
+
+
+def live_ranges(origin, dests):
+    """Live drive-time range with TomTom traffic and active flood areas, as used for the case options."""
+    areas = floodblock.active_areas(get_rain_service().get()["spots"])
+    return routing.ranges_for(origin, dests, lambda la, lo: get_traffic_service().get(la, lo), flood_areas=areas)
+
+
+async def publish_eta(msgs: list[dict]):
+    for m in msgs:
+        await asyncio.gather(handshake.hub.send(f"hospital:{m['hospital_id']}", m), handshake.hub.send(f"case:{m['case_token']}", m),
+                             handshake.hub.send("dispatcher", m))
+
+
+def _beat_once(case_token: str | None = None) -> list[dict]:
+    conn = db.connect(db.DEFAULT_DB)
+    try:
+        if case_token is None:
+            return eta.beat(conn, live_ranges)
+        return [m for c in eta.accepted_cases(conn) if c["case_token"] == case_token for m in eta.update(conn, c, live_ranges)]
+    finally:
+        conn.close()
+
+
+async def _eta_heartbeat():
+    """S4.4: every 60 s, a fresh ETA for every accepted case; team-ready checklist at ETA <= 10 min."""
+    while True:
+        await asyncio.sleep(eta.HEARTBEAT_S)
+        try:
+            await publish_eta(await asyncio.to_thread(_beat_once))  # routing calls block: keep them off the event loop
+        except Exception:
+            log.exception("eta heartbeat failed")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    tasks = [asyncio.create_task(_sweep_holds()), asyncio.create_task(_eta_heartbeat())]
+    yield
+    for t in tasks:
+        t.cancel()
+
+
+app = FastAPI(title=settings.app_name, lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
@@ -104,14 +172,16 @@ def create_case(case: cases.NewCase, svc: cases.CaseService = Depends(get_case_s
 
 @lru_cache
 @app.post("/api/cases/{case_token}/destination")
-def choose_destination(case_token: str, d: cases.Destination, svc: cases.CaseService = Depends(get_case_service)) -> dict:
-    """Record the chosen hospital (recommended or override) and log a destination_chosen event (S3.5)."""
+async def choose_destination(case_token: str, d: cases.Destination, svc: cases.CaseService = Depends(get_case_service)) -> dict:
+    """Record the chosen hospital (recommended or override), log destination_chosen (S3.5),
+    and give the standby a heads-up (S4.3)."""
     try:
         out = svc.choose(case_token, d)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     if out is None:
         raise HTTPException(status_code=404, detail="unknown case token")
+    await handshake.publish_all(out.pop("changes"))
     return out
 
 
@@ -143,3 +213,84 @@ def case_routes(case_token: str, svc: candidates.CandidateService = Depends(get_
                     "threshold_mm_per_h": rain["thresholds_mm_per_h"]["flood_risk"],
                     "rain_fetched_at": rain["provenance"]["fetched_at"], "rain_error": rain["error"], "stale": rain["stale"]}
     return out
+
+
+# ---- S4.1 readiness handshake -------------------------------------------------------------
+class HandshakeService:
+    def __init__(self, path=db.DEFAULT_DB):
+        self.path = path
+
+    def run(self, fn, *a):
+        conn = db.connect(self.path)
+        try:
+            return fn(conn, *a)
+        finally:
+            conn.close()
+
+
+def get_handshake_service() -> HandshakeService:
+    return HandshakeService()
+
+
+class HandshakeEvent(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    hospital_id: str
+    # "timeout" is never accepted from a client: only the server's 90 s timer writes it
+    event: Literal["heads_up_sent", "hold_sent", "accepted", "declined", "cannot_take"]
+    reason: Literal[handshake.DECLINE_REASONS] | None = None  # type: ignore[valid-type]
+
+
+@app.post("/api/cases/{case_token}/handshake")
+async def handshake_event(case_token: str, e: HandshakeEvent, svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+    """Record one handshake step and push the new state to the hospital, case and dispatcher channels."""
+    try:
+        st = svc.run(handshake.apply, case_token, e.hospital_id, e.event, {"reason": e.reason} if e.reason else None)
+        extra = svc.run(handshake.after_no, case_token, e.hospital_id) if e.event == "declined" else []
+    except LookupError as err:
+        raise HTTPException(status_code=404, detail=str(err))
+    except handshake.InvalidTransition as err:
+        raise HTTPException(status_code=409, detail=str(err))
+    await handshake.hub.publish(st)
+    await handshake.publish_all(extra)
+    if e.event == "accepted":  # first ETA (and checklist if already <= 10 min) right away, not after 60 s
+        asyncio.create_task(_first_eta(case_token))
+    return {**st, "rerouted": next((c for c in extra if c.get("type") == "destination"), None)}
+
+
+async def _first_eta(case_token: str):
+    try:
+        await publish_eta(await asyncio.to_thread(_beat_once, case_token))
+    except Exception:
+        log.exception("first eta failed")
+
+
+@app.get("/api/inbox/{hospital_id:path}")
+def hospital_inbox(hospital_id: str, svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+    """Open heads-ups and holds for one hospital screen. Holds carry age band, sex, condition, vitals; never a name."""
+    return {"hospital_id": hospital_id, "requests": svc.run(handshake.inbox, hospital_id),
+            "incoming": svc.run(eta.incoming, hospital_id), "team_ready_min": eta.TEAM_READY_MIN, "heartbeat_s": eta.HEARTBEAT_S,
+            "hold_timeout_s": handshake.HOLD_TIMEOUT_S, "decline_reasons": list(handshake.DECLINE_REASONS)}
+
+
+async def _listen(channel: str, ws: WebSocket):
+    await handshake.hub.join(channel, ws)
+    try:
+        while True:
+            await ws.receive_text()  # clients only listen; actions go through POST so they are validated and logged
+    except WebSocketDisconnect:
+        handshake.hub.leave(channel, ws)
+
+
+@app.websocket("/ws/hospital/{hospital_id:path}")
+async def ws_hospital(ws: WebSocket, hospital_id: str):
+    await _listen(f"hospital:{hospital_id}", ws)
+
+
+@app.websocket("/ws/case/{case_token}")
+async def ws_case(ws: WebSocket, case_token: str):
+    await _listen(f"case:{case_token}", ws)
+
+
+@app.websocket("/ws/dispatcher")
+async def ws_dispatcher(ws: WebSocket):
+    await _listen("dispatcher", ws)
