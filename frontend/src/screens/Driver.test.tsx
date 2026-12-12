@@ -100,6 +100,15 @@ describe('Driver screen', () => {
     expect(await screen.findByText(/Re-routed: .* did not answer in 90 s\. Now go to Bombay Hospital\./)).toBeInTheDocument()
   })
 
+  it('does not mark a Hindi headline as English (screen readers use the page language)', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => ok(VIEW)))
+    await i18n.changeLanguage('hi')
+    renderAt('/driver?case=C-GVX5EW')
+    const h = await screen.findByText(/P D Hinduja Hospital & Medical Research Centre \(Mahim\) जाएँ/)
+    expect(h.closest('[lang="en"]')).toBeNull()
+    await i18n.changeLanguage('en')
+  })
+
   it('asks for the case token when none is set', () => {
     renderAt('/driver')
     expect(screen.getByLabelText('Case token')).toBeInTheDocument()
