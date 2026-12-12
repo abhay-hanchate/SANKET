@@ -1,13 +1,18 @@
 """SANKET MVP backend entry point. Run: uvicorn app:app --reload (from backend/)."""
 from functools import lru_cache
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from typing import Literal
+
+from fastapi import Depends, FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
+from pydantic import BaseModel, ConfigDict
 from fastapi.middleware.cors import CORSMiddleware
 
 import candidates
 import cases
 import deadzones
+import db
 import floodblock
+import handshake
 import hospitals
 import traffic
 import weather
@@ -143,3 +148,72 @@ def case_routes(case_token: str, svc: candidates.CandidateService = Depends(get_
                     "threshold_mm_per_h": rain["thresholds_mm_per_h"]["flood_risk"],
                     "rain_fetched_at": rain["provenance"]["fetched_at"], "rain_error": rain["error"], "stale": rain["stale"]}
     return out
+
+
+# ---- S4.1 readiness handshake -------------------------------------------------------------
+class HandshakeService:
+    def __init__(self, path=db.DEFAULT_DB):
+        self.path = path
+
+    def run(self, fn, *a):
+        conn = db.connect(self.path)
+        try:
+            return fn(conn, *a)
+        finally:
+            conn.close()
+
+
+def get_handshake_service() -> HandshakeService:
+    return HandshakeService()
+
+
+class HandshakeEvent(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    hospital_id: str
+    # "timeout" is never accepted from a client: only the server's 90 s timer writes it
+    event: Literal["heads_up_sent", "hold_sent", "accepted", "declined", "cannot_take"]
+    reason: Literal[handshake.DECLINE_REASONS] | None = None  # type: ignore[valid-type]
+
+
+@app.post("/api/cases/{case_token}/handshake")
+async def handshake_event(case_token: str, e: HandshakeEvent, svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+    """Record one handshake step and push the new state to the hospital, case and dispatcher channels."""
+    try:
+        st = svc.run(handshake.apply, case_token, e.hospital_id, e.event, {"reason": e.reason} if e.reason else None)
+    except LookupError as err:
+        raise HTTPException(status_code=404, detail=str(err))
+    except handshake.InvalidTransition as err:
+        raise HTTPException(status_code=409, detail=str(err))
+    await handshake.hub.publish(st)
+    return st
+
+
+@app.get("/api/inbox/{hospital_id:path}")
+def hospital_inbox(hospital_id: str, svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+    """Open heads-ups and holds for one hospital screen. Holds carry age band, sex, condition, vitals; never a name."""
+    return {"hospital_id": hospital_id, "requests": svc.run(handshake.inbox, hospital_id),
+            "hold_timeout_s": handshake.HOLD_TIMEOUT_S, "decline_reasons": list(handshake.DECLINE_REASONS)}
+
+
+async def _listen(channel: str, ws: WebSocket):
+    await handshake.hub.join(channel, ws)
+    try:
+        while True:
+            await ws.receive_text()  # clients only listen; actions go through POST so they are validated and logged
+    except WebSocketDisconnect:
+        handshake.hub.leave(channel, ws)
+
+
+@app.websocket("/ws/hospital/{hospital_id:path}")
+async def ws_hospital(ws: WebSocket, hospital_id: str):
+    await _listen(f"hospital:{hospital_id}", ws)
+
+
+@app.websocket("/ws/case/{case_token}")
+async def ws_case(ws: WebSocket, case_token: str):
+    await _listen(f"case:{case_token}", ws)
+
+
+@app.websocket("/ws/dispatcher")
+async def ws_dispatcher(ws: WebSocket):
+    await _listen("dispatcher", ws)
