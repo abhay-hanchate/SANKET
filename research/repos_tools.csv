@@ -5,17 +5,21 @@ RT03,Valhalla,https://github.com/valhalla/valhalla,check repo,Alternative,Time-d
 RT04,MapLibre GL JS,https://github.com/maplibre/maplibre-gl-js,BSD-3,Building block,Map rendering,S2.1,Check docs via Context7
 RT05,i18next / react-i18next,https://github.com/i18next/react-i18next,MIT,Building block,en/hi/mr translations,S0.3,
 RT06,shadcn/ui,https://github.com/shadcn-ui/ui,MIT,Building block,UI components,S0.2,
-RT07,FastAPI,https://github.com/fastapi/fastapi,MIT,Building block,Backend + WebSockets,S0.1; S4.1,
-RT08,pyosmium,https://github.com/osmcode/pyosmium,BSD-2,Building block,Crop OSM extract to MMR,S1.1,
-RT09,shapely,https://github.com/shapely/shapely,BSD-3,Building block,"Geometry (dedupe, tunnels on route)",S1.4; S5.4,
-RT10,sfbrigade/bats-server (Routed),https://github.com/sfbrigade/bats-server,AGPL-3.0,Reference,Real ringdown/pre-notification precedent,S4.2,"Design reference only, no code copied"
-RT11,AshutoshGitMirror/readyroute,https://github.com/AshutoshGitMirror/readyroute,see repo,Competitor (same PS),E[TTC] baseline to beat,Deck,Reference only
-RT12,LifeRoute,https://github.com/Nitinmurali5/LifeRoute,see repo,Reference,Constrained multi-objective selection pattern,S3.5,Weights not reused
-RT13,BedLink,https://github.com/Shreyas-84524/BedLink,see repo,Reference,Acceptance check before commit,S3.5; S4.1,Weights not reused
-RT14,Ambulance-Dispatcher,https://github.com/ShreyaKorde/Ambulance-Dispatcher,see repo,Reference,Atomic bed reservation idea,S4.1,Weights not reused
-RT15,T20-BedLink,https://github.com/harshthakur61/T20-BedLink,see repo,Reference,Staleness of readiness data,S3.5,
-RT16,hospital-bed-routing-system,https://github.com/SrijanMallick/hospital-bed-routing-system,see repo,Reference,Top-1 + 2 fallbacks pattern,S3.5,
-RT17,LithkeshBalajiB/goldenroute,https://github.com/LithkeshBalajiB,see repo,Anti-pattern,Asks for Aadhaar (privacy red flag),Deck,Shows what not to do; author profile URL (repo URL not recorded)
-RT18,Playwright MCP,https://github.com/microsoft/playwright-mcp,Apache-2.0,Dev tool,"Viewport tests, screenshots",S10.1,
-RT19,Chrome DevTools MCP,https://github.com/ChromeDevTools/chrome-devtools-mcp,Apache-2.0,Dev tool,Lighthouse accessibility audits,S10.2,
-RT20,Context7,https://github.com/upstash/context7,MIT,Dev tool,Current library docs,All,
+RT07,FastAPI,https://github.com/fastapi/fastapi,MIT,Building block,Backend + WebSockets,S0.1; S4.1,"v0.168.0; docs checked via Context7 (settings, TestClient)"
+RT08,Uvicorn,https://github.com/Kludex/uvicorn,BSD-3,Building block,ASGI server for FastAPI,S0.1,v0.56.0
+RT09,pydantic-settings,https://github.com/pydantic/pydantic-settings,MIT,Building block,Load backend/.env; SecretStr keeps the TomTom key out of logs,S0.1,v2.16.4
+RT10,httpx2,https://github.com/pydantic/httpx2,BSD-3,Dev tool,Test client transport (Starlette recommends it over httpx),S0.1,v2.18.1
+RT11,pytest,https://github.com/pytest-dev/pytest,MIT,Dev tool,Backend tests,All,v9.2.0
+RT12,pyosmium,https://github.com/osmcode/pyosmium,BSD-2,Building block,Crop OSM extract to MMR,S1.1,
+RT13,shapely,https://github.com/shapely/shapely,BSD-3,Building block,"Geometry (dedupe, tunnels on route)",S1.4; S5.4,
+RT14,sfbrigade/bats-server (Routed),https://github.com/sfbrigade/bats-server,AGPL-3.0,Reference,Real ringdown/pre-notification precedent,S4.2,"Design reference only, no code copied"
+RT15,AshutoshGitMirror/readyroute,https://github.com/AshutoshGitMirror/readyroute,see repo,Competitor (same PS),E[TTC] baseline to beat,Deck,Reference only
+RT16,LifeRoute,https://github.com/Nitinmurali5/LifeRoute,see repo,Reference,Constrained multi-objective selection pattern,S3.5,Weights not reused
+RT17,BedLink,https://github.com/Shreyas-84524/BedLink,see repo,Reference,Acceptance check before commit,S3.5; S4.1,Weights not reused
+RT18,Ambulance-Dispatcher,https://github.com/ShreyaKorde/Ambulance-Dispatcher,see repo,Reference,Atomic bed reservation idea,S4.1,Weights not reused
+RT19,T20-BedLink,https://github.com/harshthakur61/T20-BedLink,see repo,Reference,Staleness of readiness data,S3.5,
+RT20,hospital-bed-routing-system,https://github.com/SrijanMallick/hospital-bed-routing-system,see repo,Reference,Top-1 + 2 fallbacks pattern,S3.5,
+RT21,LithkeshBalajiB/goldenroute,https://github.com/LithkeshBalajiB,see repo,Anti-pattern,Asks for Aadhaar (privacy red flag),Deck,Shows what not to do; author profile URL (repo URL not recorded)
+RT22,Playwright MCP,https://github.com/microsoft/playwright-mcp,Apache-2.0,Dev tool,"Viewport tests, screenshots",S10.1,
+RT23,Chrome DevTools MCP,https://github.com/ChromeDevTools/chrome-devtools-mcp,Apache-2.0,Dev tool,Lighthouse accessibility audits,S10.2,
+RT24,Context7,https://github.com/upstash/context7,MIT,Dev tool,Current library docs,All,
