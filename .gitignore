@@ -16,6 +16,7 @@ venv/
 routing/*.jar
 routing/*.osm.pbf
 routing/graph-cache/
+routing/*.out
 data/raw/
 
 # Local DB, logs, OS/editor files

@@ -118,7 +118,7 @@ D_COLS = ["ID", "Name", "Provider", "URL / endpoint", "Licence / access", "Key n
 D = [
  ["India Hospital Directory (Living Atlas)","Esri India / NHP-MoHFW","https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0","Open REST","No","Hospital names, locations, types","S1.3; S2.2","Real","Tested (3 records pulled); ~38 hospital-class rows in Mumbai box",""],
  ["OpenStreetMap (Geofabrik western-zone extract)","OSM contributors / Geofabrik","https://download.geofabrik.de/asia/india/western-zone-latest.osm.pbf","ODbL 1.0","No","Roads, amenity=hospital, tunnel=yes, flood-spot coordinates","S1.1; S1.4; S1.6; S1.7","Real","Fetched 2026-12-12 (file Last-Modified 12 Dec 2026 00:21 GMT, 224.3 MB, sha256 516e09e0...); cropped to MMR box 72.77,18.89-73.20,19.35 -> 22.2 MB; verified complete","Provenance in data/sources/osm_extract.json; KEM Hospital not tagged amenity=hospital in OSM; Overpass not used (robots disallow)"],
- ["GraphHopper (self-hosted)","GraphHopper GmbH (Apache-2.0)","https://github.com/graphhopper/graphhopper","Apache-2.0","No","Routes, drive times, flood-area avoidance via custom models","S1.2; S3.3; S3.4","Real (computed on OSM)","To set up",""],
+ ["GraphHopper (self-hosted)","GraphHopper GmbH (Apache-2.0)","https://github.com/graphhopper/graphhopper","Apache-2.0","No","Routes, drive times, flood-area avoidance via custom models","S1.2; S3.3; S3.4","Real (computed on OSM)","Running locally: v11.1, car profile + turn restrictions, hybrid (LM) mode; 250,815 nodes / 306,610 edges","Speed (CH) mode rejects per-request custom_model, so LM is used for flood avoidance; times are free-flow"],
  ["TomTom Traffic Flow API (flowSegmentData)","TomTom","https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10/json","Freemium/Evaluation","Yes (backend/.env)","Live speed vs free-flow for drive-time range","S1.10; S3.3","Real (live)","Key tested 2026-12-12","Never log the key; 2-min cache"],
  ["Open-Meteo Forecast API","Open-Meteo","https://api.open-meteo.com/v1/forecast","Free, CC BY 4.0","No","Live hourly precipitation at each flood spot","S1.9; S2.3; S3.4","Real (live)","To integrate","No tide data"],
  ["OpenFreeMap tiles","OpenFreeMap","https://openfreemap.org","Free, OSM data","No","Base map tiles","S2.1","Real","To integrate",""],
@@ -135,7 +135,7 @@ D = [[f"DS{i:02d}"] + r for i, r in enumerate(D, 1)]
 # ---------- 4. Repos & tools ----------
 R_COLS = ["ID", "Name", "URL", "Licence", "Role", "What we take from it", "Feature / section", "Notes"]
 R = [
- ["GraphHopper","https://github.com/graphhopper/graphhopper","Apache-2.0","Building block","Routing engine","S1.2; S3.3; S3.4","Chosen (no Docker)"],
+ ["GraphHopper","https://github.com/graphhopper/graphhopper","Apache-2.0","Building block","Routing engine","S1.2; S3.3; S3.4","v11.1 jar (sha256 8462f758...), docs checked via Context7; no Docker"],
  ["OSRM","https://github.com/Project-OSRM/osrm-backend","BSD-2","Alternative","Backup router via WSL2","S1.2","Not used"],
  ["Valhalla","https://github.com/valhalla/valhalla","check repo","Alternative","Time-dependent routing reference","Deck","Not used in MVP"],
  ["MapLibre GL JS","https://github.com/maplibre/maplibre-gl-js","BSD-3","Building block","Map rendering","S2.1","Check docs via Context7"],

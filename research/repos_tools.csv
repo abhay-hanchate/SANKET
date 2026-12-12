@@ -1,5 +1,5 @@
 ﻿ID,Name,URL,Licence,Role,What we take from it,Feature / section,Notes
-RT01,GraphHopper,https://github.com/graphhopper/graphhopper,Apache-2.0,Building block,Routing engine,S1.2; S3.3; S3.4,Chosen (no Docker)
+RT01,GraphHopper,https://github.com/graphhopper/graphhopper,Apache-2.0,Building block,Routing engine,S1.2; S3.3; S3.4,"v11.1 jar (sha256 8462f758...), docs checked via Context7; no Docker"
 RT02,OSRM,https://github.com/Project-OSRM/osrm-backend,BSD-2,Alternative,Backup router via WSL2,S1.2,Not used
 RT03,Valhalla,https://github.com/valhalla/valhalla,check repo,Alternative,Time-dependent routing reference,Deck,Not used in MVP
 RT04,MapLibre GL JS,https://github.com/maplibre/maplibre-gl-js,BSD-3,Building block,Map rendering,S2.1,Check docs via Context7

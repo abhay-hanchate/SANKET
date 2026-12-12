@@ -7,9 +7,9 @@ S0.2,Frontend skeleton,"Vite+React+TS, Tailwind, shadcn, router with 6 screens",
 S0.3,i18n en/hi/mr,i18next JSON files + toggle on every screen,P0,Completed,#3,"feat/s0-foundation; key-parity check OK (14 keys x 3); Playwright: phone-language detection hi-IN/mr-IN/en/fr->en, toggle on all routes, persists on reload, html lang synced, Devanagari font loaded, 0 errors. hi/mr wording is a draft -> S10.3"
 S0.4,Data-sources panel,Reusable ⓘ panel + provenance format,P0,Completed,#3,"feat/s0-foundation; Provenance model (backend pydantic + TS type; kinds real/live/computed only); ⓘ panel on every screen via shell; pytest 8/8, vitest 3/3; Playwright 8 routes x 4 viewports: 48px button+close, fits, Escape closes, focus returns, 0 errors"
 S1.1,OSM extract + MMR crop,Geofabrik western zone → pyosmium crop,P0,Completed,,"feat/s1-data; routing/mmr.osm.pbf 22.2 MB from Geofabrik western-zone (12 Dec 2026); verify OK: 0 missing way-node refs, 5/5 road + 5/5 hospital probes, road extent within box+0.5deg; KEM not tagged hospital in OSM -> S1.5"
-S1.2,GraphHopper running,"Jar + config, KEM→Sion test",P0,In Progress,,feat/s1-data
-S1.3,Living Atlas hospitals,REST fetch with source,P0,Planned,,feat/s1-data
-S1.4,OSM hospitals + dedupe,"amenity=hospital, 150 m name dedupe",P0,Planned,,feat/s1-data
+S1.2,GraphHopper running,"Jar + config, KEM→Sion test",P0,Completed,,"feat/s1-data; GraphHopper 11.1 on mmr.osm.pbf (car + turn restrictions, LM mode); route test OK: KEM->Sion 4.85 km / 4.5 min free-flow (straight line 4.06 km); blocked-area custom_model reroutes around the box. Free-flow time is optimistic; TomTom factor in S3"
+S1.3,Living Atlas hospitals,REST fetch with source,P0,In Progress,,feat/s1-data
+S1.4,OSM hospitals + dedupe,"amenity=hospital, 150 m name dedupe",P0,Planned,,feat/s1-data; KEM is building=hospital (not amenity) in OSM: include building=hospital with a name
 S1.5,Curated capabilities,"~25 hospitals, URL per capability",P0,Planned,,feat/s1-data; must add KEM Hospital (not tagged amenity=hospital in OSM)
 S1.6,Flood spots,Researched named spots with source + OSM coords,P0,Planned,,feat/s1-data
 S1.7,Tunnels / dead zones,OSM tunnel=yes → geojson,P0,Planned,,feat/s1-data
