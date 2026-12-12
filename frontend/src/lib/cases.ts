@@ -57,3 +57,44 @@ export async function createCase(input: NewCaseInput): Promise<{ case_token: str
   if (!r.ok) throw new Error(`/api/cases: HTTP ${r.status}`)
   return (await r.json()) as { case_token: string; created_at: string }
 }
+
+export type RouteInfo = {
+  free_flow_min: number | null
+  range_min: [number, number] | null
+  distance_km?: number
+  samples_used?: number
+  road_closure_reported?: boolean
+  traffic_errors?: string[]
+  error: string | null
+}
+
+export type RoutedCandidate = {
+  hospital_id: string
+  name: string
+  gate: 'confirmed' | 'unconfirmed'
+  required: string[]
+  confirmed: string[]
+  missing: string[]
+  straight_line_m: number
+  within_limit: boolean | null
+  route: RouteInfo
+}
+
+export type CaseRoutes = {
+  case_token: string
+  condition: string
+  error?: 'pickup_unknown'
+  stabilise_first?: boolean
+  required?: string[]
+  requirement_note?: string | null
+  confirmed?: RoutedCandidate[]
+  unconfirmed?: RoutedCandidate[]
+  over_limit?: RoutedCandidate[]
+  time_limit_min?: number
+}
+
+export async function fetchCaseRoutes(token: string, signal?: AbortSignal): Promise<CaseRoutes> {
+  const r = await fetch(`/api/cases/${encodeURIComponent(token)}/routes`, { signal })
+  if (!r.ok) throw new Error(`/api/cases/${token}/routes: HTTP ${r.status}`)
+  return (await r.json()) as CaseRoutes
+}

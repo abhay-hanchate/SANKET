@@ -50,7 +50,9 @@
       "tunnelReports": "Reports of phone-signal loss in tunnels",
       "cases": "Active cases list (none until cases are created)",
       "caseInput": "Condition, age band, sex and vitals typed here",
-      "pickup": "Pickup location (only if you allow it)"
+      "pickup": "Pickup location (only if you allow it)",
+      "routes": "Road route and free-flow drive time to each hospital",
+      "traffic": "Live speed on sampled roads along each route (drive-time range)"
     }
   },
   "dispatcher": {
@@ -202,8 +204,7 @@
     "sending": "Saving…",
     "pickCondition": "Pick a condition to create the case.",
     "created": "Case created",
-    "tokenIs": "The case token is:",
-    "nextStep": "Hospital recommendations for this case come next."
+    "tokenIs": "The case token is:"
   },
   "condition": {
     "cardiac_arrest": "Cardiac arrest",
@@ -236,5 +237,23 @@
     "spo2": "SpO₂ (%)",
     "resp_rate": "Breathing rate (per min)",
     "gcs": "GCS (3–15)"
+  },
+  "options": {
+    "title": "Hospitals for this case",
+    "how": "Times are a range: the road route at free flow, slowed by live traffic sampled at 3 points along it. Hospitals over {{limit}} min (slow end) are listed separately.",
+    "loading": "Working out routes and live traffic…",
+    "error": "Routes could not be worked out. Are the backend and GraphHopper running?",
+    "pickupUnknown": "Pickup location is unknown, so drive times cannot be worked out. Share this device’s location when creating the case.",
+    "confirmedTitle": "Capability confirmed",
+    "unconfirmedTitle": "Nearest, capability unconfirmed",
+    "overLimit": "Over {{limit}} min at the slow end",
+    "noneConfirmed": "No hospital within reach has a confirmed source for this.",
+    "confirmed": "Capability confirmed",
+    "unconfirmed": "Unconfirmed: {{caps}}",
+    "km": "{{km}} km by road",
+    "range": "{{a}}–{{b}} min",
+    "trafficUnknown": "{{m}} min free-flow (traffic unknown)",
+    "noRoute": "No road route found",
+    "single": "{{a}} min"
   }
 }

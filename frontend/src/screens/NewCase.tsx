@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { ArrowLeft, Check, CircleAlert, LocateFixed, Send } from 'lucide-react'
+import { CaseOptions } from '@/components/CaseOptions'
 import { useScreenSources } from '@/lib/data-sources-context'
 import { AGE_BANDS, CONDITIONS, createCase, SEXES, STABILISE_FIRST, VITALS, type NewCaseInput, type VitalKey } from '@/lib/cases'
 import type { ScreenSource } from '@/lib/provenance'
@@ -10,6 +11,8 @@ import { cn } from '@/lib/utils'
 const SOURCES: ScreenSource[] = [
   { id: 'crew_input', name: 'Crew / desk input on this screen', kind: 'live', usedForKey: 'dataSources.usedFor.caseInput' },
   { id: 'device_geolocation', name: 'This device’s location (browser geolocation)', kind: 'live', usedForKey: 'dataSources.usedFor.pickup' },
+  { id: 'graphhopper', name: 'GraphHopper 11.1 routes on OpenStreetMap roads', kind: 'computed', url: 'https://www.graphhopper.com/open-source/', licence: 'Apache 2.0 (software); map data ODbL 1.0', usedForKey: 'dataSources.usedFor.routes' },
+  { id: 'tomtom_flow', name: 'TomTom Traffic Flow API (flowSegmentData)', kind: 'live', url: 'https://developer.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data', usedForKey: 'dataSources.usedFor.traffic' },
 ]
 
 /** Big single-choice buttons: ≥48 px, selected state shown by colour, a tick and aria-pressed. */
@@ -85,7 +88,7 @@ export default function NewCase() {
         <h1 className="text-2xl font-semibold">{t('newCase.created')}</h1>
         <p className="text-base">{t('newCase.tokenIs')}</p>
         <p className="rounded-lg border-2 border-[#0b5cad] p-4 text-center font-mono text-4xl font-bold tracking-widest" lang="en">{submit.token}</p>
-        <p className="text-base text-muted-foreground">{t('newCase.nextStep')}</p>
+        <CaseOptions token={submit.token} />
         <Link to="/dispatcher" className="flex min-h-12 items-center justify-center gap-2 rounded-lg border px-4 text-base font-medium hover:bg-muted">
           <ArrowLeft aria-hidden className="size-5" />{t('newCase.back')}
         </Link>

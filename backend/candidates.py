@@ -15,8 +15,10 @@ Steps (lexicographic; no scores or weights):
 import math
 import sqlite3
 from dataclasses import asdict, dataclass, field
+from typing import Callable
 
 import db
+import routing
 
 STABILISE_FIRST = {"cardiac_arrest", "airway", "imminent_delivery"}
 
@@ -148,9 +150,34 @@ def for_case(conn: sqlite3.Connection, case_token: str, each: int = SHORTLIST_EA
     return {**base, **out, "pickup": {"lat": case["pickup_lat"], "lon": case["pickup_lon"]}}
 
 
+def with_ranges(out: dict, traffic_get: Callable[[float, float], dict], route_fn: Callable = routing.graphhopper_route,
+                custom_model: dict | None = None) -> dict:
+    """S3.3: add a drive-time range to every shortlisted hospital, then apply the 60-minute limit."""
+    if out.get("error"):
+        return out
+    origin = (out["pickup"]["lat"], out["pickup"]["lon"])
+    cands = out["confirmed"] + out["unconfirmed"]
+    ranges = routing.ranges_for(origin, {c["hospital_id"]: (c["lat"], c["lon"]) for c in cands}, traffic_get,
+                                route_fn, custom_model)
+    for group in ("confirmed", "unconfirmed"):
+        objs = [Candidate(**{k: v for k, v in c.items() if k in Candidate.__dataclass_fields__}) for c in out[group]]
+        rmap = {c.hospital_id: (tuple(ranges[c.hospital_id]["range_min"]) if ranges[c.hospital_id].get("range_min") else None)
+                for c in objs}
+        kept, over = apply_time_limit(objs, rmap)
+        out[group] = [{**asdict(c), "route": ranges[c.hospital_id]} for c in kept]
+        out.setdefault("over_limit", []).extend({**asdict(c), "route": ranges[c.hospital_id]} for c in over)
+    out["time_limit_min"] = TIME_LIMIT_MIN
+    return out
+
+
 class CandidateService:
     def __init__(self, path=db.DEFAULT_DB):
         self.path = path
+
+    def with_routes(self, case_token: str, traffic_get: Callable[[float, float], dict],
+                    route_fn: Callable = routing.graphhopper_route) -> dict | None:
+        out = self.get(case_token)
+        return None if out is None else with_ranges(out, traffic_get, route_fn)
 
     def get(self, case_token: str) -> dict | None:
         conn = db.connect(self.path)

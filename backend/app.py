@@ -113,3 +113,13 @@ def case_candidates(case_token: str, svc: candidates.CandidateService = Depends(
     if out is None:
         raise HTTPException(status_code=404, detail="unknown case token")
     return out
+
+
+@app.get("/api/cases/{case_token}/routes")
+def case_routes(case_token: str, svc: candidates.CandidateService = Depends(get_candidate_service),
+                tsvc: traffic.TrafficService = Depends(get_traffic_service)) -> dict:
+    """Shortlist + GraphHopper route + TomTom-sampled drive-time range per hospital, 60-min limit (S3.3)."""
+    out = svc.with_routes(case_token, lambda la, lo: tsvc.get(la, lo))
+    if out is None:
+        raise HTTPException(status_code=404, detail="unknown case token")
+    return out
