@@ -90,6 +90,7 @@ research/   Source sheet for every data and library choice
 
 ## Project docs
 
+- [docs/story/STORY.md](docs/story/STORY.md): the demo story, 17 screenshots in slide order with speaker lines
 - [docs/DESIGN.md](docs/DESIGN.md): the visual system (colour, type, layout, motion)
 - [BUILD_SECTIONS.md](BUILD_SECTIONS.md): build order and the decisions behind it
 - [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md): progress log
