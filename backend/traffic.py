@@ -80,27 +80,32 @@ class TrafficService:
 
     def get(self, lat: float, lon: float) -> dict:
         point = (round(lat, 5), round(lon, 5))  # ~1 m: same point -> same cache entry
+        # the network call happens outside the lock so several route samples can be fetched in parallel
         with self._lock:
             now = self._clock()
-            error = None
             hit = self._cache.get(point)
-            if self._key is None:
-                error = "TomTom key not configured"
-            elif hit is None or now - hit[0] >= TTL:
-                try:
-                    self._cache[point] = (now, self._fetch(lat, lon))
+            need = self._key is not None and (hit is None or now - hit[0] >= TTL)
+        error = None
+        if self._key is None:
+            error = "TomTom key not configured"
+        elif need:
+            try:
+                fresh = self._fetch(lat, lon)
+                with self._lock:
+                    self._cache[point] = (now, fresh)
                     self._cache.move_to_end(point)
                     while len(self._cache) > MAX_POINTS:
                         self._cache.popitem(last=False)
-                except (httpx.HTTPError, RuntimeError, KeyError, TypeError, ValueError) as e:
-                    error = self._redact(str(e) or type(e).__name__)
+            except (httpx.HTTPError, RuntimeError, KeyError, TypeError, ValueError) as e:
+                error = self._redact(str(e) or type(e).__name__)
+        with self._lock:
             hit = self._cache.get(point)
-            fetched_at, segment = hit if hit else (None, None)
-            return {
-                "point": {"lat": lat, "lon": lon},
-                "segment": segment,
-                "cache_age_s": int((now - fetched_at).total_seconds()) if fetched_at else None,
-                "stale": error is not None and fetched_at is not None,
-                "error": error,
-                "provenance": self._provenance(fetched_at),
-            }
+        fetched_at, segment = hit if hit else (None, None)
+        return {
+            "point": {"lat": lat, "lon": lon},
+            "segment": segment,
+            "cache_age_s": int((now - fetched_at).total_seconds()) if fetched_at else None,
+            "stale": error is not None and fetched_at is not None,
+            "error": error,
+            "provenance": self._provenance(fetched_at),
+        }

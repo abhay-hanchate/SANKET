@@ -17,6 +17,7 @@ The loader only touches hospitals/capabilities. A hospital that disappeared from
 still used by a case or event is not deleted: the load stops with a LoadError and rolls back.
 """
 import hashlib
+import os
 import json
 import sqlite3
 import sys
@@ -24,7 +25,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DB = Path(__file__).resolve().parent / "sanket.sqlite"
+# SANKET_DB lets tests and demos use a copy instead of the real database
+DEFAULT_DB = Path(os.environ.get("SANKET_DB") or Path(__file__).resolve().parent / "sanket.sqlite")
 DEFAULT_HOSPITALS = ROOT / "data" / "derived" / "hospitals.geojson"
 
 SCHEMA = """

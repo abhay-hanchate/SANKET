@@ -4,8 +4,10 @@ from functools import lru_cache
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
+import candidates
 import cases
 import deadzones
+import floodblock
 import hospitals
 import traffic
 import weather
@@ -92,3 +94,52 @@ def get_case_service() -> cases.CaseService:
 def active_cases(svc: cases.CaseService = Depends(get_case_service)) -> dict:
     """Open cases, newest first; empty until cases are created (S3). No patient names exist (S2.4)."""
     return svc.active()
+
+
+@app.post("/api/cases", status_code=201)
+def create_case(case: cases.NewCase, svc: cases.CaseService = Depends(get_case_service)) -> dict:
+    """Create a case from the desk form (S3.1). Returns its token; no patient name is ever stored."""
+    return svc.create(case)
+
+
+@lru_cache
+@app.post("/api/cases/{case_token}/destination")
+def choose_destination(case_token: str, d: cases.Destination, svc: cases.CaseService = Depends(get_case_service)) -> dict:
+    """Record the chosen hospital (recommended or override) and log a destination_chosen event (S3.5)."""
+    try:
+        out = svc.choose(case_token, d)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    if out is None:
+        raise HTTPException(status_code=404, detail="unknown case token")
+    return out
+
+
+def get_candidate_service() -> candidates.CandidateService:
+    return candidates.CandidateService()
+
+
+@app.get("/api/cases/{case_token}/candidates")
+def case_candidates(case_token: str, svc: candidates.CandidateService = Depends(get_candidate_service)) -> dict:
+    """Capability-gated shortlist for a case (S3.2). Unconfirmed hospitals are kept and labelled."""
+    out = svc.get(case_token)
+    if out is None:
+        raise HTTPException(status_code=404, detail="unknown case token")
+    return out
+
+
+@app.get("/api/cases/{case_token}/routes")
+def case_routes(case_token: str, svc: candidates.CandidateService = Depends(get_candidate_service),
+                tsvc: traffic.TrafficService = Depends(get_traffic_service),
+                rsvc: weather.RainService = Depends(get_rain_service)) -> dict:
+    """Shortlist + GraphHopper route + TomTom-sampled drive-time range per hospital, 60-min limit (S3.3),
+    avoiding flood spots whose live rain is at or above the flood-risk level (S3.4)."""
+    rain = rsvc.get()
+    areas = floodblock.active_areas(rain["spots"])
+    out = svc.with_routes(case_token, lambda la, lo: tsvc.get(la, lo), flood_areas=areas)
+    if out is None:
+        raise HTTPException(status_code=404, detail="unknown case token")
+    out["flood"] = {"active": areas, "block_radius_m": floodblock.BLOCK_RADIUS_M,
+                    "threshold_mm_per_h": rain["thresholds_mm_per_h"]["flood_risk"],
+                    "rain_fetched_at": rain["provenance"]["fetched_at"], "rain_error": rain["error"], "stale": rain["stale"]}
+    return out

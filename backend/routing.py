@@ -1,0 +1,134 @@
+"""S3.3 drive-time RANGE per candidate: GraphHopper route x sampled TomTom live traffic.
+
+For each candidate hospital:
+  1. GraphHopper (localhost, real OSM roads) gives the route and its free-flow time T.
+  2. TomTom flowSegmentData is sampled at SAMPLE_FRACTIONS of the route length. Each sample gives
+     speed_ratio = currentSpeed / freeFlowSpeed on the road segment there (live, real).
+  3. Range = T / (fastest sampled ratio) .. T / (slowest sampled ratio), rounded out to whole minutes.
+     The spread between sampled roads is the uncertainty we show ("14-19 min"); nothing is invented.
+  4. No usable sample (no key, TomTom down, no segment) -> range is None ("traffic unknown") and only
+     the free-flow time is shown, labelled as such. A reported road closure on a sample is passed on.
+
+Limits stated on screen: GraphHopper free-flow times come from OSM road speeds and are optimistic for
+Mumbai; a handful of samples cannot see every junction.
+"""
+import math
+from concurrent.futures import ThreadPoolExecutor
+from typing import Callable
+
+import httpx
+
+import floodblock
+from config import get_settings
+
+SAMPLE_FRACTIONS = (1 / 6, 1 / 2, 5 / 6)
+MAX_WORKERS = 8
+
+
+class RouteError(Exception):
+    pass
+
+
+def graphhopper_route(origin: tuple[float, float], dest: tuple[float, float],
+                      custom_model: dict | None = None, client: httpx.Client | None = None) -> dict:
+    """origin/dest are (lat, lon). Returns {distance_m, time_s, coordinates[[lon, lat], ...]}."""
+    body = {"points": [[origin[1], origin[0]], [dest[1], dest[0]]], "profile": "car",
+            "points_encoded": False, "instructions": False}
+    if custom_model:
+        body["custom_model"] = custom_model
+    c = client or httpx.Client(timeout=30.0)
+    try:
+        r = c.post(f"{get_settings().graphhopper_url}/route", json=body)
+    except httpx.HTTPError as e:
+        raise RouteError(f"GraphHopper not reachable: {type(e).__name__}") from e
+    if r.status_code != 200:
+        msg = r.json().get("message", "") if r.headers.get("content-type", "").startswith("application/json") else ""
+        raise RouteError(f"GraphHopper HTTP {r.status_code}: {msg}"[:200])
+    p = r.json()["paths"][0]
+    return {"distance_m": p["distance"], "time_s": p["time"] / 1000, "coordinates": p["points"]["coordinates"]}
+
+
+def _hav_m(a: list[float], b: list[float]) -> float:
+    lo1, la1, lo2, la2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 6371008.8 * math.asin(math.sqrt(h))
+
+
+def points_along(coords: list[list[float]], fractions=SAMPLE_FRACTIONS) -> list[tuple[float, float]]:
+    """(lat, lon) at the given fractions of the line's length."""
+    if len(coords) < 2:
+        return [(coords[0][1], coords[0][0])] if coords else []
+    seg = [_hav_m(coords[i], coords[i + 1]) for i in range(len(coords) - 1)]
+    total = sum(seg)
+    out = []
+    for f in fractions:
+        target, acc = f * total, 0.0
+        for i, d in enumerate(seg):
+            if acc + d >= target or i == len(seg) - 1:
+                t = 0 if d == 0 else min(1, (target - acc) / d)
+                lon = coords[i][0] + t * (coords[i + 1][0] - coords[i][0])
+                lat = coords[i][1] + t * (coords[i + 1][1] - coords[i][1])
+                out.append((lat, lon))
+                break
+            acc += d
+    return out
+
+
+def drive_range(route: dict, traffic_get: Callable[[float, float], dict]) -> dict:
+    samples, ratios, closures, errors = [], [], 0, set()
+    for lat, lon in points_along(route["coordinates"]):
+        t = traffic_get(lat, lon)
+        seg = t.get("segment")
+        ratio = seg.get("speed_ratio") if seg else None
+        if seg and seg.get("road_closure"):
+            closures += 1
+        if t.get("error"):
+            errors.add(t["error"])
+        samples.append({"lat": round(lat, 6), "lon": round(lon, 6), "speed_ratio": ratio,
+                        "current_speed_kmh": seg.get("current_speed_kmh") if seg else None,
+                        "free_flow_speed_kmh": seg.get("free_flow_speed_kmh") if seg else None,
+                        "stale": t.get("stale", False)})
+        if ratio:  # None or 0 (closed) cannot scale a time
+            ratios.append(ratio)
+    free_min = route["time_s"] / 60
+    rng = None
+    if ratios:
+        rng = [math.floor(free_min / max(ratios)), math.ceil(free_min / min(ratios))]
+        rng[0] = max(rng[0], 1)
+        rng[1] = max(rng[1], rng[0])
+    return {"free_flow_min": round(free_min, 1), "range_min": rng, "distance_km": round(route["distance_m"] / 1000, 2),
+            "samples": samples, "samples_used": len(ratios), "road_closure_reported": closures > 0,
+            "traffic_errors": sorted(errors)}
+
+
+def ranges_for(origin: tuple[float, float], dests: dict[str, tuple[float, float]],
+               traffic_get: Callable[[float, float], dict], route_fn: Callable = graphhopper_route,
+               flood_areas: list[dict] | None = None) -> dict[str, dict]:
+    """hospital_id -> drive_range(...) or {"error": ...}. Routes and samples are fetched in parallel.
+
+    S3.4: if the normal route passes through an active flood area, it is re-routed with those areas
+    blocked and the route says which spots it avoided. If no route avoids them, the normal route is kept
+    and flood_not_avoided names the spots, so the crew sees it.
+    """
+    areas = flood_areas or []
+
+    def one(item):
+        hid, dest = item
+        try:
+            route = route_fn(origin, dest, None)
+            avoided, not_avoided = [], []
+            hit = floodblock.crossed(route["coordinates"], areas)
+            if hit:
+                try:
+                    route = route_fn(origin, dest, floodblock.custom_model(areas))
+                    still = floodblock.crossed(route["coordinates"], hit)
+                    avoided = [a["name"] for a in hit if a not in still]
+                    not_avoided = [a["name"] for a in still]
+                except RouteError:
+                    not_avoided = [a["name"] for a in hit]
+            return hid, {**drive_range(route, traffic_get), "error": None,
+                         "flood_avoided": avoided, "flood_not_avoided": not_avoided}
+        except RouteError as e:
+            return hid, {"error": str(e), "range_min": None, "free_flow_min": None}
+    with ThreadPoolExecutor(MAX_WORKERS) as ex:
+        return dict(ex.map(one, dests.items()))

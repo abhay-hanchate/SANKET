@@ -109,15 +109,18 @@ describe('layer switches', () => {
 describe('CasesPanel', () => {
   it('shows the empty state when the case log has no open cases', async () => {
     const { CasesPanel } = await import('@/components/CasesPanel')
-    render(<CasesPanel cases={[]} failed={false} />)
+    const { MemoryRouter } = await import('react-router')
+    render(<MemoryRouter><CasesPanel cases={[]} failed={false} /></MemoryRouter>)
+    expect(screen.getByRole('link', { name: /New case/ })).toHaveAttribute('href', '/dispatcher/new')
     expect(screen.getByRole('heading', { name: /Active cases/ })).toHaveTextContent('(0)')
     expect(screen.getByText('No active cases')).toBeInTheDocument()
   })
 
   it('lists a case by token with unknown fields shown as unknown', async () => {
     const { CasesPanel } = await import('@/components/CasesPanel')
-    render(<CasesPanel failed={false} cases={[{ case_token: 'T2', created_at: '2026-12-12T11:00:00+00:00', updated_at: null, status: 'open',
-      condition: null, age_band: null, sex: null, destination_hospital_id: null, destination_name: null, standby_hospital_id: null, standby_name: null }]} />)
+    const { MemoryRouter } = await import('react-router')
+    render(<MemoryRouter><CasesPanel failed={false} cases={[{ case_token: 'T2', created_at: '2026-12-12T11:00:00+00:00', updated_at: null, status: 'open',
+      condition: null, age_band: null, sex: null, destination_hospital_id: null, destination_name: null, standby_hospital_id: null, standby_name: null }]} /></MemoryRouter>)
     expect(screen.getByText('T2')).toBeInTheDocument()
     expect(screen.getAllByText('unknown')).toHaveLength(2)
   })

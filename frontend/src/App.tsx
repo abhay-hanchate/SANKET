@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router'
 import { AppShell } from '@/components/AppShell'
 import Home from '@/screens/Home'
 import Dispatcher from '@/screens/Dispatcher'
+import NewCase from '@/screens/NewCase'
 import Hospital from '@/screens/Hospital'
 import Driver from '@/screens/Driver'
 import Family from '@/screens/Family'
@@ -14,6 +15,7 @@ export default function App() {
       <Route element={<AppShell />}>
         <Route index element={<Home />} />
         <Route path="dispatcher" element={<Dispatcher />} />
+        <Route path="dispatcher/new" element={<NewCase />} />
         <Route path="hospital" element={<Hospital />} />
         <Route path="driver" element={<Driver />} />
         {/* Family link carries a case token from the logged SMS (S7) */}
