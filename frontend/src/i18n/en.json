@@ -438,6 +438,12 @@
       "button": "Arrived",
       "done": "Arrival recorded at {{time}}. The family has been told.",
       "error": "Not recorded (no connection). Try again."
+    },
+    "refused": {
+      "button": "Turned away at the door",
+      "confirm": "Yes, we were turned away",
+      "done": "Recorded. Re-routing to the backup hospital.",
+      "error": "Not recorded (no connection). Try again."
     }
   },
   "crewUpdate": {

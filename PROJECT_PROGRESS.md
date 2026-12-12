@@ -127,7 +127,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 27. S7.2 on feat/s7-family-lang (PR open, stacked on S7.1 PR #12): family page opens in the phone's language (hi-IN, mr-IN; others English) and remembers a choice; family routes show no staff screen links.
 28. S7 merged (PRs #12, #13). S8.1 on feat/s8-sms-log (PR open): send_sms() logs family messages on destination set / hospital changed / arrived, in the family's language, to a fully masked demo recipient (no number collected; user decision). New: family language on the case form; driver Arrived button (case → arrived). Vitest's start failure lasted several runs this time (setup not loaded), then passed 3/3 with no change; still the known flake.
 29. S8.1 merged (PR #14). S8.2 on feat/s8-message-log-screen (PR open, closes issue #15): message log screen with filters, bubble preview, working family link, demo recipient labelled. Each subtask now also gets a tracking issue closed by its PR (tidiness; no badge effect).
-30. Next: S9 trust dashboard.
+30. S8.2 merged (PR #16). S9.1 on feat/s9-trust-metrics (PR open, closes #17): trust score from accepted holds settled at the door (Arrived = matched, new Turned away tap = not matched, re-routes at once) and the 2+ hospitals counter. With few settled claims the score is fragile: S9.2 must show counts beside it.
+31. Next: S9.2 trust dashboard UI (live).
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.
