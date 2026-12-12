@@ -171,6 +171,7 @@ R = [
  ["shapely","https://github.com/shapely/shapely","BSD-3","Building block","Geometry (dedupe, tunnels on route)","S1.4; S5.4",""],
  ["pypdf","https://github.com/py-pdf/pypdf","BSD-3","Building block","Read BMC/DMER RTI-manual PDFs to check curated quotes","S1.5","v7.3.1; docs checked via Context7 (PdfReader(BytesIO) + page.extract_text)"],
  ["httpx","https://github.com/encode/httpx","BSD-3","Building block","Fetch source pages for quote checks; later TomTom/Open-Meteo services","S1.5; S1.9; S1.10","v0.29.0; docs checked via Context7 (Client follow_redirects, timeout)"],
+ ["SQLite (Python stdlib sqlite3)","https://www.sqlite.org","Public domain","Building block","App database: hospitals, capabilities, cases, events, sms_log (STRICT tables, foreign keys on)","S1.8","SQLite 3.50.4 via Python 3.13; docs checked via Context7 (PRAGMA foreign_keys per connection, UPSERT, STRICT)"],
  ["sfbrigade/bats-server (Routed)","https://github.com/sfbrigade/bats-server","AGPL-3.0","Reference","Real ringdown/pre-notification precedent","S4.2","Design reference only, no code copied"],
  ["AshutoshGitMirror/readyroute","https://github.com/AshutoshGitMirror/readyroute","see repo","Competitor (same PS)","E[TTC] baseline to beat","Deck","Reference only"],
  ["LifeRoute","https://github.com/Nitinmurali5/LifeRoute","see repo","Reference","Constrained multi-objective selection pattern","S3.5","Weights not reused"],

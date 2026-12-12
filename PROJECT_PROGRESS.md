@@ -35,9 +35,15 @@ _Last updated: 2026-12-12_
   - Acceptance check in the build: Mumbai Coastal Road (2 bores, 3,243 m and 3,116 m in OSM) and Eastern Freeway (2 bores, 578 m and 502 m) present.
   - Signal is never assumed: `signal.current` is always "unknown". `data/curated/tunnel_reports.csv` holds 3 dated reports: Coastal Road southbound had no signal (Apr 2024); antennas were planned for both bores by May 2024; no later confirmation found. All 3 quotes machine-verified.
   - Tests: 35 script tests pass (6 new in `test_tunnels.py`).
+- **S1.8 SQLite schema + loader:** `backend/db.py` (stdlib sqlite3, SQLite 3.50.4, STRICT tables, foreign keys on per connection).
+  - Tables: `hospitals`, `hospital_capabilities` (loaded), `cases`, `events`, `sms_log` (plan.md §5 columns; empty until live use), `loaded_files` (built_at + sha256 of the loaded file).
+  - Privacy in the schema: cases have a token and no name; phones must be masked (`*XX*`); languages en/hi/mr only.
+  - Loader: one transaction, upsert, refuses a capability without URL + quote; a hospital that left the file but is used by a case/event stops the load (rollback).
+  - Real load: 1,570 hospitals, 111 capabilities, 24 curated → COUNTS MATCH; re-running gives the same counts. `backend/sanket.sqlite` is git-ignored (rebuild with `python db.py`).
+  - Tests: 17 backend tests pass (9 new in `test_db.py`).
 
 ## Current tasks
-- S1.7 done on `feat/s1-data` (pushed); waiting for user OK before **S1.8 SQLite schema + loader**.
+- S1.8 done on `feat/s1-data` (pushed); waiting for user OK before **S1.9 Open-Meteo rain service**.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -73,8 +79,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 - Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User checks S1.7.
-2. S1.8 SQLite schema (hospitals, capabilities, cases, events, sms_log) + loader; counts must match the geojson files.
+1. User checks S1.8.
+2. S1.9 Open-Meteo service: live mm/h per flood spot, 10-min cache.
 
 ## How to run (so far)
 ```
@@ -100,5 +106,6 @@ backend\.venv\Scripts\python scripts\verify_curated.py       # check curated quo
 backend\.venv\Scripts\python scripts\build_hospitals.py      # merged list + same-as + capabilities -> data/derived/hospitals.geojson
 backend\.venv\Scripts\python scripts\build_flood_spots.py    # flood spots, coords from OSM -> data/derived/flood_spots.geojson + .csv
 backend\.venv\Scripts\python scripts\build_deadzones.py      # OSM road tunnels + dated signal reports -> data/derived/deadzones.geojson
+cd backend && .venv\Scripts\python db.py && cd ..          # SQLite: load hospitals + capabilities, check counts -> backend/sanket.sqlite
 backend\.venv\Scripts\python -m pytest scripts\tests          # merge-rule tests
 ```
