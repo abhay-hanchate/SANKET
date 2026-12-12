@@ -215,7 +215,7 @@ export default function Driver() {
   return (
     <section className="flex min-h-0 flex-1 flex-col">
       <div className="flex flex-col gap-2 bg-black p-3 text-white sm:p-4">
-        <p className="text-2xl font-bold leading-tight sm:text-4xl" aria-live="polite"><span lang={name ? 'en' : undefined}>{headline}</span></p>
+        <p className="text-2xl font-bold leading-tight sm:text-4xl" aria-live="polite">{headline}</p>
         <div className="flex flex-wrap items-center gap-2">
           <span className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-lg font-semibold ${CHIP_STYLE[chip]}`}>
             <ChipIcon aria-hidden className="size-6" />{t(`driver.chip.${chip}`)}
