@@ -54,7 +54,9 @@
       "routes": "Road route and free-flow drive time to each hospital",
       "traffic": "Live speed on sampled roads along each route (drive-time range)",
       "floodAvoid": "Flood spots avoided when rain ≥ 25 mm/h",
-      "bypass": "Bypass check threshold (stroke)"
+      "bypass": "Bypass check threshold (stroke)",
+      "holdCard": "Case details on the hold card (no name)",
+      "handshake": "Requests and answers"
     }
   },
   "dispatcher": {
@@ -281,5 +283,45 @@
     "bypassNoThreshold": "No published threshold for this condition. The crew decides.",
     "gate_confirmed": "confirmed",
     "gate_unconfirmed": "unconfirmed"
+  },
+  "hospitalScreen": {
+    "title": "Incoming ambulances",
+    "pick": "Which hospital is this screen for?",
+    "searchHint": "Type 2+ letters of the hospital name",
+    "change": "Change hospital",
+    "live": "Live",
+    "offline": "Not connected: retrying",
+    "none": "No requests right now.",
+    "loadError": "Could not load requests. Is the backend running?",
+    "headsUp": "Heads-up",
+    "hold": "Hold request: answer now",
+    "headsUpNote": "An ambulance may come here. No action needed unless you cannot take it.",
+    "secondsLeft": "{{s}} s left to answer",
+    "timeUp": "Time is up: no answer counts as no",
+    "silenceRule": "No answer within 90 s counts as no, and the ambulance goes to the next hospital.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "cannotTake": "Cannot take",
+    "why": "Why?",
+    "back": "Back",
+    "sent_accepted": "Accepted {{token}}.",
+    "sent_declined": "Declined {{token}}.",
+    "sent_cannot_take": "Marked {{token}} as cannot take.",
+    "sendError": "Could not send. The request may have already closed."
+  },
+  "declineReason": {
+    "no_bed": "No bed",
+    "team_unavailable": "Team not available",
+    "equipment_down": "Equipment down",
+    "on_diversion": "On diversion",
+    "other": "Other"
+  },
+  "hold": {
+    "sent": "Hold request sent to {{name}}: waiting for answer",
+    "accepted": "{{name}} accepted",
+    "declined": "{{name}} declined: {{reason}}",
+    "timeout": "{{name}} did not answer in time",
+    "error": "Could not send the hold request.",
+    "pending": "Waiting"
   }
 }
