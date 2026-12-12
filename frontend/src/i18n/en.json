@@ -341,7 +341,9 @@
     "basisBy": {
       "ambulance_position": "Live drive time from the ambulance's position at {{time}}",
       "pickup_to_hospital": "Live drive time from the pickup point; the ambulance's live position is unknown"
-    }
+    },
+    "deadZone": "In a tunnel ({{name}}): no updates expected until about {{time}} (estimate)",
+    "deadZoneNoTime": "In a tunnel ({{name}}): updates will pause"
   },
   "checklist": {
     "activate_cath_lab": "Activate cath lab",
@@ -414,6 +416,18 @@
       "now": "Now, {{turn}}",
       "goTo": "Go to {{name}}",
       "on": "Voice prompts on"
+    },
+    "tunnel": {
+      "ahead": "Tunnel in {{d}}:",
+      "inside": "In tunnel:",
+      "unnamed": "unnamed tunnel",
+      "noSignalReported": "No mobile signal was reported inside ({{date}}, news report). Turns stay on screen.",
+      "signalUnknown": "Signal inside: unknown. Turns stay on screen.",
+      "telling": "Telling the hospital…",
+      "told": "Hospital told to expect no updates.",
+      "notTold": "Could not tell the hospital (no connection).",
+      "sayAhead": "Tunnel in {{d}}. The hospital has been told.",
+      "sayIn": "In tunnel."
     }
   }
 }

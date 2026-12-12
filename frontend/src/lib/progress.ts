@@ -39,6 +39,15 @@ function along(s: Snap, coords: [number, number][], to: number): number {
   return d
 }
 
+/** S5.4: along-route distance from the position to coordinate index `to`; null once the position is past it. */
+export function distanceTo(p: Pos, coords: [number, number][], to: number): number | null {
+  const s = snap(p, coords)
+  return s.seg >= to ? null : along(s, coords, to)
+}
+
+/** Index of the route segment the position is on. */
+export const segmentOf = (p: Pos, coords: [number, number][]) => snap(p, coords).seg
+
 export function progress(p: Pos, coords: [number, number][], instructions: Instruction[]): Progress | null {
   if (coords.length === 0) return null
   const s = snap(p, coords)

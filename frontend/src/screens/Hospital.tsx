@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
-import { Ambulance, BellRing, Check, ClipboardCheck, Hourglass, Search, Wifi, WifiOff, X } from 'lucide-react'
+import { Ambulance, BellRing, Check, ClipboardCheck, Hourglass, Search, TriangleAlert, Wifi, WifiOff, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { VITALS } from '@/lib/cases'
 import { useScreenSources } from '@/lib/data-sources-context'
@@ -142,6 +142,14 @@ function IncomingCard({ c, readyMin }: { c: Incoming; readyMin: number }) {
       <p className="text-sm text-muted-foreground">
         {c.eta?.basis === 'ambulance_position' && c.eta.position_at ? t('incoming.basisBy.ambulance_position', { time: time(c.eta.position_at) }) : t('incoming.basisBy.pickup_to_hospital')}{c.eta ? ` · ${t('incoming.updated', { time: time(c.eta.at) })}` : ''}
       </p>
+      {c.dead_zone ? (
+        <p role="status" className="flex items-center gap-2 rounded-md border-2 border-amber-700 bg-amber-50 p-2 text-lg font-semibold text-amber-950">
+          <TriangleAlert aria-hidden className="size-6 shrink-0" />
+          {c.dead_zone.expected_back_at
+            ? t('incoming.deadZone', { name: c.dead_zone.name ?? t('driver.tunnel.unnamed'), time: time(c.dead_zone.expected_back_at) })
+            : t('incoming.deadZoneNoTime', { name: c.dead_zone.name ?? t('driver.tunnel.unnamed') })}
+        </p>
+      ) : null}
       {c.team_ready ? (
         <div role="alert" className="rounded-md border-2 border-red-800 bg-red-50 p-3 text-red-950">
           <p className="flex items-center gap-2 text-lg font-bold"><ClipboardCheck aria-hidden className="size-6" />{t('incoming.teamReady', { m: readyMin })}</p>

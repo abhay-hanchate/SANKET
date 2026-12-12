@@ -3,14 +3,14 @@ import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { LngLatBounds, type GeoJSONSource, type Map as MlMap } from 'maplibre-gl'
-import { CircleCheck, CornerUpRight, Hourglass, HelpCircle, LocateFixed, LocateOff, Navigation, Volume2, VolumeX, Wifi, WifiOff } from 'lucide-react'
+import { CircleCheck, CornerUpRight, Hourglass, TriangleAlert, HelpCircle, LocateFixed, LocateOff, Navigation, Volume2, VolumeX, Wifi, WifiOff } from 'lucide-react'
 import { MumbaiMap } from '@/components/MumbaiMap'
 import { Button } from '@/components/ui/button'
 import { BASEMAP_SOURCES } from '@/lib/basemap'
 import { useScreenSources } from '@/lib/data-sources-context'
-import { DEST_SOURCE, ME_SOURCE, ROUTE_SOURCE, fetchDrive, type Chip, type DriveView } from '@/lib/drive'
+import { DEST_SOURCE, ME_SOURCE, ROUTE_SOURCE, fetchDrive, sendDeadZone, type Chip, type DriveView, type Tunnel } from '@/lib/drive'
 import { useGeolocation, type Fix, type GeoStatus } from '@/lib/geo'
-import { offRoute, progress, signKey, type Instruction } from '@/lib/progress'
+import { distanceTo, offRoute, progress, segmentOf, signKey, type Instruction } from '@/lib/progress'
 import { announcement, useVoice, type Said } from '@/lib/voice'
 import { useLive } from '@/lib/handshake'
 import type { ScreenSource } from '@/lib/provenance'
@@ -19,6 +19,8 @@ const SOURCES: ScreenSource[] = [
   ...BASEMAP_SOURCES,
   { id: 'graphhopper', name: 'GraphHopper 11.1 routes on OpenStreetMap roads', kind: 'computed', url: 'https://www.graphhopper.com/open-source/', licence: 'Apache 2.0 (software); map data ODbL 1.0', usedForKey: 'dataSources.usedFor.routes' },
   { id: 'tomtom_flow', name: 'TomTom Traffic Flow API (flowSegmentData)', kind: 'live', url: 'https://developer.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data', usedForKey: 'dataSources.usedFor.traffic' },
+  { id: 'osm_tunnels', name: 'OpenStreetMap road tunnels (GraphHopper road_environment + SANKET tunnel file)', kind: 'real', url: 'https://www.openstreetmap.org/copyright', licence: 'ODbL 1.0', usedForKey: 'dataSources.usedFor.tunnels' },
+  { id: 'tunnel_reports', name: 'SANKET tunnel signal reports (news, quoted)', kind: 'real', usedForKey: 'dataSources.usedFor.tunnelReports' },
   { id: 'device_geolocation', name: 'This device’s location (browser Geolocation API)', kind: 'live', usedForKey: 'dataSources.usedFor.devicePosition' },
   { id: 'sanket_events', name: 'SANKET event log (this system’s database)', kind: 'live', usedForKey: 'dataSources.usedFor.handshake' },
 ]
@@ -29,6 +31,7 @@ const CHIP_STYLE: Record<Chip, string> = {
 const CHIP_ICON = { confirmed: CircleCheck, waiting: Hourglass, rerouting: CornerUpRight, not_asked: HelpCircle }
 const ROUTE_COLOUR = '#0b5cad'
 const REFRESH_MS = 60_000   // fresh route + traffic from the live position, in step with the 60 s ETA heartbeat
+const TUNNEL_WARN_M = 1000   // our choice: warn (and tell the hospital) this far before a tunnel
 const REROUTE_MIN_MS = 15_000  // off the route: ask again, but not more often than this
 
 function drawMe(map: MlMap, fix: Fix | null) {
@@ -47,6 +50,18 @@ function useDistance() {
   return (m: number) => m < 1000
     ? t('driver.m', { n: new Intl.NumberFormat(i18n.language).format(Math.round(m / 10) * 10) })
     : t('driver.km', { n: new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(m / 1000) })
+}
+
+/** S5.4: the next tunnel on the route within TUNNEL_WARN_M (inM = metres to its entry), or the one we are in (inM = null). */
+function tunnelAhead(fix: Fix | null, view: DriveView | null): { t: Tunnel; inM: number | null } | null {
+  const c = view?.route?.coordinates, ts = view?.route?.tunnels
+  if (!fix || !c?.length || !ts?.length) return null
+  const seg = segmentOf(fix, c)
+  const tn = ts.find((x) => seg < x.to)
+  if (!tn) return null
+  if (seg >= tn.from) return { t: tn, inM: null }
+  const d = distanceTo(fix, c, tn.from)
+  return d != null && d <= TUNNEL_WARN_M ? { t: tn, inM: d } : null
 }
 
 function turnText(t: TFunction, i: Instruction): string {
@@ -134,6 +149,25 @@ export default function Driver() {
   const said = useRef<Said>({ turn: null, near: false })
   const saidDest = useRef<string | null>(null)
   const { enabled: voiceOn, status: voiceStatus, speak } = voice
+  // S5.4 tunnel ahead (or inside one): warn, say it once, tell the hospital once per tunnel (02 §6 pre-flush)
+  const tunnel = useMemo(() => (geo.status === 'live' ? tunnelAhead(geo.fix, view) : null), [geo, view])
+  const toldTunnel = useRef<Set<string>>(new Set())
+  const [toldOk, setToldOk] = useState<Record<string, boolean>>({})
+  useEffect(() => {
+    if (!tunnel || !token) return
+    const key = `${tunnel.t.from}`
+    if (toldTunnel.current.has(key)) return
+    toldTunnel.current.add(key)
+    const rt = view?.route
+    // seconds to the entry at this route's free-flow average speed (labelled an estimate on the hospital screen)
+    const v = rt?.distance_km && rt.free_flow_min ? (rt.distance_km * 1000) / (rt.free_flow_min * 60) : null
+    sendDeadZone(token, { tunnel_id: tunnel.t.osm?.id ?? null, name: tunnel.t.osm?.name ?? null, length_m: tunnel.t.length_m,
+      entry_in_s: tunnel.inM == null ? 0 : v ? Math.round(tunnel.inM / v) : null, time_in_s: tunnel.t.time_s })
+      .then(() => setToldOk((o) => ({ ...o, [key]: true })))
+      .catch((e: unknown) => { console.error(e); setToldOk((o) => ({ ...o, [key]: false })) })
+    if (voiceOn) speak(tunnel.inM == null ? t('driver.tunnel.sayIn') : t('driver.tunnel.sayAhead', { d: sayDist(tunnel.inM) }))
+  }, [tunnel, token, view, voiceOn, speak, t, sayDist])
+
   // destination first: it resets the turn memory, and is said before the first turn
   useEffect(() => {
     const d = view?.destination?.name ?? null
@@ -202,6 +236,22 @@ export default function Driver() {
             <span>{turnText(t, prog.next)}</span>
             <span className="block text-sm font-normal text-slate-600">{t('driver.turnSource')}</span>
           </p>
+        </div>
+      ) : null}
+      {tunnel ? (
+        <div role="alert" className="flex items-start gap-3 border-b-4 border-black bg-amber-300 p-3 text-black sm:p-4">
+          <TriangleAlert aria-hidden className="size-9 shrink-0" />
+          <div className="flex flex-col gap-1">
+            <p className="text-2xl font-bold leading-tight">
+              {tunnel.inM == null ? t('driver.tunnel.inside') : t('driver.tunnel.ahead', { d: dist(tunnel.inM) })}
+              {' '}<span>{tunnel.t.osm?.name ?? t('driver.tunnel.unnamed')} · {dist(tunnel.t.length_m)}</span>
+            </p>
+            <p className="text-lg">{(() => {
+              const rep = tunnel.t.osm?.signal?.reports?.find((r) => r.finding === 'no_signal_reported')
+              return rep ? t('driver.tunnel.noSignalReported', { date: rep.reported_on }) : t('driver.tunnel.signalUnknown')
+            })()}</p>
+            <p className="text-lg font-semibold">{toldOk[`${tunnel.t.from}`] === true ? t('driver.tunnel.told') : toldOk[`${tunnel.t.from}`] === false ? t('driver.tunnel.notTold') : t('driver.tunnel.telling')}</p>
+          </div>
         </div>
       ) : null}
       {isOff ? <p role="status" className="bg-amber-300 p-2 text-lg font-semibold text-black">{t('driver.offRoute')}</p> : null}

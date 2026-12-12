@@ -18,6 +18,7 @@ from typing import Callable
 
 import httpx
 
+import deadzones
 import floodblock
 from config import get_settings
 
@@ -37,7 +38,8 @@ def graphhopper_route(origin: tuple[float, float], dest: tuple[float, float],
     coordinates, distance, roundabout exit). GraphHopper 11.1 has no hi/mr translation, so the screen builds the
     sentence itself in en/hi/mr; street names stay as written in OpenStreetMap."""
     body = {"points": [[origin[1], origin[0]], [dest[1], dest[0]]], "profile": "car",
-            "points_encoded": False, "instructions": True}
+            "points_encoded": False, "instructions": True,
+            "details": ["road_environment", "time"]}  # S5.4: tunnel spans and the time spent in them
     if custom_model:
         body["custom_model"] = custom_model
     c = client or httpx.Client(timeout=30.0)
@@ -51,7 +53,39 @@ def graphhopper_route(origin: tuple[float, float], dest: tuple[float, float],
     p = r.json()["paths"][0]
     return {"distance_m": p["distance"], "time_s": p["time"] / 1000, "coordinates": p["points"]["coordinates"],
             "instructions": [{"sign": i["sign"], "street_name": i.get("street_name") or None, "distance_m": i["distance"],
-                              "interval": i["interval"], "exit_number": i.get("exit_number")} for i in p.get("instructions", [])]}
+                              "interval": i["interval"], "exit_number": i.get("exit_number")} for i in p.get("instructions", [])],
+            "tunnel_spans": tunnel_spans(p.get("details", {}))}
+
+
+def tunnel_spans(details: dict) -> list[dict]:
+    """[{from, to, time_s}] point-index spans where GraphHopper's road_environment is "tunnel" (adjacent ones merged);
+    time_s = GraphHopper's free-flow time over the span (sum of its `time` detail, ms), or None if not given."""
+    spans: list[dict] = []
+    for a, b, v in details.get("road_environment", []):
+        if v != "tunnel":
+            continue
+        if spans and spans[-1]["to"] == a:
+            spans[-1]["to"] = b
+        else:
+            spans.append({"from": a, "to": b})
+    times = details.get("time")
+    for sp in spans:
+        sp["time_s"] = None if times is None else round(sum(ms for a, b, ms in times if a >= sp["from"] and b <= sp["to"]) / 1000, 1)
+    return spans
+
+
+def tunnels_on(route: dict, match=deadzones.match) -> list[dict]:
+    """Tunnels of at least deadzones.WARN_MIN_M on this route, in route order, each with its OSM record if matched."""
+    c = route["coordinates"]
+    out = []
+    for sp in route.get("tunnel_spans", []):
+        length = sum(_hav_m(c[i], c[i + 1]) for i in range(sp["from"], sp["to"]))
+        if length < deadzones.WARN_MIN_M:
+            continue
+        mid = c[(sp["from"] + sp["to"]) // 2]
+        out.append({"from": sp["from"], "to": sp["to"], "length_m": round(length), "time_s": sp["time_s"],
+                    "osm": match(mid), "source": "GraphHopper road_environment=tunnel (OSM tunnel tag)"})
+    return out
 
 
 def _hav_m(a: list[float], b: list[float]) -> float:
@@ -137,6 +171,7 @@ def ranges_for(origin: tuple[float, float], dests: dict[str, tuple[float, float]
             if geometry:  # the driver map needs the line itself (S5.1)
                 out["coordinates"] = route["coordinates"]
                 out["instructions"] = route.get("instructions", [])
+                out["tunnels"] = tunnels_on(route)
             return hid, out
         except RouteError as e:
             return hid, {"error": str(e), "range_min": None, "free_flow_min": None}

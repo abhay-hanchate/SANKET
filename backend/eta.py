@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Callable
 
 HEARTBEAT_S = 60          # 02 §3: "60 s ETA heartbeat"
@@ -49,6 +49,26 @@ def latest_position(conn: sqlite3.Connection, token: str, now: datetime | None =
         return None
     age = ((now or datetime.now(timezone.utc)) - datetime.fromisoformat(e["created_at"])).total_seconds()
     return {**json.loads(e["payload"]), "at": e["created_at"]} if age <= POSITION_MAX_AGE_S else None
+
+
+def record_dead_zone(conn: sqlite3.Connection, token: str, d: dict, now: datetime | None = None) -> dict | None:
+    """S5.4 / 02 §6 pre-flush: the crew is about to enter a tunnel. Logs a dead_zone event for the case's destination and
+    returns the message for the hospital: name, length, and when the ambulance should be back in signal
+    (now + entry_in_s from the device + time_in_s from GraphHopper, both free-flow estimates)."""
+    case = conn.execute("SELECT destination_hospital_id FROM cases WHERE case_token = ?", (token,)).fetchone()
+    if case is None:
+        return None
+    t = now or datetime.now(timezone.utc)
+    back = None
+    if d.get("time_in_s") is not None and d.get("entry_in_s") is not None:
+        back = (t + timedelta(seconds=d["entry_in_s"] + d["time_in_s"])).isoformat(timespec="seconds")
+    payload = {"tunnel_id": d.get("tunnel_id"), "name": d.get("name"), "length_m": d.get("length_m"), "entry_in_s": d.get("entry_in_s"),
+               "time_in_s": d.get("time_in_s"), "expected_back_at": back, "basis": "free_flow_estimate"}
+    at = t.isoformat(timespec="seconds")
+    with conn:
+        conn.execute("INSERT INTO events(case_token, hospital_id, type, actor, payload, created_at) VALUES(?, ?, 'dead_zone', 'crew', ?, ?)",
+                     (token, case["destination_hospital_id"], json.dumps(payload), at))
+    return {"type": "dead_zone", "case_token": token, "hospital_id": case["destination_hospital_id"], **payload, "at": at}
 
 
 def team_ready_sent(conn, token, hid) -> bool:
@@ -92,7 +112,7 @@ def beat(conn: sqlite3.Connection, ranges: Callable[[tuple, dict], dict], now: d
     return out
 
 
-def incoming(conn: sqlite3.Connection, hospital_id: str) -> list[dict]:
+def incoming(conn: sqlite3.Connection, hospital_id: str, now: datetime | None = None) -> list[dict]:
     """Accepted cases heading to this hospital, with the latest ETA and the team-ready checklist if triggered."""
     out = []
     for c in accepted_cases(conn):
@@ -102,7 +122,12 @@ def incoming(conn: sqlite3.Connection, hospital_id: str) -> list[dict]:
                          "ORDER BY id DESC LIMIT 1", (c["case_token"], hospital_id)).fetchone()
         tr = conn.execute("SELECT payload, created_at FROM events WHERE case_token = ? AND hospital_id = ? AND type = 'team_ready' "
                           "ORDER BY id DESC LIMIT 1", (c["case_token"], hospital_id)).fetchone()
-        out.append({"case_token": c["case_token"], "condition": c["condition"], "age_band": c["age_band"], "sex": c["sex"],
+        dz = conn.execute("SELECT payload, created_at FROM events WHERE case_token = ? AND type = 'dead_zone' ORDER BY id DESC LIMIT 1",
+                          (c["case_token"],)).fetchone()
+        dzp = {**json.loads(dz["payload"]), "at": dz["created_at"]} if dz else None
+        if dzp and not (dzp["expected_back_at"] and dzp["expected_back_at"] > (now or datetime.now(timezone.utc)).isoformat(timespec="seconds")):
+            dzp = None  # only while the ambulance is expected to be inside or just entering
+        out.append({"case_token": c["case_token"], "condition": c["condition"], "age_band": c["age_band"], "sex": c["sex"], "dead_zone": dzp,
                     "eta": {**json.loads(e["payload"]), "at": e["created_at"]} if e else None,
                     "team_ready": {**json.loads(tr["payload"]), "at": tr["created_at"]} if tr else None})
     return out

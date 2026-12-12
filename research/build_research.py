@@ -140,7 +140,7 @@ D = [
  ["Hospital readiness / replies","Hospital screen users","n/a","n/a","No","Accept / decline / ready status","S4.2","Live human input","To build","Only readiness source in MVP"],
  ["ABDM Health Facility Registry","NHA","https://abdm.gov.in","Integrator onboarding","Yes","Not used in MVP (no live bed API)","Deck","n/a","Directory only","Future: HFR IDs"],
  ["e-RaktKosh","MoHFW","https://eraktkosh.mohfw.gov.in","Public portal","n/a","Not used in MVP (API terms unchecked)","Deck","n/a","Future",""],
- ["Road tunnels (OSM) + dated tunnel-signal reports","OSM contributors; news (OS35-OS37)","data/derived/deadzones.geojson; data/curated/tunnel_reports.csv","ODbL 1.0; public reports","No","Tunnel layer and tunnel-ahead warning","S1.7; S2.3; S5.4","Real (OSM; reports dated)","Built: 140 bores incl. Coastal Road and Eastern Freeway; 3/3 report quotes machine-verified 2026-12-12","Signal inside is always shown as unknown; Coastal Road no-signal reports are from Apr 2024 and antennas were planned May 2024"],
+ ["Road tunnels (OSM) + dated tunnel-signal reports","OSM contributors; news (OS35-OS37)","data/derived/deadzones.geojson; data/curated/tunnel_reports.csv","ODbL 1.0; public reports","No","Tunnel layer and tunnel-ahead warning","S1.7; S2.3; S5.4","Real (OSM; reports dated)","Built: 140 bores incl. Coastal Road and Eastern Freeway; 3/3 report quotes machine-verified 2026-12-12. S5.4: tunnels on a route come from GraphHopper road_environment=tunnel (>= 200 m warn), matched to this file within 40 m for name + reports; a 233 m tunnel near Haji Ali on the live route has no record here (gap)","Signal inside is always shown as unknown; Coastal Road no-signal reports are from Apr 2024 and antennas were planned May 2024"],
 ]
 D = [[f"DS{i:02d}"] + r for i, r in enumerate(D, 1)]
 
@@ -170,7 +170,7 @@ R = [
  ["httpx2","https://github.com/pydantic/httpx2","BSD-3","Dev tool","Test client transport (Starlette recommends it over httpx)","S0.1","v2.18.1"],
  ["pytest","https://github.com/pytest-dev/pytest","MIT","Dev tool","Backend tests","All","v9.2.0"],
  ["pyosmium","https://github.com/osmcode/pyosmium","BSD-2","Building block","Crop OSM extract to MMR (FileProcessor + BackReferenceWriter)","S1.1","v4.4.0; docs checked via Context7. osmium.apply() with Python handler hangs at exit on Windows; FileProcessor used instead"],
- ["shapely","https://github.com/shapely/shapely","BSD-3","Building block","Geometry (dedupe, tunnels on route)","S1.4; S5.4",""],
+ ["shapely","https://github.com/shapely/shapely","BSD-3","Building block","Geometry (dedupe)","S1.4",""],
  ["pypdf","https://github.com/py-pdf/pypdf","BSD-3","Building block","Read BMC/DMER RTI-manual PDFs to check curated quotes","S1.5","v7.3.1; docs checked via Context7 (PdfReader(BytesIO) + page.extract_text)"],
  ["httpx","https://github.com/encode/httpx","BSD-3","Building block","Fetch source pages for quote checks; later TomTom/Open-Meteo services","S1.5; S1.9; S1.10","v0.29.0; docs checked via Context7 (Client follow_redirects, timeout)"],
  ["SQLite (Python stdlib sqlite3)","https://www.sqlite.org","Public domain","Building block","App database: hospitals, capabilities, cases, events, sms_log (STRICT tables, foreign keys on)","S1.8","SQLite 3.50.4 via Python 3.13; docs checked via Context7 (PRAGMA foreign_keys per connection, UPSERT, STRICT)"],

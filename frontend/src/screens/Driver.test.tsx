@@ -72,6 +72,25 @@ describe('Driver screen', () => {
     await i18n.changeLanguage('en')
   })
 
+  it('warns before a tunnel, with its dated signal report, and tells the hospital once', async () => {
+    geolocation((ok) => ok({ coords: { latitude: 18.9440, longitude: 72.8235, accuracy: 10 }, timestamp: 0 } as GeolocationPosition))
+    // test input: a straight line north in ~111 m steps; tunnel on points 6..9; OSM record as served by /api/tunnels
+    const line: [number, number][] = Array.from({ length: 12 }, (_, i) => [72.8235, 18.944 + i * 0.001])
+    const view = { ...DEV, route: { range_min: [6, 8], free_flow_min: 2.2, distance_km: 1.22, error: null, coordinates: line, instructions: [],
+      tunnels: [{ from: 6, to: 9, length_m: 334, time_s: 25, source: 'GraphHopper road_environment=tunnel (OSM tunnel tag)',
+        osm: { id: 't:way/1078682564', name: 'Mumbai Coastal Road', length_m: 3243,
+          signal: { current: 'unknown', reports: [{ finding: 'no_signal_reported', reported_on: '2024-04-04', source_url: 'https://indianexpress.com/' }] } } }] } }
+    const f = vi.fn((url: string) => ok(url.includes('dead-zone') ? {} : view)); vi.stubGlobal('fetch', f)
+    renderAt('/driver?case=C-GVX5EW')
+    expect(await screen.findByText('Tunnel in 670 m:')).toBeInTheDocument()
+    expect(screen.getByText(/No mobile signal was reported inside \(2024-04-04/)).toBeInTheDocument()
+    expect(await screen.findByText('Hospital told to expect no updates.')).toBeInTheDocument()
+    const posts = f.mock.calls.filter(([u]) => String(u).includes('dead-zone'))
+    expect(posts).toHaveLength(1)
+    expect(JSON.parse((posts[0] as unknown as [string, RequestInit])[1].body as string)).toEqual(
+      { tunnel_id: 't:way/1078682564', name: 'Mumbai Coastal Road', length_m: 334, entry_in_s: 72, time_in_s: 25 })
+  })
+
   it('asks for the case token when none is set', () => {
     renderAt('/driver')
     expect(screen.getByLabelText('Case token')).toBeInTheDocument()

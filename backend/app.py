@@ -7,7 +7,7 @@ from functools import lru_cache
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from fastapi.middleware.cors import CORSMiddleware
 
 import candidates
@@ -263,6 +263,25 @@ async def _first_eta(case_token: str):
         await publish_eta(await asyncio.to_thread(_beat_once, case_token))
     except Exception:
         log.exception("first eta failed")
+
+
+class DeadZone(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    tunnel_id: str | None = Field(None, max_length=100)
+    name: str | None = Field(None, max_length=200)
+    length_m: int = Field(ge=0, le=20000)
+    entry_in_s: float | None = Field(None, ge=0, le=3600)
+    time_in_s: float | None = Field(None, ge=0, le=3600)
+
+
+@app.post("/api/cases/{case_token}/dead-zone")
+async def dead_zone(case_token: str, d: DeadZone, svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+    """S5.4: the driver screen says a tunnel is next; tell the hospital and dispatcher to expect silence (02 §6)."""
+    m = svc.run(eta.record_dead_zone, case_token, d.model_dump())
+    if m is None:
+        raise HTTPException(status_code=404, detail="unknown case token")
+    await publish_eta([m])
+    return m
 
 
 @app.get("/api/inbox/{hospital_id:path}")

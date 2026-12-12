@@ -22,7 +22,7 @@ RT20,pydantic-settings,https://github.com/pydantic/pydantic-settings,MIT,Buildin
 RT21,httpx2,https://github.com/pydantic/httpx2,BSD-3,Dev tool,Test client transport (Starlette recommends it over httpx),S0.1,v2.18.1
 RT22,pytest,https://github.com/pytest-dev/pytest,MIT,Dev tool,Backend tests,All,v9.2.0
 RT23,pyosmium,https://github.com/osmcode/pyosmium,BSD-2,Building block,Crop OSM extract to MMR (FileProcessor + BackReferenceWriter),S1.1,v4.4.0; docs checked via Context7. osmium.apply() with Python handler hangs at exit on Windows; FileProcessor used instead
-RT24,shapely,https://github.com/shapely/shapely,BSD-3,Building block,"Geometry (dedupe, tunnels on route)",S1.4; S5.4,
+RT24,shapely,https://github.com/shapely/shapely,BSD-3,Building block,Geometry (dedupe),S1.4,
 RT25,pypdf,https://github.com/py-pdf/pypdf,BSD-3,Building block,Read BMC/DMER RTI-manual PDFs to check curated quotes,S1.5,v7.3.1; docs checked via Context7 (PdfReader(BytesIO) + page.extract_text)
 RT26,httpx,https://github.com/encode/httpx,BSD-3,Building block,Fetch source pages for quote checks; later TomTom/Open-Meteo services,S1.5; S1.9; S1.10,"v0.29.0; docs checked via Context7 (Client follow_redirects, timeout)"
 RT27,SQLite (Python stdlib sqlite3),https://www.sqlite.org,Public domain,Building block,"App database: hospitals, capabilities, cases, events, sms_log (STRICT tables, foreign keys on)",S1.8,"SQLite 3.50.4 via Python 3.13; docs checked via Context7 (PRAGMA foreign_keys per connection, UPSERT, STRICT)"
