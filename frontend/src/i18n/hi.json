@@ -41,7 +41,10 @@
       "computed": "असली डेटा से गणना"
     },
     "usedFor": {
-      "basemap": "आधार नक्शा: सड़कें, जगहें और नाम"
+      "basemap": "आधार नक्शा: सड़कें, जगहें और नाम",
+      "hospitalsOsm": "अस्पतालों की जगह, नाम, पते",
+      "hospitalsLivingAtlas": "सरकारी अस्पतालों की जगह, नाम, फ़ोन नंबर",
+      "hospitalCapabilities": "अस्पताल की सुविधाएँ, हर एक का उद्धृत स्रोत"
     }
   },
   "dispatcher": {
@@ -49,5 +52,54 @@
   },
   "map": {
     "label": "मुंबई का नक्शा"
+  },
+  "legend": {
+    "title": "नक्शे की कुंजी",
+    "hospitalKnown": "अस्पताल, सुविधाएँ पुष्ट",
+    "hospitalUnknown": "अस्पताल, सुविधाएँ अज्ञात"
+  },
+  "hospital": {
+    "description": "इस अस्पताल के बारे में हम क्या जानते हैं, और हर बात कहाँ से आई।",
+    "loading": "लोड हो रहा है…",
+    "loadError": "यह अस्पताल लोड नहीं हो सका। क्या बैकएंड चल रहा है?",
+    "listError": "अस्पताल लोड नहीं हो सके। क्या बैकएंड चल रहा है?",
+    "capabilities": "पुष्ट सुविधाएँ",
+    "capsUnknown": "सुविधाएँ अज्ञात: अभी तक किसी सुविधा की पुष्टि करने वाला स्रोत नहीं।",
+    "othersUnknown": "जो सुविधाएँ यहाँ नहीं हैं वे अज्ञात हैं, ग़ैरहाज़िर नहीं।",
+    "checkedOn": "जाँच की तारीख़",
+    "autoCheck": "स्वचालित दोबारा जाँच",
+    "note": "टिप्पणी",
+    "machineCheck": {
+      "verified": "उद्धरण पेज पर मिला",
+      "not_reachable": "स्क्रिप्ट पेज तक नहीं पहुँच सकी",
+      "none": "नहीं चली"
+    },
+    "records": "स्रोत रिकॉर्ड",
+    "nameThere": "वहाँ का नाम",
+    "address": "पता",
+    "phone": "फ़ोन",
+    "type": "सुविधा का प्रकार",
+    "openRecord": "स्रोत रिकॉर्ड खोलें",
+    "location": "नक्शे का बिंदु {{lat}}, {{lon}}",
+    "locationFrom": "(बिंदु इस रिकॉर्ड से लिया गया)",
+    "sourceName": {
+      "osm": "OpenStreetMap",
+      "living_atlas": "India Hospital Directory"
+    }
+  },
+  "capability": {
+    "emergency_24x7": "24×7 इमरजेंसी",
+    "trauma_centre": "ट्रॉमा सेंटर",
+    "cath_lab": "कैथ लैब",
+    "cath_lab_24x7": "24×7 कैथ लैब",
+    "stroke_thrombolysis": "स्ट्रोक: थक्का घोलना (थ्रोम्बोलिसिस)",
+    "stroke_thrombectomy": "स्ट्रोक: थक्का निकालना (थ्रोम्बेक्टॉमी)",
+    "neurosurgery": "न्यूरोसर्जरी",
+    "ct_scan": "सीटी स्कैन",
+    "blood_bank": "ब्लड बैंक",
+    "burns": "बर्न यूनिट",
+    "nicu": "नवजात आईसीयू (NICU)",
+    "picu": "बाल आईसीयू (PICU)",
+    "obstetrics_emergency": "प्रसूति इमरजेंसी"
   }
 }

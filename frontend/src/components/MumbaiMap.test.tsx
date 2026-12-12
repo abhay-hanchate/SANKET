@@ -29,7 +29,12 @@ import { BASEMAP_STYLE, MUMBAI_VIEW } from '@/lib/basemap'
 import userEvent from '@testing-library/user-event'
 
 describe('MumbaiMap', () => {
-  beforeEach(() => vi.clearAllMocks())
+  beforeEach(() => {
+    vi.clearAllMocks()
+    // the dispatcher also asks the backend for hospitals; here the backend is down
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+  })
 
   it('creates an OpenFreeMap map centred on Mumbai and removes it on unmount', () => {
     const { unmount } = render(<MumbaiMap />)

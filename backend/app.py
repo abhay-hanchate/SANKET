@@ -1,9 +1,10 @@
 """SANKET MVP backend entry point. Run: uvicorn app:app --reload (from backend/)."""
 from functools import lru_cache
 
-from fastapi import Depends, FastAPI, Query
+from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
+import hospitals
 import traffic
 import weather
 from config import Settings, get_settings
@@ -52,3 +53,23 @@ def traffic_flow(lat: float = Query(ge=-90, le=90), lon: float = Query(ge=-180, 
                  svc: traffic.TrafficService = Depends(get_traffic_service)) -> dict:
     """Live TomTom speed on the road segment nearest the point (S1.10)."""
     return svc.get(lat, lon)
+
+
+@lru_cache
+def get_hospital_service() -> hospitals.HospitalService:
+    return hospitals.HospitalService()
+
+
+@app.get("/api/hospitals")
+def hospital_list(svc: hospitals.HospitalService = Depends(get_hospital_service)) -> dict:
+    """All hospitals as GeoJSON for the map, with capability names; none listed = unknown (S2.2)."""
+    return svc.collection()
+
+
+@app.get("/api/hospitals/{hospital_id:path}")
+def hospital_detail(hospital_id: str, svc: hospitals.HospitalService = Depends(get_hospital_service)) -> dict:
+    """One hospital with every source record and each capability's source URL and quote (S2.2)."""
+    d = svc.get(hospital_id)
+    if d is None:
+        raise HTTPException(status_code=404, detail="unknown hospital id")
+    return d

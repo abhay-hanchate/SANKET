@@ -97,9 +97,12 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 ## Next steps
 1. S1 merged (PR #4). S2 on `feat/s2-dispatcher-map`.
 2. S2.1 done: MapLibre 6.22 + OpenFreeMap positron base map on /dispatcher (Mumbai bounds, checked at 4 viewports). Gaps: maplibre chunk >500 kB (lazy-load later); 2 harmless console warnings from the positron style itself.
-3. Next: S2.2 hospitals layer.
+3. S2.2 done: hospitals layer (blue H = capabilities confirmed with a quoted source, grey H = unknown), map key, tap → side panel with each capability's quote/URL/check status and every source record. Backend `GET /api/hospitals`, `GET /api/hospitals/{id}`; Vite proxies `/api` to the backend (override with `SANKET_API`). The ⓘ panel now shows a missing licence as "unknown". Gap: at city zoom, nearby dots overlap (labels appear from zoom 11/14).
+4. Next: S2.3 flood layer (live rain colours) + tunnels layer.
 
 ## How to run (so far)
+Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.
+
 ```
 cd backend
 python -m venv .venv && .venv\Scripts\pip install -r requirements.txt -r requirements-dev.txt
