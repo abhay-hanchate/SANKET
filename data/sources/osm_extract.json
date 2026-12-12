@@ -1,0 +1,160 @@
+{
+  "download": {
+    "url": "https://download.geofabrik.de/asia/india/western-zone-latest.osm.pbf",
+    "last_modified": "Sat, 12 Dec 2026 00:21:12 GMT",
+    "bytes": 224264352,
+    "sha256": "516e09e085c67b12be007e38529f8f2086ad49d78380219688ef223ac0d72084",
+    "downloaded_at": "2026-12-12T11:56:48.108317+00:00"
+  },
+  "source": "OpenStreetMap contributors, extract by Geofabrik GmbH",
+  "licence": "ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+  "bbox_min_lon_min_lat_max_lon_max_lat": [
+    72.77,
+    18.89,
+    73.2,
+    19.35
+  ],
+  "tool": "pyosmium 4.4.0 BackReferenceWriter",
+  "cropped_at": "2026-12-12T12:29:40.414030+00:00",
+  "selection": {
+    "nodes_in_box": 2555473,
+    "ways": 394692,
+    "relations": 316
+  },
+  "output_counts": {
+    "nodes": 2573771,
+    "ways": 394692,
+    "relations": 316,
+    "highway_ways": 126325,
+    "hospital_objects": 1574,
+    "tunnel_highway_ways": 701
+  },
+  "output_bytes": 22220183,
+  "verification": {
+    "checks": {
+      "referential_completeness": true,
+      "road_probes_found": true,
+      "hospital_probes_found": true,
+      "road_extent_within_box_plus_margin": true
+    },
+    "ways": 394692,
+    "missing_way_node_refs": 0,
+    "nodes_in_box": 2555473,
+    "nodes_outside_box_from_boundary_ways": 18298,
+    "road_extent_lon": [
+      72.7766,
+      73.2284
+    ],
+    "road_extent_lat": [
+      18.8296,
+      19.4384
+    ],
+    "all_nodes_extent_lon": [
+      71.8025,
+      100.1908
+    ],
+    "all_nodes_extent_lat": [
+      4.4645,
+      21.8653
+    ],
+    "far_reaching_nonroad_ways": [
+      {
+        "way_id": 221914610,
+        "name": "220 KV Apta Chinchawad",
+        "kind": "power=line"
+      },
+      {
+        "way_id": 222002845,
+        "name": "220 KV Nerul & Sonkhar to Trombay",
+        "kind": "power=line"
+      },
+      {
+        "way_id": 222709331,
+        "name": "220 KV Dahanu_Ghodbunder_RINFRA line_II",
+        "kind": "power=line"
+      },
+      {
+        "way_id": 294767499,
+        "name": "220 kv Apta _Nagothane",
+        "kind": "power=line"
+      },
+      {
+        "way_id": 420141880,
+        "name": "220 KV Dahanu_Versova_Rinfra lines",
+        "kind": "power=line"
+      },
+      {
+        "way_id": 588758347,
+        "name": "FLAG Europe-Asia",
+        "kind": "communication=line"
+      },
+      {
+        "way_id": 1119557823,
+        "name": "",
+        "kind": "untagged"
+      },
+      {
+        "way_id": 1125530001,
+        "name": "Mumbai–Ahmedabad high-speed rail (under construction)",
+        "kind": "railway=construction"
+      },
+      {
+        "way_id": 1125530002,
+        "name": "Mumbai–Ahmedabad high-speed rail (under construction)",
+        "kind": "railway=construction"
+      }
+    ],
+    "named_highways": 4981,
+    "named_hospitals": 1480,
+    "road_probes": {
+      "Western Express Highway": [
+        "Western Express Highway"
+      ],
+      "Eastern Express Highway": [
+        "Eastern Express Highway",
+        "Eastern Express Highway Flyover"
+      ],
+      "LBS Marg": [
+        "Lal Bahadur Shastri Marg",
+        "Lal Bahadur Shastri Road"
+      ],
+      "JVLR": [
+        "Jogeshwari Vikhroli Link Road",
+        "Jogeshwari-Vikhroli Link Road",
+        "Jogeshwari-Vikroli Link Road"
+      ],
+      "Sion-Panvel Highway": [
+        "Sion Panvel Highway",
+        "Sion Panvel Highway (Yashwantrao Chavan Marg)",
+        "Sion-Panvel Highway"
+      ]
+    },
+    "hospital_probes": {
+      "Sion Hospital (LTMGH)": [
+        "L.T.Muncipal Medical College and Sion Hospital",
+        "Ramakrishna Mission Hospital, Mumbai",
+        "Sion Hospital"
+      ],
+      "Nair Hospital": [
+        "BYL Nair hospital",
+        "Nair Hospital",
+        "Nair Hospital Dental College"
+      ],
+      "Rajawadi Hospital": [
+        "Rajawadi Hospital"
+      ],
+      "Jogeshwari Hospital": [
+        "Balthakra Sahara Jogeshwari Hospital",
+        "Jogeshwari Hospital"
+      ],
+      "MGM New Bombay Hospital (Navi Mumbai)": [
+        "Mahatma Gandhi Mission",
+        "Mahatma Gandhi Mission's New Bombay Hospital",
+        "Mahatma Gandhi Missions Hospital"
+      ]
+    },
+    "notes": [
+      "KEM Hospital not tagged amenity=hospital in OSM; add via curated list (S1.5)."
+    ]
+  }
+}

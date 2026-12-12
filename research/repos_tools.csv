@@ -21,7 +21,7 @@ RT19,Uvicorn,https://github.com/Kludex/uvicorn,BSD-3,Building block,ASGI server 
 RT20,pydantic-settings,https://github.com/pydantic/pydantic-settings,MIT,Building block,Load backend/.env; SecretStr keeps the TomTom key out of logs,S0.1,v2.16.4
 RT21,httpx2,https://github.com/pydantic/httpx2,BSD-3,Dev tool,Test client transport (Starlette recommends it over httpx),S0.1,v2.18.1
 RT22,pytest,https://github.com/pytest-dev/pytest,MIT,Dev tool,Backend tests,All,v9.2.0
-RT23,pyosmium,https://github.com/osmcode/pyosmium,BSD-2,Building block,Crop OSM extract to MMR,S1.1,
+RT23,pyosmium,https://github.com/osmcode/pyosmium,BSD-2,Building block,Crop OSM extract to MMR (FileProcessor + BackReferenceWriter),S1.1,v4.4.0; docs checked via Context7. osmium.apply() with Python handler hangs at exit on Windows; FileProcessor used instead
 RT24,shapely,https://github.com/shapely/shapely,BSD-3,Building block,"Geometry (dedupe, tunnels on route)",S1.4; S5.4,
 RT25,sfbrigade/bats-server (Routed),https://github.com/sfbrigade/bats-server,AGPL-3.0,Reference,Real ringdown/pre-notification precedent,S4.2,"Design reference only, no code copied"
 RT26,AshutoshGitMirror/readyroute,https://github.com/AshutoshGitMirror/readyroute,see repo,Competitor (same PS),E[TTC] baseline to beat,Deck,Reference only

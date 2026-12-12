@@ -104,7 +104,7 @@ O = [
  ["ResearchGate: Hospital selection in EMS systems, literature review","ResearchGate","2021","https://www.researchgate.net/publication/353282369_Hospital_selection_in_emergency_medical_service_systems_A_literature_review","Academic summary page","Destination literature scarce; nearest rule most common","Ranking method","S3.5","Medium (DOI not recorded)"],
  ["TomTom: How to get an API key","TomTom","current","https://developer.tomtom.com/platform/documentation/my-tomtom/how-to-get-a-tomtom-api-key","Vendor docs","Key setup","Traffic setup","S1.10","High"],
  ["Open-Meteo forecast API docs","Open-Meteo","current","https://open-meteo.com/en/docs","Vendor docs","Hourly precipitation, no key","Rain feed","S1.9","High"],
- ["Geofabrik India downloads","Geofabrik","current","https://download.geofabrik.de/asia/india.html","Data portal","OSM extracts for India zones","Road data","S1.1","High"],
+ ["Geofabrik India downloads","Geofabrik","2026-12-12 (western-zone file)","https://download.geofabrik.de/asia/india.html","Data portal","India western-zone extract (224 MB) used for MMR crop","Road data","S1.1","High"],
 ]
 GEN = "Exact article URL not recorded in research log; site homepage given. Find exact link before citing on a slide."
 O_NOTES = {"Lokmat Times / Knocksense": GEN, "Google India blog": GEN,
@@ -117,7 +117,7 @@ D_COLS = ["ID", "Name", "Provider", "URL / endpoint", "Licence / access", "Key n
           "What we use it for", "Feature / section", "Real or live input", "Status", "Notes"]
 D = [
  ["India Hospital Directory (Living Atlas)","Esri India / NHP-MoHFW","https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0","Open REST","No","Hospital names, locations, types","S1.3; S2.2","Real","Tested (3 records pulled); ~38 hospital-class rows in Mumbai box",""],
- ["OpenStreetMap (Geofabrik western-zone extract)","OSM contributors / Geofabrik","https://download.geofabrik.de/asia/india.html","ODbL","No","Roads, amenity=hospital, tunnel=yes, flood-spot coordinates","S1.1; S1.4; S1.6; S1.7","Real","To fetch","Overpass not used (robots disallow)"],
+ ["OpenStreetMap (Geofabrik western-zone extract)","OSM contributors / Geofabrik","https://download.geofabrik.de/asia/india/western-zone-latest.osm.pbf","ODbL 1.0","No","Roads, amenity=hospital, tunnel=yes, flood-spot coordinates","S1.1; S1.4; S1.6; S1.7","Real","Fetched 2026-12-12 (file Last-Modified 12 Dec 2026 00:21 GMT, 224.3 MB, sha256 516e09e0...); cropped to MMR box 72.77,18.89-73.20,19.35 -> 22.2 MB; verified complete","Provenance in data/sources/osm_extract.json; KEM Hospital not tagged amenity=hospital in OSM; Overpass not used (robots disallow)"],
  ["GraphHopper (self-hosted)","GraphHopper GmbH (Apache-2.0)","https://github.com/graphhopper/graphhopper","Apache-2.0","No","Routes, drive times, flood-area avoidance via custom models","S1.2; S3.3; S3.4","Real (computed on OSM)","To set up",""],
  ["TomTom Traffic Flow API (flowSegmentData)","TomTom","https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10/json","Freemium/Evaluation","Yes (backend/.env)","Live speed vs free-flow for drive-time range","S1.10; S3.3","Real (live)","Key tested 2026-12-12","Never log the key; 2-min cache"],
  ["Open-Meteo Forecast API","Open-Meteo","https://api.open-meteo.com/v1/forecast","Free, CC BY 4.0","No","Live hourly precipitation at each flood spot","S1.9; S2.3; S3.4","Real (live)","To integrate","No tide data"],
@@ -157,7 +157,7 @@ R = [
  ["pydantic-settings","https://github.com/pydantic/pydantic-settings","MIT","Building block","Load backend/.env; SecretStr keeps the TomTom key out of logs","S0.1","v2.16.4"],
  ["httpx2","https://github.com/pydantic/httpx2","BSD-3","Dev tool","Test client transport (Starlette recommends it over httpx)","S0.1","v2.18.1"],
  ["pytest","https://github.com/pytest-dev/pytest","MIT","Dev tool","Backend tests","All","v9.2.0"],
- ["pyosmium","https://github.com/osmcode/pyosmium","BSD-2","Building block","Crop OSM extract to MMR","S1.1",""],
+ ["pyosmium","https://github.com/osmcode/pyosmium","BSD-2","Building block","Crop OSM extract to MMR (FileProcessor + BackReferenceWriter)","S1.1","v4.4.0; docs checked via Context7. osmium.apply() with Python handler hangs at exit on Windows; FileProcessor used instead"],
  ["shapely","https://github.com/shapely/shapely","BSD-3","Building block","Geometry (dedupe, tunnels on route)","S1.4; S5.4",""],
  ["sfbrigade/bats-server (Routed)","https://github.com/sfbrigade/bats-server","AGPL-3.0","Reference","Real ringdown/pre-notification precedent","S4.2","Design reference only, no code copied"],
  ["AshutoshGitMirror/readyroute","https://github.com/AshutoshGitMirror/readyroute","see repo","Competitor (same PS)","E[TTC] baseline to beat","Deck","Reference only"],

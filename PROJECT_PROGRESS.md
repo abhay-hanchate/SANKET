@@ -12,9 +12,11 @@ _Last updated: 2026-12-12_
 - **S0.2 Frontend skeleton:** Vite 8 + React 19 + TS 7, Tailwind 4, shadcn (radix-nova), React Router 8; launcher + 6 empty screens (`/dispatcher`, `/hospital`, `/driver`, `/family[/:token]`, `/trust`, `/messages`). Build passes; Playwright checked 8 routes × 4 viewports (links ≥ 48 px, no sideways scroll, 0 errors).
 - **S0.3 i18n:** i18next with bundled `src/i18n/{en,hi,mr}.json`; opens in the saved choice, else the phone's language (hi-IN → हिंदी, mr-IN → मराठी, others → English); toggle on every screen (labelled in its own script, 48 px); `<html lang>` kept in sync; Noto Sans Devanagari added; `npm run check:i18n` enforces identical keys. Browser-tested on all routes.
 - **S0.4 Data-sources panel:** `Provenance` format (`id, name, kind, url, fetched_at, licence`) in `backend/models.py` + `frontend/src/lib/provenance.ts`; kind is only `real` / `live` / `computed`, so mock/random sources can't exist. ⓘ button in the shell on every screen; screens register their sources with `useScreenSources()`; panel shows each source's kind (colour + icon + word), what it is used for, fetch time (or "unknown"), licence and verify link. Empty screens say so. Tests: pytest 8/8, Vitest 3/3, Playwright 32/32.
+- **S0 merged as PR #3.**
+- **S1.1 OSM extract:** `scripts/fetch_osm.py` downloads Geofabrik India western-zone (224 MB, Last-Modified 12 Dec 2026) and crops to the MMR box with pyosmium → `routing/mmr.osm.pbf` (22.2 MB, git-ignored). Keeps only turn-restriction and hospital relations. `scripts/verify_osm_extract.py`: 0 missing way-node refs; WEH/EEH/LBS/JVLR/Sion-Panvel + Sion/Nair/Rajawadi/Jogeshwari/MGM Navi Mumbai found; road network within box ± 0.5°. Provenance + checksum in `data/sources/osm_extract.json`.
 
 ## Current tasks
-- **S0 Foundation complete**: PR #3 (`feat/s0-foundation` → `main`) awaiting user review. Next: S1 Data and routing.
+- S1.1 done on `feat/s1-data`; waiting for user OK before **S1.2 GraphHopper**.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -29,11 +31,13 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 ## Known blockers
 - None technical. A native Hindi/Marathi reviewer is needed for S10.3 (all hi/mr strings so far are Claude's drafts).
 - Open-Meteo has no tide data, so the flood threshold ignores tide.
+- KEM Hospital is not tagged `amenity=hospital` in OSM: must be added via the curated list (S1.5) with a source.
+- pyosmium `osmium.apply()` with a Python handler hangs at exit on this Windows machine; scripts use `FileProcessor` (exits cleanly).
 - Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User reviews/merges the S0 PR.
-2. S1.1 OSM extract + MMR crop on `feat/s1-data`.
+1. User checks S1.1.
+2. S1.2 GraphHopper jar + config + first import; KEM → Sion test route.
 
 ## How to run (so far)
 ```
@@ -47,4 +51,9 @@ npm install
 npm run dev        # http://localhost:5173 (also on LAN IP for tablets)
 npm test           # Vitest component tests
 npm run check:i18n # en/hi/mr key parity
+
+cd ..
+backend\.venv\Scripts\pip install -r scripts\requirements.txt
+backend\.venv\Scripts\python scripts\fetch_osm.py          # download + crop (~7 min)
+backend\.venv\Scripts\python scripts\verify_osm_extract.py # checks
 ```
