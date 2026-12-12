@@ -1,4 +1,7 @@
 """SANKET MVP backend entry point. Run: uvicorn app:app --reload (from backend/)."""
+import asyncio
+import logging
+from contextlib import asynccontextmanager
 from functools import lru_cache
 
 from typing import Literal
@@ -20,7 +23,32 @@ from config import Settings, get_settings
 
 settings = get_settings()
 
-app = FastAPI(title=settings.app_name)
+log = logging.getLogger("sanket")
+
+
+async def _sweep_holds():
+    """S4.3: every SWEEP_S seconds, turn holds past their 90 s deadline into 'timeout' and switch to the standby."""
+    while True:
+        try:
+            conn = db.connect(db.DEFAULT_DB)
+            try:
+                changes = handshake.expire_due(conn)
+            finally:
+                conn.close()
+            await handshake.publish_all(changes)
+        except Exception:  # keep the timer alive; the next sweep retries
+            log.exception("hold sweep failed")
+        await asyncio.sleep(handshake.SWEEP_S)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    task = asyncio.create_task(_sweep_holds())
+    yield
+    task.cancel()
+
+
+app = FastAPI(title=settings.app_name, lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
@@ -109,14 +137,16 @@ def create_case(case: cases.NewCase, svc: cases.CaseService = Depends(get_case_s
 
 @lru_cache
 @app.post("/api/cases/{case_token}/destination")
-def choose_destination(case_token: str, d: cases.Destination, svc: cases.CaseService = Depends(get_case_service)) -> dict:
-    """Record the chosen hospital (recommended or override) and log a destination_chosen event (S3.5)."""
+async def choose_destination(case_token: str, d: cases.Destination, svc: cases.CaseService = Depends(get_case_service)) -> dict:
+    """Record the chosen hospital (recommended or override), log destination_chosen (S3.5),
+    and give the standby a heads-up (S4.3)."""
     try:
         out = svc.choose(case_token, d)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     if out is None:
         raise HTTPException(status_code=404, detail="unknown case token")
+    await handshake.publish_all(out.pop("changes"))
     return out
 
 
@@ -180,12 +210,14 @@ async def handshake_event(case_token: str, e: HandshakeEvent, svc: HandshakeServ
     """Record one handshake step and push the new state to the hospital, case and dispatcher channels."""
     try:
         st = svc.run(handshake.apply, case_token, e.hospital_id, e.event, {"reason": e.reason} if e.reason else None)
+        extra = svc.run(handshake.after_no, case_token, e.hospital_id) if e.event == "declined" else []
     except LookupError as err:
         raise HTTPException(status_code=404, detail=str(err))
     except handshake.InvalidTransition as err:
         raise HTTPException(status_code=409, detail=str(err))
     await handshake.hub.publish(st)
-    return st
+    await handshake.publish_all(extra)
+    return {**st, "rerouted": next((c for c in extra if c.get("type") == "destination"), None)}
 
 
 @app.get("/api/inbox/{hospital_id:path}")

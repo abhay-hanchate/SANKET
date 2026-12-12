@@ -113,11 +113,11 @@ export async function fetchCaseRoutes(token: string, signal?: AbortSignal): Prom
   return (await r.json()) as CaseRoutes
 }
 
-export type Chosen = { case_token: string; destination_hospital_id: string; override: boolean; chosen_at: string }
+export type Chosen = { case_token: string; destination_hospital_id: string; standby_hospital_id?: string | null; override: boolean; chosen_at: string }
 
-export async function chooseDestination(token: string, hospital_id: string, recommended_id: string | null): Promise<Chosen> {
+export async function chooseDestination(token: string, hospital_id: string, recommended_id: string | null, standby_id: string | null = null): Promise<Chosen> {
   const r = await fetch(`/api/cases/${encodeURIComponent(token)}/destination`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hospital_id, recommended_id }),
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hospital_id, recommended_id, standby_id }),
   })
   if (!r.ok) throw new Error(`/api/cases/${token}/destination: HTTP ${r.status}`)
   return (await r.json()) as Chosen

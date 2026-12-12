@@ -77,3 +77,60 @@ def test_api_and_websocket_push(env):
         assert cl.get(f"/api/inbox/{b}").json()["requests"] == []
     finally:
         app_module.app.dependency_overrides.clear()
+
+
+def _choose(conn, a, b):
+    with conn:
+        conn.execute("UPDATE cases SET destination_hospital_id = ? WHERE case_token = 'C-TEST01'", (a,))
+    return hs.assign_standby(conn, "C-TEST01", b)
+
+
+def test_silence_at_90s_is_timeout_and_reroutes_to_standby(env):
+    conn, a, b, _ = env
+    t = datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc)
+    assert _choose(conn, a, b)[0]["state"] == "heads_up"  # standby warned, condition only
+    hs.apply(conn, "C-TEST01", a, "hold_sent", at=t)
+    assert hs.expire_due(conn, t + timedelta(seconds=89)) == []
+    ch = hs.expire_due(conn, t + timedelta(seconds=90))
+    assert ch[0]["state"] == "timeout" and ch[1] == {"type": "destination", "case_token": "C-TEST01", "from": a, "to": b,
+                                                     "at": "2026-12-13T10:01:30+00:00"}
+    assert ch[2]["hospital_id"] == b and ch[2]["state"] == "hold_pending"
+    case = conn.execute("SELECT destination_hospital_id, standby_hospital_id FROM cases").fetchone()
+    assert tuple(case) == (b, None)
+    types = [r[0] for r in conn.execute("SELECT type FROM events ORDER BY id")]
+    assert types == ["standby_assigned", "heads_up_sent", "hold_sent", "timeout", "destination_changed", "hold_sent"]
+    assert conn.execute("SELECT actor FROM events ORDER BY id DESC").fetchone()[0] == "system"
+    assert hs.expire_due(conn, t + timedelta(seconds=91)) == []  # the standby's own 90 s starts now
+
+
+def test_answer_before_deadline_wins_and_no_standby_is_logged(env):
+    conn, a, _, _ = env
+    t = datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc)
+    with conn:
+        conn.execute("UPDATE cases SET destination_hospital_id = ? WHERE case_token = 'C-TEST01'", (a,))
+    hs.apply(conn, "C-TEST01", a, "hold_sent", at=t)
+    hs.apply(conn, "C-TEST01", a, "accepted", at=t + timedelta(seconds=80))
+    assert hs.expire_due(conn, t + timedelta(seconds=200)) == []
+    hs2 = "C-TEST01"
+    with conn:
+        conn.execute("DELETE FROM events")
+    hs.apply(conn, hs2, a, "hold_sent", at=t)
+    ch = hs.expire_due(conn, t + timedelta(seconds=95))
+    assert ch[-1]["type"] == "destination" and ch[-1]["to"] is None
+    assert conn.execute("SELECT type FROM events ORDER BY id DESC").fetchone()[0] == "no_standby"
+
+
+def test_decline_via_api_reroutes(env):
+    _, a, b, p = env
+    app_module.app.dependency_overrides[app_module.get_handshake_service] = lambda: app_module.HandshakeService(p)
+    app_module.app.dependency_overrides[app_module.get_case_service] = lambda: app_module.cases.CaseService(p)
+    try:
+        cl = TestClient(app_module.app)
+        r = cl.post("/api/cases/C-TEST01/destination", json={"hospital_id": a, "recommended_id": a, "standby_id": b})
+        assert r.json()["standby_hospital_id"] == b
+        cl.post("/api/cases/C-TEST01/handshake", json={"hospital_id": a, "event": "hold_sent"})
+        r = cl.post("/api/cases/C-TEST01/handshake", json={"hospital_id": a, "event": "declined", "reason": "no_bed"})
+        assert r.json()["rerouted"]["to"] == b
+        assert cl.get(f"/api/inbox/{b}").json()["requests"][0]["state"] == "hold_pending"
+    finally:
+        app_module.app.dependency_overrides.clear()

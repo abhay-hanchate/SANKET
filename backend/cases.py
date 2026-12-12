@@ -13,6 +13,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 import db
+import handshake
 
 # Conditions the ranking rules know (BUILD_SECTIONS.md 1.1). The first three use stabilise-first.
 Condition = Literal["cardiac_arrest", "airway", "imminent_delivery", "stemi", "stroke", "major_trauma",
@@ -114,6 +115,7 @@ class Destination(BaseModel):
     model_config = ConfigDict(extra="forbid")
     hospital_id: str = Field(min_length=1, max_length=200)
     recommended_id: str | None = Field(None, max_length=200)
+    standby_id: str | None = Field(None, max_length=200)  # next-ranked hospital: warm standby (S4.3)
 
 
 class CaseService:
@@ -130,7 +132,14 @@ class CaseService:
     def choose(self, case_token: str, d: "Destination") -> dict | None:
         conn = db.connect(self.path)
         try:
-            return choose_destination(conn, case_token, d.hospital_id, d.recommended_id)
+            out = choose_destination(conn, case_token, d.hospital_id, d.recommended_id)
+            changes = []
+            if out is not None and d.standby_id and d.standby_id != d.hospital_id:
+                if conn.execute("SELECT 1 FROM hospitals WHERE id = ?", (d.standby_id,)).fetchone() is None:
+                    raise ValueError("unknown standby hospital")
+                changes = handshake.assign_standby(conn, case_token, d.standby_id)
+            return None if out is None else {**out, "standby_hospital_id": d.standby_id if d.standby_id != d.hospital_id else None,
+                                             "changes": changes}
         finally:
             conn.close()
 

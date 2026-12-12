@@ -37,10 +37,13 @@ export async function sendHandshake(token: string, hospital_id: string, event: '
   return (await r.json()) as HsStatus
 }
 
+export type DestinationMsg = { type: 'destination'; case_token: string; from: string; to: string | null; at: string }
+export type LiveMsg = (HsStatus & { type: 'handshake' }) | DestinationMsg
+
 export const RECONNECT_MS = 3000
 
 /** Listen on a backend WebSocket channel; reconnects after a drop. Returns whether it is connected now. */
-export function useLive(path: string | null, onMessage: (m: HsStatus & { type: string }) => void): boolean {
+export function useLive(path: string | null, onMessage: (m: LiveMsg) => void): boolean {
   const [live, setLive] = useState(false)
   const cb = useRef(onMessage)
   useEffect(() => { cb.current = onMessage })

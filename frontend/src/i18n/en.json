@@ -322,6 +322,9 @@
     "declined": "{{name}} declined: {{reason}}",
     "timeout": "{{name}} did not answer in time",
     "error": "Could not send the hold request.",
-    "pending": "Waiting"
+    "pending": "Waiting",
+    "rerouted": "{{from}} said no or did not answer. Re-routed to {{to}}; hold request sent.",
+    "noStandby": "{{from}} said no or did not answer, and there is no standby. Choose another hospital below.",
+    "standby": "Standby (already warned): {{name}}"
   }
 }

@@ -82,7 +82,7 @@ def card(conn: sqlite3.Connection, case_token: str, level: str) -> dict:
 
 
 def apply(conn: sqlite3.Connection, case_token: str, hospital_id: str, event: str, payload: dict | None = None,
-          at: datetime | None = None) -> dict:
+          at: datetime | None = None, actor: str | None = None) -> dict:
     """Validate and record one handshake event. Raises LookupError (unknown case/hospital) or InvalidTransition."""
     if _case(conn, case_token) is None:
         raise LookupError("unknown case token")
@@ -98,7 +98,7 @@ def apply(conn: sqlite3.Connection, case_token: str, hospital_id: str, event: st
         if event == "hold_sent":
             payload["deadline"] = (t + timedelta(seconds=HOLD_TIMEOUT_S)).isoformat(timespec="seconds")
         conn.execute("INSERT INTO events(case_token, hospital_id, type, actor, payload, created_at) VALUES(?, ?, ?, ?, ?, ?)",
-                     (case_token, hospital_id, event, ACTOR[event], json.dumps(payload), t.isoformat(timespec="seconds")))
+                     (case_token, hospital_id, event, actor or ACTOR[event], json.dumps(payload), t.isoformat(timespec="seconds")))
     return state_of(conn, case_token, hospital_id)
 
 
@@ -144,3 +144,72 @@ class Hub:
 
 
 hub = Hub()
+
+
+# ---- S4.3 silence = decline, standby ----------------------------------------------------
+SWEEP_S = 1  # how often the server checks for expired holds (design setting; the 90 s rule is the sourced part)
+
+
+def pending_holds(conn: sqlite3.Connection) -> list[tuple[str, str]]:
+    rows = conn.execute("SELECT DISTINCT case_token, hospital_id FROM events WHERE type = 'hold_sent'").fetchall()
+    return [(r[0], r[1]) for r in rows]
+
+
+def expire_due(conn: sqlite3.Connection, now: datetime | None = None) -> list[dict]:
+    """Write 'timeout' for every hold whose 90 s passed with no answer, then switch to the standby.
+    Returns every state/destination change, for pushing to screens."""
+    now = now or datetime.now(timezone.utc)
+    changes = []
+    for tok, hid in pending_holds(conn):
+        st = state_of(conn, tok, hid)
+        if st["state"] == "hold_pending" and st["deadline"] and datetime.fromisoformat(st["deadline"]) <= now:
+            try:
+                changes.append(apply(conn, tok, hid, "timeout", at=now))
+            except InvalidTransition:  # answered in the same instant: the answer wins
+                continue
+            changes += after_no(conn, tok, hid, now)
+    return changes
+
+
+def assign_standby(conn: sqlite3.Connection, case_token: str, standby_id: str, now: datetime | None = None) -> list[dict]:
+    """Warm standby: store it on the case, log it, and give it a heads-up (condition only)."""
+    t = now or datetime.now(timezone.utc)
+    with conn:
+        conn.execute("UPDATE cases SET standby_hospital_id = ?, updated_at = ? WHERE case_token = ?",
+                     (standby_id, t.isoformat(timespec="seconds"), case_token))
+        conn.execute("INSERT INTO events(case_token, hospital_id, type, actor, payload, created_at) "
+                     "VALUES(?, ?, 'standby_assigned', 'dispatcher', NULL, ?)", (case_token, standby_id, t.isoformat(timespec="seconds")))
+    if state_of(conn, case_token, standby_id)["state"] is None:
+        return [apply(conn, case_token, standby_id, "heads_up_sent", at=t)]
+    return []
+
+
+def after_no(conn: sqlite3.Connection, case_token: str, hospital_id: str, now: datetime | None = None) -> list[dict]:
+    """A decline or timeout from the destination re-routes to the standby at once (Never-Wait rule).
+    The standby gets the hold request. With no usable standby the case stays put and the screens say so."""
+    t = now or datetime.now(timezone.utc)
+    case = _case(conn, case_token)
+    if case is None or case["destination_hospital_id"] != hospital_id:
+        return []
+    sb = case["standby_hospital_id"]
+    usable = sb is not None and sb != hospital_id and state_of(conn, case_token, sb)["state"] in (None, "heads_up")
+    ts = t.isoformat(timespec="seconds")
+    with conn:
+        if usable:
+            conn.execute("UPDATE cases SET destination_hospital_id = ?, standby_hospital_id = NULL, updated_at = ? WHERE case_token = ?",
+                         (sb, ts, case_token))
+        conn.execute("INSERT INTO events(case_token, hospital_id, type, actor, payload, created_at) VALUES(?, ?, ?, 'system', ?, ?)",
+                     (case_token, sb if usable else None, "destination_changed" if usable else "no_standby",
+                      json.dumps({"from": hospital_id, "to": sb if usable else None}), ts))
+    out = [{"type": "destination", "case_token": case_token, "from": hospital_id, "to": sb if usable else None, "at": ts}]
+    if usable:
+        out.append(apply(conn, case_token, sb, "hold_sent", at=t, actor="system"))
+    return out
+
+
+async def publish_all(changes: list[dict]):
+    for c in changes:
+        if c.get("type") == "destination":
+            await asyncio.gather(hub.send(f"case:{c['case_token']}", c), hub.send("dispatcher", c))
+        else:
+            await hub.publish(c)
