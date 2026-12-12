@@ -13,6 +13,7 @@ import { DEST_SOURCE, ME_SOURCE, ROUTE_SOURCE, fetchDrive, sendDeadZone, type Ch
 import { useGeolocation, type Fix, type GeoStatus } from '@/lib/geo'
 import { distanceTo, offRoute, progress, segmentOf, signKey, type Instruction } from '@/lib/progress'
 import { announcement, useVoice, type Said } from '@/lib/voice'
+import { switchText } from '@/lib/switch'
 import { useLive } from '@/lib/handshake'
 import type { ScreenSource } from '@/lib/provenance'
 
@@ -169,6 +170,18 @@ export default function Driver() {
     if (voiceOn) speak(tunnel.inM == null ? t('driver.tunnel.sayIn') : t('driver.tunnel.sayAhead', { d: sayDist(tunnel.inM) }))
   }, [tunnel, token, view, voiceOn, speak, t, sayDist])
 
+  // S6.1 re-routed to the standby (or no standby): say it once per switch
+  // undefined = no answer from /drive yet; an old switch already there at load is shown, not spoken
+  const saidSwitch = useRef<string | null | undefined>(undefined)
+  useEffect(() => {
+    if (!view) return
+    const at = view.switch?.at ?? null
+    if (saidSwitch.current === undefined) { saidSwitch.current = at; return }
+    if (!view.switch || at === saidSwitch.current) return
+    saidSwitch.current = at
+    if (voiceOn) speak(switchText(t, view.switch), true)
+  }, [view, voiceOn, speak, t])
+
   // destination first: it resets the turn memory, and is said before the first turn
   useEffect(() => {
     const d = view?.destination?.name ?? null
@@ -229,6 +242,12 @@ export default function Driver() {
         {view?.origin?.basis === 'pickup' ? <p className="text-sm text-slate-300">{t('driver.fromPickup')}</p> : null}
         {err ? <p role="alert" className="text-base text-amber-300">{t('driver.loadError')}</p> : null}
       </div>
+      {view?.switch && view.hold?.chip !== 'confirmed' ? (
+        <div role="alert" className="flex items-start gap-3 border-b-4 border-black bg-red-800 p-3 text-white sm:p-4">
+          <CornerUpRight aria-hidden className="size-9 shrink-0" />
+          <p className="text-2xl font-bold leading-tight">{switchText(t, view.switch)}</p>
+        </div>
+      ) : null}
       {prog?.next ? (
         <div className="flex items-center gap-3 border-b-4 border-black bg-white p-3 sm:p-4" aria-live="polite">
           <Navigation aria-hidden className="size-10 shrink-0" />

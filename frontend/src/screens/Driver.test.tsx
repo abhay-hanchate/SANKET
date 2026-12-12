@@ -91,6 +91,15 @@ describe('Driver screen', () => {
       { tunnel_id: 't:way/1078682564', name: 'Mumbai Coastal Road', length_m: 334, entry_in_s: 72, time_in_s: 25 })
   })
 
+  it('shows the re-route to the standby until the new hospital confirms', async () => {
+    const sw = { from: { id: 'h:osm:way/113716576', name: 'P D Hinduja Hospital & Medical Research Centre (Mahim)' },
+      to: { id: 'h:osm:way/1', name: 'Bombay Hospital' }, why: 'timeout', reason: null, at: '2026-12-13T09:00:00+00:00' }
+    vi.stubGlobal('fetch', vi.fn(() => ok({ ...VIEW, destination: { ...VIEW.destination, id: 'h:osm:way/1', name: 'Bombay Hospital' },
+      hold: { state: 'hold_pending', chip: 'waiting', deadline: null }, switch: sw })))
+    renderAt('/driver?case=C-GVX5EW')
+    expect(await screen.findByText(/Re-routed: .* did not answer in 90 s\. Now go to Bombay Hospital\./)).toBeInTheDocument()
+  })
+
   it('asks for the case token when none is set', () => {
     renderAt('/driver')
     expect(screen.getByLabelText('Case token')).toBeInTheDocument()

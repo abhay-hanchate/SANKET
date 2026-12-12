@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { Ambulance, ClipboardList, Inbox, Plus } from 'lucide-react'
+import { Ambulance, ClipboardList, CornerUpRight, Inbox, Plus } from 'lucide-react'
 import type { ActiveCase } from '@/lib/cases'
 import { useTime } from '@/lib/format'
+import { switchText } from '@/lib/switch'
 
 /** Side panel listing every open case. Empty state until cases are created (S3). */
 export function CasesPanel({ cases, failed }: { cases: ActiveCase[] | null; failed: boolean }) {
@@ -43,6 +44,11 @@ export function CasesPanel({ cases, failed }: { cases: ActiveCase[] | null; fail
                 <dt className="text-muted-foreground">{t('cases.destination')}</dt><dd lang="en">{c.destination_name ?? unknown}</dd>
                 <dt className="text-muted-foreground">{t('cases.started')}</dt><dd>{time(c.created_at)}</dd>
               </dl>
+              {c.switch ? (
+                <p className="mt-1 flex items-start gap-2 rounded-md border-2 border-red-800 bg-red-50 p-2 text-base font-semibold text-red-950">
+                  <CornerUpRight aria-hidden className="size-5 shrink-0" />{switchText(t, c.switch)} · {time(c.switch.at)}
+                </p>
+              ) : null}
             </li>
           ))}
         </ul>

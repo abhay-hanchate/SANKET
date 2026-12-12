@@ -89,7 +89,7 @@ def list_active(conn: sqlite3.Connection) -> list[dict]:
             LEFT JOIN hospitals s ON s.id = c.standby_hospital_id
             WHERE c.status IN ({','.join('?' * len(ACTIVE))})
             ORDER BY c.created_at DESC""", ACTIVE)
-    return [dict(r) for r in rows]
+    return [{**dict(r), "switch": handshake.last_switch(conn, r["case_token"])} for r in rows]
 
 
 def choose_destination(conn: sqlite3.Connection, case_token: str, hospital_id: str,

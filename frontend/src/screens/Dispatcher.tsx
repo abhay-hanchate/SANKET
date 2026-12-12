@@ -10,6 +10,7 @@ import { MumbaiMap } from '@/components/MumbaiMap'
 import { addFloodLayer, addTunnelLayer } from '@/components/hazardLayers'
 import { addHospitalLayer } from '@/components/hospitalLayer'
 import { BASEMAP_SOURCES } from '@/lib/basemap'
+import { useLive } from '@/lib/handshake'
 import { CASES_REFRESH_MS, fetchActiveCases, type ActiveCases } from '@/lib/cases'
 import { useScreenSources } from '@/lib/data-sources-context'
 import { fetchRain, fetchTunnels, RAIN_REFRESH_MS, type FloodSpotRain, type RainResponse, type TunnelCollection } from '@/lib/hazards'
@@ -36,6 +37,7 @@ type Selected = { kind: 'hospital' | 'flood' | 'tunnel'; id: string } | null
 function useLoad<T>(load: (s: AbortSignal) => Promise<T>, everyMs?: number) {
   const [data, setData] = useState<T | null>(null)
   const [failed, setFailed] = useState(false)
+  const [tick, setTick] = useState(0)
   useEffect(() => {
     const ac = new AbortController()
     const run = () => load(ac.signal)
@@ -44,8 +46,8 @@ function useLoad<T>(load: (s: AbortSignal) => Promise<T>, everyMs?: number) {
     void run()
     const timer = everyMs ? window.setInterval(run, everyMs) : undefined
     return () => { ac.abort(); window.clearInterval(timer) }
-  }, [load, everyMs])
-  return { data, failed }
+  }, [load, everyMs, tick])
+  return { data, failed, reload: useCallback(() => setTick((n) => n + 1), []) }
 }
 
 /** Dispatcher / Coordination Desk (plan.md screen 1). S2.1 base map, S2.2 hospitals, S2.3 flood spots + tunnels. */
@@ -59,6 +61,9 @@ export default function Dispatcher() {
   const rain = useLoad<RainResponse>(fetchRain, RAIN_REFRESH_MS)
   const tunnels = useLoad<TunnelCollection>(fetchTunnels)
   const activeCases = useLoad<ActiveCases>(fetchActiveCases, CASES_REFRESH_MS)
+  // S6.1: a switch to the standby (or no standby) shows at once, not at the next 15 s refresh
+  const reloadCases = activeCases.reload
+  useLive('/ws/dispatcher', (m) => { if (m.type === 'destination') reloadCases() })
 
   const select = useCallback((kind: 'hospital' | 'flood' | 'tunnel') => (id: string) => setSelected({ kind, id }), [])
 

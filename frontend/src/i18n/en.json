@@ -446,5 +446,15 @@
       "same": "Same",
       "worse": "Worse"
     }
+  },
+  "switch": {
+    "to": "Re-routed: {{from}} {{why}}. Now go to {{to}}.",
+    "none": "{{from}} {{why}} and there is no backup yet. Keep driving: the dispatcher is choosing another hospital.",
+    "why": {
+      "timeout": "did not answer in 90 s",
+      "declined": "said no",
+      "declinedReason": "said no ({{reason}})",
+      "unknown": "could not take the case"
+    }
   }
 }

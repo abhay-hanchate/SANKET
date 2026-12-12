@@ -13,7 +13,11 @@ export type ActiveCase = {
   destination_name: string | null
   standby_hospital_id: string | null
   standby_name: string | null
+  switch?: Switch | null
 }
+/** S6.1 latest automatic switch: who said no and the new destination (null = no standby). */
+export type Switch = { from: { id: string; name: string | null }; to: { id: string; name: string | null } | null
+  why: 'declined' | 'timeout' | 'cannot_take' | string | null; reason: string | null; at: string }
 
 export type ActiveCases = { cases: ActiveCase[]; provenance: Provenance }
 

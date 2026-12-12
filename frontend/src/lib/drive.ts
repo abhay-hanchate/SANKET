@@ -1,4 +1,4 @@
-import type { RouteInfo } from '@/lib/cases'
+import type { RouteInfo, Switch } from '@/lib/cases'
 import type { Instruction } from '@/lib/progress'
 
 export type SignalReport = { finding: string; reported_on: string; source_url: string; quote?: string }
@@ -12,6 +12,7 @@ export type DriveView = {
   origin?: { lat: number; lon: number; basis: 'device' | 'pickup' } | null
   route: (RouteInfo & { coordinates?: [number, number][]; instructions?: Instruction[]; tunnels?: Tunnel[] }) | null
   hold: { state: string | null; chip: Chip; deadline: string | null } | null
+  switch?: Switch | null
 }
 
 export async function fetchDrive(token: string, pos: { lat: number; lon: number; accuracy?: number | null } | null, signal?: AbortSignal): Promise<DriveView> {
