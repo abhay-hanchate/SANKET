@@ -18,6 +18,7 @@ from typing import Callable
 
 import httpx
 
+import deadzones
 import floodblock
 from config import get_settings
 
@@ -31,9 +32,14 @@ class RouteError(Exception):
 
 def graphhopper_route(origin: tuple[float, float], dest: tuple[float, float],
                       custom_model: dict | None = None, client: httpx.Client | None = None) -> dict:
-    """origin/dest are (lat, lon). Returns {distance_m, time_s, coordinates[[lon, lat], ...]}."""
+    """origin/dest are (lat, lon). Returns {distance_m, time_s, coordinates[[lon, lat], ...], instructions}.
+
+    S5.2: instructions keep only GraphHopper's language-neutral fields (sign, street_name, interval into
+    coordinates, distance, roundabout exit). GraphHopper 11.1 has no hi/mr translation, so the screen builds the
+    sentence itself in en/hi/mr; street names stay as written in OpenStreetMap."""
     body = {"points": [[origin[1], origin[0]], [dest[1], dest[0]]], "profile": "car",
-            "points_encoded": False, "instructions": False}
+            "points_encoded": False, "instructions": True,
+            "details": ["road_environment", "time"]}  # S5.4: tunnel spans and the time spent in them
     if custom_model:
         body["custom_model"] = custom_model
     c = client or httpx.Client(timeout=30.0)
@@ -45,7 +51,41 @@ def graphhopper_route(origin: tuple[float, float], dest: tuple[float, float],
         msg = r.json().get("message", "") if r.headers.get("content-type", "").startswith("application/json") else ""
         raise RouteError(f"GraphHopper HTTP {r.status_code}: {msg}"[:200])
     p = r.json()["paths"][0]
-    return {"distance_m": p["distance"], "time_s": p["time"] / 1000, "coordinates": p["points"]["coordinates"]}
+    return {"distance_m": p["distance"], "time_s": p["time"] / 1000, "coordinates": p["points"]["coordinates"],
+            "instructions": [{"sign": i["sign"], "street_name": i.get("street_name") or None, "distance_m": i["distance"],
+                              "interval": i["interval"], "exit_number": i.get("exit_number")} for i in p.get("instructions", [])],
+            "tunnel_spans": tunnel_spans(p.get("details", {}))}
+
+
+def tunnel_spans(details: dict) -> list[dict]:
+    """[{from, to, time_s}] point-index spans where GraphHopper's road_environment is "tunnel" (adjacent ones merged);
+    time_s = GraphHopper's free-flow time over the span (sum of its `time` detail, ms), or None if not given."""
+    spans: list[dict] = []
+    for a, b, v in details.get("road_environment", []):
+        if v != "tunnel":
+            continue
+        if spans and spans[-1]["to"] == a:
+            spans[-1]["to"] = b
+        else:
+            spans.append({"from": a, "to": b})
+    times = details.get("time")
+    for sp in spans:
+        sp["time_s"] = None if times is None else round(sum(ms for a, b, ms in times if a >= sp["from"] and b <= sp["to"]) / 1000, 1)
+    return spans
+
+
+def tunnels_on(route: dict, match=deadzones.match) -> list[dict]:
+    """Tunnels of at least deadzones.WARN_MIN_M on this route, in route order, each with its OSM record if matched."""
+    c = route["coordinates"]
+    out = []
+    for sp in route.get("tunnel_spans", []):
+        length = sum(_hav_m(c[i], c[i + 1]) for i in range(sp["from"], sp["to"]))
+        if length < deadzones.WARN_MIN_M:
+            continue
+        mid = c[(sp["from"] + sp["to"]) // 2]
+        out.append({"from": sp["from"], "to": sp["to"], "length_m": round(length), "time_s": sp["time_s"],
+                    "osm": match(mid), "source": "GraphHopper road_environment=tunnel (OSM tunnel tag)"})
+    return out
 
 
 def _hav_m(a: list[float], b: list[float]) -> float:
@@ -103,7 +143,7 @@ def drive_range(route: dict, traffic_get: Callable[[float, float], dict]) -> dic
 
 def ranges_for(origin: tuple[float, float], dests: dict[str, tuple[float, float]],
                traffic_get: Callable[[float, float], dict], route_fn: Callable = graphhopper_route,
-               flood_areas: list[dict] | None = None) -> dict[str, dict]:
+               flood_areas: list[dict] | None = None, geometry: bool = False) -> dict[str, dict]:
     """hospital_id -> drive_range(...) or {"error": ...}. Routes and samples are fetched in parallel.
 
     S3.4: if the normal route passes through an active flood area, it is re-routed with those areas
@@ -126,8 +166,13 @@ def ranges_for(origin: tuple[float, float], dests: dict[str, tuple[float, float]
                     not_avoided = [a["name"] for a in still]
                 except RouteError:
                     not_avoided = [a["name"] for a in hit]
-            return hid, {**drive_range(route, traffic_get), "error": None,
-                         "flood_avoided": avoided, "flood_not_avoided": not_avoided}
+            out = {**drive_range(route, traffic_get), "error": None,
+                   "flood_avoided": avoided, "flood_not_avoided": not_avoided}
+            if geometry:  # the driver map needs the line itself (S5.1)
+                out["coordinates"] = route["coordinates"]
+                out["instructions"] = route.get("instructions", [])
+                out["tunnels"] = tunnels_on(route)
+            return hid, out
         except RouteError as e:
             return hid, {"error": str(e), "range_min": None, "free_flow_min": None}
     with ThreadPoolExecutor(MAX_WORKERS) as ex:

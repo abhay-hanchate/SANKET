@@ -58,4 +58,14 @@ describe('Hospital screen', () => {
     expect(screen.getByText(/from the pickup point/)).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent(/Get the team ready.*Call stroke code.*Hold the CT scanner/)
   })
+
+  it('shows when an ambulance in a tunnel is expected back in signal', async () => {
+    const inbox = { ...hold(), requests: [], team_ready_min: 10, heartbeat_s: 60,
+      incoming: [{ case_token: 'C-7F3K2Q', condition: 'stemi', age_band: null, sex: null, eta: null, team_ready: null,
+        dead_zone: { name: 'Mumbai Coastal Road', length_m: 2900, expected_back_at: '2026-12-13T09:03:40Z', at: '2026-12-13T09:00:00Z' } }] }
+    vi.stubGlobal('fetch', vi.fn(() => ok(inbox)))
+    renderAt('/hospital?id=osm:way/1')
+    const note = await screen.findByText(/In a tunnel \(Mumbai Coastal Road\): no updates expected until about/)
+    expect(note.textContent).toMatch(/2026.*\(estimate\)$/)
+  })
 })

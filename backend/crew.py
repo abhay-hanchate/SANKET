@@ -1,0 +1,35 @@
+"""S5.6 crew condition update in 3 taps (02 §3 "event-driven: vitals deteriorate, diagnosis changes"; 02 §5).
+
+Tap 1 condition (the case's current one pre-selected), tap 2 trend (better / same / worse), tap 3 send.
+The case's condition is updated if it changed, a crew_update event is logged for the destination hospital,
+and the message is pushed live. Only crew input: nothing is inferred.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+from datetime import datetime, timezone
+from typing import Literal
+
+Trend = Literal["better", "same", "worse"]
+
+
+def record_update(conn: sqlite3.Connection, token: str, condition: str, trend: str, now: datetime | None = None) -> dict | None:
+    case = conn.execute("SELECT condition, destination_hospital_id FROM cases WHERE case_token = ?", (token,)).fetchone()
+    if case is None:
+        return None
+    at = (now or datetime.now(timezone.utc)).isoformat(timespec="seconds")
+    payload = {"condition": condition, "previous_condition": case["condition"], "trend": trend,
+               "condition_changed": condition != case["condition"]}
+    with conn:
+        if payload["condition_changed"]:
+            conn.execute("UPDATE cases SET condition = ? WHERE case_token = ?", (condition, token))
+        conn.execute("INSERT INTO events(case_token, hospital_id, type, actor, payload, created_at) VALUES(?, ?, 'crew_update', 'crew', ?, ?)",
+                     (token, case["destination_hospital_id"], json.dumps(payload), at))
+    return {"type": "crew_update", "case_token": token, "hospital_id": case["destination_hospital_id"], **payload, "at": at}
+
+
+def latest(conn: sqlite3.Connection, token: str) -> dict | None:
+    e = conn.execute("SELECT payload, created_at FROM events WHERE case_token = ? AND type = 'crew_update' ORDER BY id DESC LIMIT 1",
+                     (token,)).fetchone()
+    return {**json.loads(e["payload"]), "at": e["created_at"]} if e else None

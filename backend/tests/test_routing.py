@@ -74,3 +74,21 @@ def test_with_ranges_applies_60_min_limit_on_real_shortlist(tmp_path):
     assert kok in {x["hospital_id"] for x in res["over_limit"]}
     assert all(x["route"]["range_min"][1] <= 60 for x in res["confirmed"])
     assert res["time_limit_min"] == 60 and far
+
+
+def test_graphhopper_instructions_keep_language_neutral_fields():
+    import httpx
+    import routing
+    # Shape copied from a live GraphHopper 11.1 /route answer, Hindmata -> Hinduja (2026-12-13).
+    body = {"paths": [{"distance": 3600.3, "time": 222000, "points": {"coordinates": [[72.842, 19.0096], [72.84, 19.02], [72.838, 19.033]]},
+                       "instructions": [
+                           {"sign": 6, "street_name": "Tilak Road", "distance": 693.172, "interval": [0, 1], "exit_number": 1, "text": "At roundabout, take exit 1 onto Tilak Road"},
+                           {"sign": 4, "street_name": "", "distance": 0.0, "interval": [2, 2], "text": "Arrive at destination"}]}]}
+    seen = {}
+    def handler(req):
+        seen["body"] = req.content; return httpx.Response(200, json=body)
+    r = routing.graphhopper_route((19.0096, 72.842), (19.033, 72.838), client=httpx.Client(transport=httpx.MockTransport(handler)))
+    assert b'"instructions":true' in seen["body"].replace(b" ", b"")
+    assert r["instructions"] == [
+        {"sign": 6, "street_name": "Tilak Road", "distance_m": 693.172, "interval": [0, 1], "exit_number": 1},
+        {"sign": 4, "street_name": None, "distance_m": 0.0, "interval": [2, 2], "exit_number": None}]

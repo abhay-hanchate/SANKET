@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
-import { Ambulance, BellRing, Check, ClipboardCheck, Hourglass, Search, Wifi, WifiOff, X } from 'lucide-react'
+import { Ambulance, BellRing, Check, ClipboardCheck, ClipboardPen, Hourglass, Search, TriangleAlert, Wifi, WifiOff, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { VITALS } from '@/lib/cases'
 import { useScreenSources } from '@/lib/data-sources-context'
@@ -140,8 +140,24 @@ function IncomingCard({ c, readyMin }: { c: Incoming; readyMin: number }) {
         {r ? (r[0] === r[1] ? t('incoming.etaOne', { a: r[0] }) : t('incoming.eta', { a: r[0], b: r[1] })) : t('incoming.etaUnknown')}
       </p>
       <p className="text-sm text-muted-foreground">
-        {t('incoming.basis')}{c.eta ? ` · ${t('incoming.updated', { time: time(c.eta.at) })}` : ''}
+        {c.eta?.basis === 'ambulance_position' && c.eta.position_at ? t('incoming.basisBy.ambulance_position', { time: time(c.eta.position_at) }) : t('incoming.basisBy.pickup_to_hospital')}{c.eta ? ` · ${t('incoming.updated', { time: time(c.eta.at) })}` : ''}
       </p>
+      {c.crew_update ? (
+        <p className={`flex items-center gap-2 rounded-md border-2 p-2 text-lg font-semibold ${c.crew_update.trend === 'worse' ? 'border-red-800 bg-red-50 text-red-950' : 'border-slate-400 bg-slate-50'}`}>
+          <ClipboardPen aria-hidden className="size-6 shrink-0" />
+          {t('incoming.crewUpdate', { time: time(c.crew_update.at), condition: t(`condition.${c.crew_update.condition}`, { defaultValue: c.crew_update.condition }), trend: t(`crewUpdate.trend.${c.crew_update.trend}`) })}
+          {c.crew_update.condition_changed && c.crew_update.previous_condition
+            ? ` ${t('incoming.crewChanged', { from: t(`condition.${c.crew_update.previous_condition}`, { defaultValue: c.crew_update.previous_condition }) })}` : ''}
+        </p>
+      ) : null}
+      {c.dead_zone ? (
+        <p role="status" className="flex items-center gap-2 rounded-md border-2 border-amber-700 bg-amber-50 p-2 text-lg font-semibold text-amber-950">
+          <TriangleAlert aria-hidden className="size-6 shrink-0" />
+          {c.dead_zone.expected_back_at
+            ? t('incoming.deadZone', { name: c.dead_zone.name ?? t('driver.tunnel.unnamed'), time: time(c.dead_zone.expected_back_at) })
+            : t('incoming.deadZoneNoTime', { name: c.dead_zone.name ?? t('driver.tunnel.unnamed') })}
+        </p>
+      ) : null}
       {c.team_ready ? (
         <div role="alert" className="rounded-md border-2 border-red-800 bg-red-50 p-3 text-red-950">
           <p className="flex items-center gap-2 text-lg font-bold"><ClipboardCheck aria-hidden className="size-6" />{t('incoming.teamReady', { m: readyMin })}</p>

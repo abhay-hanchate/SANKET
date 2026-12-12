@@ -53,3 +53,17 @@ def test_unknown_eta_never_triggers_and_unlisted_condition_has_no_items(env):
     assert m[1]["checklist"] == []
     p = json.loads(conn.execute("SELECT payload FROM events WHERE type='team_ready'").fetchone()[0])
     assert p == {"checklist": [], "eta_fast_min": 3}
+
+
+def test_eta_uses_fresh_ambulance_position_and_falls_back_to_pickup_when_stale(env):
+    conn, a = env
+    hs.apply(conn, "C-TEST01", a, "hold_sent"); hs.apply(conn, "C-TEST01", a, "accepted")
+    seen = []
+    def ranges(origin, dests):  # records the origin it was asked for (test input)
+        seen.append(origin); return fixed([8, 9])(origin, dests)
+    t0 = datetime(2026, 12, 13, 10, 0, tzinfo=timezone.utc)
+    eta.record_position(conn, "C-TEST01", 19.02, 72.845, 10.0, t0)
+    m = eta.beat(conn, ranges, t0.replace(minute=2))
+    assert seen[-1] == (19.02, 72.845) and m[0]["basis"] == "ambulance_position" and m[0]["position_at"] == t0.isoformat()
+    m = eta.beat(conn, ranges, t0.replace(minute=4))  # 240 s old > 180 s
+    assert seen[-1] == (19.0096, 72.842) and m[0]["basis"] == "pickup_to_hospital" and m[0]["position_at"] is None
