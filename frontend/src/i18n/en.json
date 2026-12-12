@@ -44,7 +44,10 @@
       "basemap": "Base map: roads, places and labels",
       "hospitalsOsm": "Hospital locations, names, addresses",
       "hospitalsLivingAtlas": "Public hospital locations, names, phone numbers",
-      "hospitalCapabilities": "Hospital capabilities, each with a quoted source"
+      "hospitalCapabilities": "Hospital capabilities, each with a quoted source",
+      "rain": "Live rain at each flood spot (mm per hour)",
+      "tunnels": "Road tunnels on the map",
+      "tunnelReports": "Reports of phone-signal loss in tunnels"
     }
   },
   "dispatcher": {
@@ -56,7 +59,16 @@
   "legend": {
     "title": "Map key",
     "hospitalKnown": "Hospital, capabilities confirmed",
-    "hospitalUnknown": "Hospital, capabilities unknown"
+    "hospitalUnknown": "Hospital, capabilities unknown",
+    "floodTitle": "Flood spots (live rain)",
+    "flood": {
+      "low": "Low risk: under 25 mm/h",
+      "flood_risk": "Flood risk: 25 mm/h or more (avoided)",
+      "severe": "Severe: 50 mm/h or more (avoided)",
+      "unknown": "Rain unknown"
+    },
+    "rainAt": "Rain fetched {{time}}",
+    "tunnel": "Tunnel: GPS / phone signal may drop"
   },
   "hospital": {
     "description": "What we know about this hospital, and where each fact comes from.",
@@ -101,5 +113,47 @@
     "nicu": "Newborn ICU (NICU)",
     "picu": "Child ICU (PICU)",
     "obstetrics_emergency": "Pregnancy emergency"
+  },
+  "flood": {
+    "description": "Live rain at this chronic flooding spot, the rule we apply, and why it is a flood spot.",
+    "now": "Rain now",
+    "mmPerH": "{{mm}} mm/h",
+    "level": {
+      "low": "Low risk",
+      "flood_risk": "Flood risk",
+      "severe": "Severe",
+      "unknown": "Rain unknown"
+    },
+    "stale": "Open-Meteo could not be reached: showing the last values fetched.",
+    "noData": "Open-Meteo could not be reached: rain is unknown.",
+    "loadError": "Rain could not be loaded. Is the backend running?",
+    "previousHour": "Last full hour",
+    "currentHour": "Hour in progress",
+    "endingAt": "ends {{time}}",
+    "fetched": "Fetched",
+    "gridCell": "Weather model cell",
+    "valueRule": "The value shown is the wetter of the two hours. It is model rain for a grid cell about 7–8 km wide, not a rain gauge at the spot.",
+    "ruleTitle": "Rule",
+    "rule": "At {{risk}} mm/h or more the spot is marked “flood risk” and routes avoid it. At {{severe}} mm/h or more it is “severe”.",
+    "limits": "Mumbai’s old drains were built for 25 mm/h at low tide. We have no tide data, so tide timing is not included.",
+    "why": "Why this is a flood spot",
+    "placedOn": "Placed on:"
+  },
+  "tunnel": {
+    "unnamed": "Unnamed tunnel",
+    "description": "Road tunnel from OpenStreetMap. GPS and phone signal may drop inside.",
+    "length": "Length",
+    "metres": "{{m}} m",
+    "signalNow": "Phone signal now",
+    "signalRule": "We have no live signal data, so the current signal is always unknown. Dated reports are listed below.",
+    "reports": "Signal reports",
+    "noReports": "No reports found for this tunnel.",
+    "reportedOn": "Reported on",
+    "finding": {
+      "no_signal_reported": "No mobile signal reported",
+      "antennas_planned": "Antennas planned"
+    },
+    "osmWays": "OpenStreetMap records",
+    "loadError": "Tunnels could not be loaded. Is the backend running?"
   }
 }

@@ -1,71 +1,120 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Map as MlMap } from 'maplibre-gl'
+import { FloodSpotPanel, TunnelPanel } from '@/components/HazardPanels'
 import { HospitalPanel } from '@/components/HospitalPanel'
 import { MapLegend } from '@/components/MapLegend'
 import { MumbaiMap } from '@/components/MumbaiMap'
+import { addFloodLayer, addTunnelLayer } from '@/components/hazardLayers'
 import { addHospitalLayer } from '@/components/hospitalLayer'
 import { BASEMAP_SOURCES } from '@/lib/basemap'
 import { useScreenSources } from '@/lib/data-sources-context'
+import { fetchRain, fetchTunnels, RAIN_REFRESH_MS, type FloodSpotRain, type RainResponse, type TunnelCollection } from '@/lib/hazards'
 import { fetchHospitals, type HospitalCollection } from '@/lib/hospitals'
-import type { ScreenSource } from '@/lib/provenance'
+import type { Provenance, ScreenSource } from '@/lib/provenance'
 
 const USED_FOR: Record<string, string> = {
   osm: 'dataSources.usedFor.hospitalsOsm',
   living_atlas: 'dataSources.usedFor.hospitalsLivingAtlas',
   curated: 'dataSources.usedFor.hospitalCapabilities',
+  open_meteo: 'dataSources.usedFor.rain',
+  osm_tunnels: 'dataSources.usedFor.tunnels',
+  tunnel_reports: 'dataSources.usedFor.tunnelReports',
 }
+const withUse = (p: Provenance): ScreenSource => ({
+  id: p.id, name: p.name, kind: p.kind, url: p.url, fetched_at: p.fetched_at, licence: p.licence,
+  usedForKey: USED_FOR[p.id] ?? 'dataSources.usedFor.basemap',
+})
 
-/** Dispatcher / Coordination Desk (plan.md screen 1). S2.1 base map, S2.2 hospitals. */
-export default function Dispatcher() {
-  const { t } = useTranslation()
-  const [map, setMap] = useState<MlMap | null>(null)
-  const [hospitals, setHospitals] = useState<HospitalCollection | null>(null)
-  const [loadError, setLoadError] = useState(false)
-  const [selected, setSelected] = useState<string | null>(null)
+type Selected = { kind: 'hospital' | 'flood' | 'tunnel'; id: string } | null
 
+/** Loads JSON once on mount (or every `everyMs`); keeps the last good value; reports failure. */
+function useLoad<T>(load: (s: AbortSignal) => Promise<T>, everyMs?: number) {
+  const [data, setData] = useState<T | null>(null)
+  const [failed, setFailed] = useState(false)
   useEffect(() => {
     const ac = new AbortController()
-    fetchHospitals(ac.signal)
-      .then(setHospitals)
-      .catch((e: unknown) => { if (!ac.signal.aborted) { console.error(e); setLoadError(true) } })
-    return () => ac.abort()
-  }, [])
+    const run = () => load(ac.signal)
+      .then((d) => { setData(d); setFailed(false) })
+      .catch((e: unknown) => { if (!ac.signal.aborted) { console.error(e); setFailed(true) } })
+    void run()
+    const timer = everyMs ? window.setInterval(run, everyMs) : undefined
+    return () => { ac.abort(); window.clearInterval(timer) }
+  }, [load, everyMs])
+  return { data, failed }
+}
+
+/** Dispatcher / Coordination Desk (plan.md screen 1). S2.1 base map, S2.2 hospitals, S2.3 flood spots + tunnels. */
+export default function Dispatcher() {
+  const { t, i18n } = useTranslation()
+  const [map, setMap] = useState<MlMap | null>(null)
+  const [selected, setSelected] = useState<Selected>(null)
+  const hospitals = useLoad<HospitalCollection>(fetchHospitals)
+  const rain = useLoad<RainResponse>(fetchRain, RAIN_REFRESH_MS)
+  const tunnels = useLoad<TunnelCollection>(fetchTunnels)
+
+  const select = useCallback((kind: 'hospital' | 'flood' | 'tunnel') => (id: string) => setSelected({ kind, id }), [])
 
   useEffect(() => {
-    if (!map || !hospitals) return
-    return addHospitalLayer(map, hospitals, setSelected)
-  }, [map, hospitals])
+    if (!map || !hospitals.data) return
+    return addHospitalLayer(map, hospitals.data, select('hospital'))
+  }, [map, hospitals.data, select])
+
+  useEffect(() => {
+    if (!map || !tunnels.data) return
+    return addTunnelLayer(map, tunnels.data, select('tunnel'))
+  }, [map, tunnels.data, select])
+
+  // flood labels are translated, so the layer is rebuilt when rain or the language changes
+  const lang = i18n.resolvedLanguage
+  useEffect(() => {
+    if (!map || !rain.data) return
+    const label = (s: FloodSpotRain) =>
+      `${s.name}\n${s.mm_per_h == null ? t('dataSources.unknown') : t('flood.mmPerH', { mm: s.mm_per_h.toFixed(1) })} · ${t(`flood.level.${s.level}`)}`
+    return addFloodLayer(map, rain.data.spots, label, select('flood'))
+  }, [map, rain.data, lang, t, select])
 
   const sources = useMemo<ScreenSource[]>(() => [
     ...BASEMAP_SOURCES,
-    ...(hospitals?.provenance.inputs ?? []).map((p) => ({ ...p, usedForKey: USED_FOR[p.id] ?? 'dataSources.usedFor.hospitalsOsm' })),
-  ], [hospitals])
+    ...(hospitals.data?.provenance.inputs ?? []).map(withUse),
+    ...(rain.data ? [withUse(rain.data.provenance)] : []),
+    ...(tunnels.data?.provenance.inputs ?? []).map(withUse),
+  ], [hospitals.data, rain.data, tunnels.data])
   useScreenSources(sources)
 
-  const counts = hospitals
-    ? { known: hospitals.features.filter((f) => f.properties.n_caps > 0).length,
-        unknown: hospitals.features.filter((f) => f.properties.n_caps === 0).length }
+  const counts = hospitals.data
+    ? { known: hospitals.data.features.filter((f) => f.properties.n_caps > 0).length,
+        unknown: hospitals.data.features.filter((f) => f.properties.n_caps === 0).length }
     : null
+
+  const spot = selected?.kind === 'flood' ? rain.data?.spots.find((s) => s.spot_id === selected.id) ?? null : null
+  const tunnel = selected?.kind === 'tunnel' ? tunnels.data?.features.find((f) => f.id === selected.id)?.properties ?? null : null
+  const errors = [
+    hospitals.failed && t('hospital.listError'),
+    rain.failed && !rain.data && t('flood.loadError'),
+    rain.data?.error && !rain.data.stale && t('flood.noData'),
+    rain.data?.stale && t('flood.stale'),
+    tunnels.failed && t('tunnel.loadError'),
+  ].filter(Boolean) as string[]
 
   return (
     <section className="flex flex-1 flex-col">
       <h1 className="px-3 py-2 text-2xl font-semibold">{t('dispatcher.title')}</h1>
-      {loadError ? (
-        <p role="alert" className="mx-3 mb-2 rounded-md border border-amber-700 bg-amber-50 p-2 text-base text-amber-950">
-          {t('hospital.listError')}
-        </p>
-      ) : null}
+      {errors.map((e) => (
+        <p key={e} role="alert" className="mx-3 mb-2 rounded-md border border-amber-700 bg-amber-50 p-2 text-base text-amber-950">{e}</p>
+      ))}
       <div className="relative min-h-[60svh] flex-1">
         {/* wrapper: maplibre-gl.css sets the map container to position:relative */}
         <div className="absolute inset-0">
           <MumbaiMap className="h-full w-full" onLoad={setMap} />
         </div>
-        <div className="absolute left-2 top-2 z-10 max-w-[70%]">
-          <MapLegend counts={counts} />
+        <div className="absolute left-2 top-2 z-10 max-w-[75%]">
+          <MapLegend counts={counts} rainFetchedAt={rain.data?.provenance.fetched_at ?? null} />
         </div>
       </div>
-      <HospitalPanel id={selected} onClose={() => setSelected(null)} />
+      <HospitalPanel id={selected?.kind === 'hospital' ? selected.id : null} onClose={() => setSelected(null)} />
+      <FloodSpotPanel spot={spot} rain={rain.data} onClose={() => setSelected(null)} />
+      <TunnelPanel tunnel={tunnel} onClose={() => setSelected(null)} />
     </section>
   )
 }

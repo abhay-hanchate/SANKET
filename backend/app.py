@@ -4,6 +4,7 @@ from functools import lru_cache
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
+import deadzones
 import hospitals
 import traffic
 import weather
@@ -73,3 +74,9 @@ def hospital_detail(hospital_id: str, svc: hospitals.HospitalService = Depends(g
     if d is None:
         raise HTTPException(status_code=404, detail="unknown hospital id")
     return d
+
+
+@app.get("/api/tunnels")
+def tunnels() -> dict:
+    """Road tunnels from OSM with any dated signal reports (S1.7 data, S2.3 map layer)."""
+    return deadzones.load()

@@ -1,21 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CircleCheck, CircleHelp, ExternalLink, Hospital, X } from 'lucide-react'
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { CircleCheck, CircleHelp, Hospital } from 'lucide-react'
+import { DetailSheet, SourceLink as Link } from '@/components/DetailSheet'
 import { fetchHospital, type HospitalDetail } from '@/lib/hospitals'
 
 type Loaded = { id: string; status: 'error' } | { id: string; status: 'ok'; data: HospitalDetail }
 type State = { status: 'loading' } | Loaded
-
-function Link({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noreferrer"
-      className="inline-flex min-h-12 items-center gap-1.5 break-all text-base text-primary underline underline-offset-4">
-      <ExternalLink aria-hidden className="size-4 shrink-0" />
-      {children}
-    </a>
-  )
-}
 
 function Body({ d }: { d: HospitalDetail }) {
   const { t } = useTranslation()
@@ -98,24 +88,10 @@ export function HospitalPanel({ id, onClose }: { id: string | null; onClose: () 
   }, [id])
 
   return (
-    <Sheet open={id !== null} onOpenChange={(o) => { if (!o) onClose() }}>
-      <SheetContent side="right" showCloseButton={false} className="overflow-y-auto data-[side=right]:w-full data-[side=right]:sm:max-w-md">
-        <SheetHeader className="flex-row items-start justify-between gap-2">
-          <div className="flex flex-col gap-1">
-            <SheetTitle className="flex items-center gap-2 text-xl">
-              <Hospital aria-hidden className="size-6 shrink-0" />
-              <span lang="en">{state.status === 'ok' ? state.data.name : t('hospital.loading')}</span>
-            </SheetTitle>
-            <SheetDescription className="text-base">{t('hospital.description')}</SheetDescription>
-          </div>
-          <SheetClose className="flex min-h-12 shrink-0 items-center gap-1.5 rounded-md border px-3 text-base hover:bg-muted">
-            <X aria-hidden className="size-5" />
-            <span>{t('dataSources.close')}</span>
-          </SheetClose>
-        </SheetHeader>
-        {state.status === 'error' ? <p role="alert" className="px-4 text-base">{t('hospital.loadError')}</p> : null}
-        {state.status === 'ok' ? <Body d={state.data} /> : null}
-      </SheetContent>
-    </Sheet>
+    <DetailSheet open={id !== null} onClose={onClose} icon={Hospital}
+      title={state.status === 'ok' ? state.data.name : t('hospital.loading')} description={t('hospital.description')}>
+      {state.status === 'error' ? <p role="alert" className="px-4 text-base">{t('hospital.loadError')}</p> : null}
+      {state.status === 'ok' ? <Body d={state.data} /> : null}
+    </DetailSheet>
   )
 }

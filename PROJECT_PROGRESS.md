@@ -98,7 +98,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 1. S1 merged (PR #4). S2 on `feat/s2-dispatcher-map`.
 2. S2.1 done: MapLibre 6.22 + OpenFreeMap positron base map on /dispatcher (Mumbai bounds, checked at 4 viewports). Gaps: maplibre chunk >500 kB (lazy-load later); 2 harmless console warnings from the positron style itself.
 3. S2.2 done: hospitals layer (blue H = capabilities confirmed with a quoted source, grey H = unknown), map key, tap → side panel with each capability's quote/URL/check status and every source record. Backend `GET /api/hospitals`, `GET /api/hospitals/{id}`; Vite proxies `/api` to the backend (override with `SANKET_API`). The ⓘ panel now shows a missing licence as "unknown". Gap: at city zoom, nearby dots overlap (labels appear from zoom 11/14).
-4. Next: S2.3 flood layer (live rain colours) + tunnels layer.
+4. S2.3 done: flood spots (always shown, coloured by live rain level: light blue low / blue flood risk / dark navy severe / grey unknown, "≈" mark, label name + mm/h + level word; rain re-asked every 5 min) and tunnels (dashed brown line, `GET /api/tunnels`). Tap panels for both; one tap goes to one layer (flood > hospital > tunnel). Map key is collapsible (closed on phones). On 2026-12-12 all spots read 0.0 mm/h (low), so the other colours are covered by unit tests only. Gaps: open map key covers part of the western suburbs at 1024 px (can be collapsed); first vitest run after adding files sometimes fails to start (passes on rerun).
+5. Next: S2.4 active-cases side panel (empty state).
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.
