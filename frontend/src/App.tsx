@@ -18,11 +18,13 @@ export default function App() {
         <Route path="dispatcher/new" element={<NewCase />} />
         <Route path="hospital" element={<Hospital />} />
         <Route path="driver" element={<Driver />} />
-        {/* Family link carries a case token from the logged SMS (S7) */}
-        <Route path="family" element={<Family />} />
-        <Route path="family/:token" element={<Family />} />
         <Route path="trust" element={<Trust />} />
         <Route path="messages" element={<MessageLog />} />
+      </Route>
+      {/* Family link from the logged SMS (S7): the family sees no staff screens */}
+      <Route element={<AppShell minimal />}>
+        <Route path="family" element={<Family />} />
+        <Route path="family/:token" element={<Family />} />
       </Route>
     </Routes>
   )
