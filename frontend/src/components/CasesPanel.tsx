@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { Ambulance, ClipboardList, Inbox } from 'lucide-react'
+import { Link } from 'react-router'
+import { Ambulance, ClipboardList, Inbox, Plus } from 'lucide-react'
 import type { ActiveCase } from '@/lib/cases'
 import { useTime } from '@/lib/format'
 
@@ -15,6 +16,9 @@ export function CasesPanel({ cases, failed }: { cases: ActiveCase[] | null; fail
         {t('cases.title')}
         {cases ? <span className="text-base font-normal text-muted-foreground">({cases.length})</span> : null}
       </h2>
+      <Link to="/dispatcher/new" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#0b5cad] px-4 text-base font-semibold text-white">
+        <Plus aria-hidden className="size-5" />{t('cases.new')}
+      </Link>
       {failed ? (
         <p role="alert" className="rounded-md border border-amber-700 bg-amber-50 p-2 text-base text-amber-950">{t('cases.loadError')}</p>
       ) : null}
@@ -35,7 +39,7 @@ export function CasesPanel({ cases, failed }: { cases: ActiveCase[] | null; fail
                 <span lang="en">{c.case_token}</span>
               </span>
               <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-base">
-                <dt className="text-muted-foreground">{t('cases.condition')}</dt><dd>{c.condition ?? unknown}</dd>
+                <dt className="text-muted-foreground">{t('cases.condition')}</dt><dd>{c.condition ? t(`condition.${c.condition}`, { defaultValue: c.condition }) : unknown}</dd>
                 <dt className="text-muted-foreground">{t('cases.destination')}</dt><dd lang="en">{c.destination_name ?? unknown}</dd>
                 <dt className="text-muted-foreground">{t('cases.started')}</dt><dd>{time(c.created_at)}</dd>
               </dl>

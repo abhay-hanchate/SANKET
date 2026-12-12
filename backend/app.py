@@ -92,3 +92,9 @@ def get_case_service() -> cases.CaseService:
 def active_cases(svc: cases.CaseService = Depends(get_case_service)) -> dict:
     """Open cases, newest first; empty until cases are created (S3). No patient names exist (S2.4)."""
     return svc.active()
+
+
+@app.post("/api/cases", status_code=201)
+def create_case(case: cases.NewCase, svc: cases.CaseService = Depends(get_case_service)) -> dict:
+    """Create a case from the desk form (S3.1). Returns its token; no patient name is ever stored."""
+    return svc.create(case)
