@@ -1,0 +1,14 @@
+Feature ID,Feature name,Description,Priority,Status,Related PR,Notes
+F00,Workflow setup,"Git repo, CLAUDE.md, features.csv, PROJECT_PROGRESS.md, .gitignore",P0,Completed,,Bootstrap commit on main
+F01,Data pipeline + GraphHopper,"OSM MMR crop, hospitals (OSM + Living Atlas, curated capabilities with URLs), BMC flood spots, OSM tunnels, Open-Meteo, TITCO facts; GraphHopper running locally",P0,Planned,,plan.md §10 step 1. Check: route KEM→Sion returns a sensible time
+F02,Dispatcher map,"MapLibre map with real hospitals, flood spots (always on, colour by live rain), tunnels, active cases",P0,Planned,,Step 2
+F03,New case + top-3 recommendation,"Condition picker → top 3 hospitals with one-line reason and TomTom traffic-aware drive-time range",P0,Planned,,Step 3. Ranking method pending answer to Q3
+F04,Hospital screen + 90s handshake,"Incoming patient card, 90 s Accept/Decline over WebSockets (silence = decline), get-team-ready checklist at ETA ≤10 min",P0,Planned,,Step 4. Never holds the ambulance
+F05,Driver dashboard,"Big route + ETA, hospital-confirmed chip, voice prompts (en/hi/mr), tunnel warning, offline PWA",P0,Planned,,Step 5. Test in airplane mode
+F06,Backup switch,"Decline/timeout → instant re-route to standby hospital, visible on dispatcher, driver and family screens",P0,Planned,,Step 6
+F07,Patient & family dashboard,"Phone page: hospital, ETA, status, what to do; no diagnosis; 3 languages",P0,Planned,,Step 7. Opens from logged message link
+F08,Message log,"sms_log table + screen with filters and phone-bubble preview; masked phones",P1,Planned,,Step 8. No SMS provider
+F09,BMC trust dashboard,"Trust score per hospital from real accept/decline events; '2+ hospitals tried' counter",P1,Planned,,Step 9
+F10,Polish & QA,"Native hi/mr review, 1280×800 / 1024×768 / 768 / 390 tests, WCAG AA, 2× screenshots",P1,Planned,,Step 10
+F11,Data sources panel,"ⓘ panel on every screen listing what is real and its source",P0,Planned,,Cross-cutting; built with F02 and reused
+F12,i18n (en/hi/mr),"i18next with en/hi/mr JSON, toggle on every screen, no hard-coded text",P0,Planned,,Cross-cutting
