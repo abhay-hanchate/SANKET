@@ -14,6 +14,8 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import WebSocket
 
+import sms
+
 HOLD_TIMEOUT_S = 90  # [ASM default] in 02_SOLUTION_SANKET.md §3, T1 row
 
 # event type -> (states it may follow, resulting state)
@@ -198,6 +200,7 @@ def after_no(conn: sqlite3.Connection, case_token: str, hospital_id: str, now: d
         if usable:
             conn.execute("UPDATE cases SET destination_hospital_id = ?, standby_hospital_id = NULL, updated_at = ? WHERE case_token = ?",
                          (sb, ts, case_token))
+            sms.send_sms(conn, case_token, "hospital_changed", t)  # S8.1
         conn.execute("INSERT INTO events(case_token, hospital_id, type, actor, payload, created_at) VALUES(?, ?, ?, 'system', ?, ?)",
                      (case_token, sb if usable else None, "destination_changed" if usable else "no_standby",
                       json.dumps({"from": hospital_id, "to": sb if usable else None}), ts))

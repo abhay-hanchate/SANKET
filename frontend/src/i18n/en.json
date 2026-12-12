@@ -210,7 +210,9 @@
     "sending": "Saving…",
     "pickCondition": "Pick a condition to create the case.",
     "created": "Case created",
-    "tokenIs": "The case token is:"
+    "tokenIs": "The case token is:",
+    "familyLanguage": "Family's language for SMS",
+    "familyLanguageHelp": "The family's messages will be in this language. No phone number is asked for."
   },
   "condition": {
     "cardiac_arrest": "Cardiac arrest",
@@ -430,6 +432,11 @@
       "notTold": "Could not tell the hospital (no connection).",
       "sayAhead": "Tunnel in {{d}}. The hospital has been told.",
       "sayIn": "In tunnel."
+    },
+    "arrived": {
+      "button": "Arrived",
+      "done": "Arrival recorded at {{time}}. The family has been told.",
+      "error": "Not recorded (no connection). Try again."
     }
   },
   "crewUpdate": {

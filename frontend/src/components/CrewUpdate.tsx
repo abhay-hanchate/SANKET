@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ClipboardPen, Send, X } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ClipboardPen, Flag, Send, X } from 'lucide-react'
 import { CONDITIONS } from '@/lib/cases'
-import { sendCrewUpdate, type Trend } from '@/lib/drive'
+import { sendArrived, sendCrewUpdate, type Trend } from '@/lib/drive'
 import { useTime } from '@/lib/format'
 
 /** S5.6 condition update in 3 taps: condition (current one pre-selected) → trend → send. */
@@ -21,6 +21,11 @@ export function CrewUpdate({ token, current }: { token: string; current: string 
   const [condition, setCondition] = useState<Condition | null>(null)
   const [trend, setTrend] = useState<Trend | null>(null)
   const [state, setState] = useState<{ kind: 'idle' | 'sending' | 'error' } | { kind: 'sent'; at: string }>({ kind: 'idle' })
+  const [arrived, setArrived] = useState<{ kind: 'idle' | 'sending' | 'error' } | { kind: 'done'; at: string }>({ kind: 'idle' })
+  const arrive = () => {
+    setArrived({ kind: 'sending' })
+    sendArrived(token).then((r) => setArrived({ kind: 'done', at: r.at })).catch((e: unknown) => { console.error(e); setArrived({ kind: 'error' }) })
+  }
   const chosen = condition ?? (CONDITIONS.includes(current as Condition) ? (current as Condition) : null)
 
   if (!open) {
@@ -30,6 +35,12 @@ export function CrewUpdate({ token, current }: { token: string; current: string 
           className="inline-flex min-h-14 items-center gap-2 rounded-md bg-black px-5 text-xl font-semibold text-white">
           <ClipboardPen aria-hidden className="size-6" />{t('crewUpdate.open')}
         </button>
+        <button type="button" onClick={arrive} disabled={arrived.kind === 'sending' || arrived.kind === 'done'}
+          className="inline-flex min-h-14 items-center gap-2 rounded-md border-2 border-green-800 bg-green-50 px-5 text-xl font-semibold text-green-950 disabled:opacity-60">
+          <Flag aria-hidden className="size-6" />{t('driver.arrived.button')}
+        </button>
+        {arrived.kind === 'done' ? <p role="status" className="flex items-center gap-2 text-lg text-green-900"><Check aria-hidden className="size-6" />{t('driver.arrived.done', { time: time(arrived.at) })}</p> : null}
+        {arrived.kind === 'error' ? <p role="alert" className="text-lg font-semibold text-red-800">{t('driver.arrived.error')}</p> : null}
         {state.kind === 'sent' ? <p role="status" className="flex items-center gap-2 text-lg text-green-900"><Check aria-hidden className="size-6" />{t('crewUpdate.sent', { time: time(state.at) })}</p> : null}
       </div>
     )

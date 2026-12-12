@@ -19,6 +19,16 @@ describe('3-tap condition update', () => {
     expect(f).toHaveBeenCalledWith('/api/cases/C-GVX5EW/update', expect.objectContaining({ body: JSON.stringify({ condition: 'stroke', trend: 'worse' }) }))
   })
 
+  it('Arrived records the arrival once and says the family was told', async () => {
+    const f = vi.fn(() => Promise.resolve(new Response(JSON.stringify({ at: '2026-12-13T09:30:00+00:00' }), { status: 200 })))
+    vi.stubGlobal('fetch', f)
+    render(<CrewUpdate token="C-GVX5EW" current="stroke" />)
+    await userEvent.click(screen.getByRole('button', { name: 'Arrived' }))
+    expect(await screen.findByText(/Arrival recorded at .* The family has been told\./)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Arrived' })).toBeDisabled()
+    expect(f).toHaveBeenCalledWith('/api/cases/C-GVX5EW/arrived', { method: 'POST' })
+  })
+
   it('says when the update was not sent', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('Failed to fetch'))))
     vi.spyOn(console, 'error').mockImplementation(() => {})

@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     graphhopper_url: str = "http://localhost:8989"
     # Frontend dev server origins allowed to call the API (Vite default port).
     cors_origins: list[str] = ["http://localhost:5173"]
+    # Base of the family link in logged SMS (S8.1); set PUBLIC_URL in .env for a phone on the LAN.
+    public_url: str = "http://localhost:5173"
 
     model_config = SettingsConfigDict(env_file=ENV_FILE, env_file_encoding="utf-8", extra="ignore")
 

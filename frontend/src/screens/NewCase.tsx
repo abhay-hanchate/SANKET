@@ -45,11 +45,13 @@ function Choice<T extends string>({ value, options, onChange, label, render }: {
 type Geo = { status: 'idle' | 'asking' | 'denied' | 'error' } | { status: 'ok'; lat: number; lon: number; accuracy: number }
 
 export default function NewCase() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   useScreenSources(SOURCES)
   const [condition, setCondition] = useState<NewCaseInput['condition'] | null>(null)
   const [ageBand, setAgeBand] = useState<NewCaseInput['age_band']>(null)
   const [sex, setSex] = useState<NewCaseInput['sex']>(null)
+  // S8.1 the family's SMS language: starts as this screen's language, one tap to change
+  const [familyLang, setFamilyLang] = useState<'en' | 'hi' | 'mr' | null>((['en', 'hi', 'mr'] as const).find((l) => l === i18n.resolvedLanguage) ?? 'en')
   const [vitals, setVitals] = useState<Partial<Record<VitalKey, string>>>({})
   const [geo, setGeo] = useState<Geo>({ status: 'idle' })
   const [submit, setSubmit] = useState<{ status: 'idle' | 'sending' } | { status: 'error'; message: string } | { status: 'done'; token: string }>({ status: 'idle' })
@@ -77,6 +79,7 @@ export default function NewCase() {
       const r = await createCase({
         condition, age_band: ageBand, sex, vitals: v,
         pickup_lat: geo.status === 'ok' ? geo.lat : null, pickup_lon: geo.status === 'ok' ? geo.lon : null,
+        family_language: familyLang,
       })
       setSubmit({ status: 'done', token: r.case_token })
     } catch (err) {
@@ -127,6 +130,12 @@ export default function NewCase() {
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-lg font-semibold">{t('newCase.sex')}</legend>
         <Choice label={t('newCase.sex')} value={sex} options={SEXES} onChange={setSex} render={(s) => <>{t(`sex.${s}`)}</>} />
+      </fieldset>
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-2 text-lg font-semibold">{t('newCase.familyLanguage')}</legend>
+        <Choice label={t('newCase.familyLanguage')} value={familyLang} options={['en', 'hi', 'mr'] as const} onChange={setFamilyLang} render={(l) => <>{t(`language.${l}`)}</>} />
+        <p className="text-base text-muted-foreground">{t('newCase.familyLanguageHelp')}</p>
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">

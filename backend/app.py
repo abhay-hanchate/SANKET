@@ -283,6 +283,16 @@ async def crew_update(case_token: str, u: CrewUpdate, svc: HandshakeService = De
     return m
 
 
+@app.post("/api/cases/{case_token}/arrived")
+async def arrived(case_token: str, svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+    """S8.1: crew taps Arrived; the case leaves the active list and the family message is logged."""
+    m = svc.run(crew.arrive, case_token)
+    if m is None:
+        raise HTTPException(status_code=404, detail="unknown case token")
+    await publish_eta([m])
+    return m
+
+
 class DeadZone(BaseModel):
     model_config = ConfigDict(extra="forbid")
     tunnel_id: str | None = Field(None, max_length=100)
