@@ -122,7 +122,9 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 22. S5.6 part 1 done: 3-tap condition update on the driver screen (condition → trend → send), live on the hospital card; the case condition changes if the crew picks another. Gap: a changed condition does not re-check the hospital's capabilities yet (S6 backup switch).
 23. S5.6 voice note deferred after the MVP (user decision 2026-12-13); pitch only. S5 PR opened (awaiting approval).
 24. S5 merged (PR #8). S6.1 done on feat/s6-backup: the switch to the standby (or "no backup yet") is shown on the driver (banner + voice) and the dispatcher's active-cases panel (live). The family screen gets it in S7. Gap: the driver's new line takes ~8 s because /drive re-routes with live traffic.
-25. Next: S7 family dashboard.
+25. S6 merged (PR #9). Fix PR #11 (closes issue #10): driver headline no longer marked lang=en. From now on one PR per subtask (user request).
+26. S7.1 family page on feat/s7-family (PR open): /family/<token> with hospital, answer, ETA, switch, tunnel pause, Maps link, address/phone with source, what to do; no diagnosis or payment text. Gaps: staff nav visible to the family; many hospitals have no address/phone in our data.
+27. Next: S7.2 family language (phone language + remembered) and hide staff nav on the family page.
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.
