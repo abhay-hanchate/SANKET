@@ -5,8 +5,9 @@ import { DataSourcesButton, DataSourcesProvider } from '@/components/DataSources
 import { screenRoutes } from '@/routes'
 import { cn } from '@/lib/utils'
 
-/** Top bar with one link per screen. Links are >=48px tall touch targets with icon + word. */
-export function AppShell() {
+/** Top bar with one link per screen. Links are >=48px tall touch targets with icon + word.
+ * `minimal` (family page, S7.2): no staff screen links, only the name, data sources and language. */
+export function AppShell({ minimal = false }: { minimal?: boolean }) {
   const { t } = useTranslation()
   return (
     <DataSourcesProvider>
@@ -14,10 +15,11 @@ export function AppShell() {
         <header className="border-b">
           <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
             <nav aria-label={t('nav.label')} className="flex flex-wrap items-center gap-1">
+              {minimal ? <span className="mr-3 flex min-h-12 items-center px-2 text-xl font-bold">{t('app.name')}</span> : (
               <NavLink to="/" className="mr-3 flex min-h-12 items-center px-2 text-xl font-bold">
                 {t('app.name')}
-              </NavLink>
-              {screenRoutes.map(({ path, key, icon: Icon }) => (
+              </NavLink>)}
+              {!minimal && screenRoutes.map(({ path, key, icon: Icon }) => (
                 <NavLink
                   key={path}
                   to={path}
