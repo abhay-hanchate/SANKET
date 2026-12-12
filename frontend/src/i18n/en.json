@@ -58,7 +58,8 @@
       "holdCard": "Case details on the hold card (no name)",
       "handshake": "Requests and answers",
       "eta": "ETA to this hospital",
-      "devicePosition": "Your live position on the route"
+      "devicePosition": "Your live position on the route",
+      "messages": "All messages SANKET would send"
     }
   },
   "dispatcher": {
@@ -497,5 +498,32 @@
       "noFollow": "Do not try to follow the ambulance. Drive safely.",
       "keepOpen": "Keep this page open. It updates by itself."
     }
+  },
+  "messages": {
+    "title": "Message log",
+    "rule": "Every SMS SANKET would send is written here. No message actually leaves the system (no SMS provider in the MVP).",
+    "case": "Case code",
+    "role": "Recipient",
+    "language": "Message language",
+    "all": "All",
+    "roles": {
+      "family": "Family",
+      "hospital": "Hospital",
+      "crew": "Crew"
+    },
+    "triggers": {
+      "destination_set": "Destination set",
+      "hospital_changed": "Hospital changed",
+      "arrived": "Arrived"
+    },
+    "status": {
+      "logged": "logged, not sent"
+    },
+    "demo": "demo: no number collected",
+    "loadError": "Could not load messages. Trying again.",
+    "empty": "No messages yet. They appear when a destination is set, changed, or the ambulance arrives.",
+    "list": "{{n}} messages",
+    "preview": "Phone preview",
+    "noPreview": "Pick a message to preview it."
   }
 }

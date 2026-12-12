@@ -43,3 +43,14 @@ def test_same_destination_again_sends_nothing_and_language_defaults_to_english(c
     cases.choose_destination(conn, t, a, None)
     [r] = rows(conn, t)
     assert r["language"] == "en" and r["text"].startswith("SANKET: The ambulance is taking your family member to P D Hinduja")
+
+
+def test_listing_filters_newest_first(conn):
+    a = "h:osm:way/113716576"
+    t1 = cases.create(conn, cases.NewCase(condition="other", family_language="hi"))["case_token"]
+    t2 = cases.create(conn, cases.NewCase(condition="other", family_language="en"))["case_token"]
+    cases.choose_destination(conn, t1, a, None); cases.choose_destination(conn, t2, a, None); crew.arrive(conn, t1)
+    assert [m["trigger"] for m in sms.listing(conn, case=t1)] == ["arrived", "destination_set"]
+    assert {m["case_token"] for m in sms.listing(conn, language="en")} == {t2}
+    assert len(sms.listing(conn, role="family")) == 3 and sms.listing(conn, role="hospital") == []
+    assert all(m["demo_recipient"] for m in sms.listing(conn))

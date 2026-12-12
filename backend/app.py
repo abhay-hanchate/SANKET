@@ -19,6 +19,7 @@ import family
 import db
 import floodblock
 import handshake
+import sms
 import hospitals
 import routing
 import traffic
@@ -310,6 +311,16 @@ async def dead_zone(case_token: str, d: DeadZone, svc: HandshakeService = Depend
         raise HTTPException(status_code=404, detail="unknown case token")
     await publish_eta([m])
     return m
+
+
+@app.get("/api/messages")
+def messages(case: str | None = Query(None, max_length=20), role: Literal["family", "hospital", "crew"] | None = None,
+             language: Literal["en", "hi", "mr"] | None = None, svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+    """S8.2 message log: every SMS SANKET would send (plan.md §5), newest first."""
+    return {"messages": svc.run(sms.listing, case.upper() if case else None, role, language),
+            "provenance": {"id": "sanket_sms_log", "name": "SANKET message log (this system's database)", "kind": "live",
+                           "url": None, "fetched_at": None, "licence": None},
+            "demo_recipient": sms.DEMO_RECIPIENT}
 
 
 @app.get("/api/family/{case_token}")
