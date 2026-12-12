@@ -456,5 +456,39 @@
       "declinedReason": "said no ({{reason}})",
       "unknown": "could not take the case"
     }
+  },
+  "family": {
+    "enterToken": "Case code from the SMS",
+    "open": "Open",
+    "notFound": "No case found for {{token}}. Check the code in the SMS.",
+    "loadError": "Could not load the latest information. It will try again.",
+    "noHospital": "A hospital is being chosen. This page will update.",
+    "takenTo": "Your family member is being taken to",
+    "answer": {
+      "confirmed": "The hospital has confirmed",
+      "waiting": "Waiting for the hospital to confirm",
+      "rerouting": "Changing to another hospital",
+      "not_asked": "The hospital has not been asked yet"
+    },
+    "switched": "Changed hospital: {{from}} could not take them. Now going to {{to}}.",
+    "switchPending": "{{from}} could not take them. Another hospital is being chosen.",
+    "eta": "Arrives in about {{a}}–{{b}} min",
+    "etaOne": "Arrives in about {{a}} min",
+    "etaUnknown": "Arrival time: unknown",
+    "etaWhen": "The arrival time appears once the hospital confirms.",
+    "basisLive": "From the ambulance's live position",
+    "basisPickup": "From the pickup point",
+    "tunnel": "The ambulance is in a tunnel. Updates should resume at about {{time}}.",
+    "openMaps": "Open directions in Maps",
+    "address": "Address",
+    "phone": "Hospital phone",
+    "source": "source: {{source}}",
+    "whatToDo": "What to do",
+    "steps": {
+      "emergency": "Go to the emergency department of this hospital.",
+      "documents": "Bring the patient's ID card and a list of their medicines if you have them.",
+      "noFollow": "Do not try to follow the ambulance. Drive safely.",
+      "keepOpen": "Keep this page open. It updates by itself."
+    }
   }
 }

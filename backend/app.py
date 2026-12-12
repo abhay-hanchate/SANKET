@@ -15,6 +15,7 @@ import crew
 import cases
 import deadzones
 import eta
+import family
 import db
 import floodblock
 import handshake
@@ -299,6 +300,15 @@ async def dead_zone(case_token: str, d: DeadZone, svc: HandshakeService = Depend
         raise HTTPException(status_code=404, detail="unknown case token")
     await publish_eta([m])
     return m
+
+
+@app.get("/api/family/{case_token}")
+def family_view(case_token: str, svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+    """S7.1 family page: hospital, ETA, answer, switch; no diagnosis, no payment text."""
+    out = svc.run(family.view, case_token)
+    if out is None:
+        raise HTTPException(status_code=404, detail="unknown case token")
+    return out
 
 
 @app.get("/api/inbox/{hospital_id:path}")
