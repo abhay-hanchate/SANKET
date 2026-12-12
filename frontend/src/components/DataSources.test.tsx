@@ -50,7 +50,8 @@ test('lists sources with kind word, link, licence, and unknown fetch time', asyn
   expect(link).toHaveAttribute('href', 'https://www.openstreetmap.org')
   expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   expect(within(items[1]).getByText('Live input')).toBeInTheDocument()
-  expect(within(items[1]).getByText('unknown')).toBeInTheDocument()
+  // fetch time and licence both missing: each shows "unknown", never a blank
+  expect(within(items[1]).getAllByText('unknown')).toHaveLength(2)
   expect(within(items[1]).queryByRole('link')).toBeNull()
 })
 

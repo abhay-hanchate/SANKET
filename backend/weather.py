@@ -83,8 +83,10 @@ def fetch_open_meteo(lats: list[float], lons: list[float]) -> list[dict]:
 
 def load_spots(path: Path = FLOOD_SPOTS) -> list[dict]:
     data = json.loads(path.read_text(encoding="utf-8"))
+    # anchor + sources pass through so the map can show why each spot is a flood spot (S2.3)
     return [{"spot_id": f["properties"]["spot_id"], "name": f["properties"]["name"],
-             "lon": f["geometry"]["coordinates"][0], "lat": f["geometry"]["coordinates"][1]}
+             "lon": f["geometry"]["coordinates"][0], "lat": f["geometry"]["coordinates"][1],
+             "anchor": f["properties"].get("anchor"), "sources": f["properties"].get("sources", [])}
             for f in data["features"]]
 
 

@@ -39,6 +39,138 @@
       "real": "Real data",
       "live": "Live input",
       "computed": "Computed from real data"
+    },
+    "usedFor": {
+      "basemap": "Base map: roads, places and labels",
+      "hospitalsOsm": "Hospital locations, names, addresses",
+      "hospitalsLivingAtlas": "Public hospital locations, names, phone numbers",
+      "hospitalCapabilities": "Hospital capabilities, each with a quoted source",
+      "rain": "Live rain at each flood spot (mm per hour)",
+      "tunnels": "Road tunnels on the map",
+      "tunnelReports": "Reports of phone-signal loss in tunnels",
+      "cases": "Active cases list (none until cases are created)"
     }
+  },
+  "dispatcher": {
+    "title": "Dispatcher desk"
+  },
+  "map": {
+    "label": "Map of Mumbai"
+  },
+  "legend": {
+    "title": "Map key",
+    "hospitalKnown": "Hospital, capabilities confirmed",
+    "hospitalUnknown": "Hospital, capabilities unknown",
+    "floodTitle": "Flood spots (live rain)",
+    "flood": {
+      "low": "Low risk: under 25 mm/h",
+      "flood_risk": "Flood risk: 25 mm/h or more (avoided)",
+      "severe": "Severe: 50 mm/h or more (avoided)",
+      "unknown": "Rain unknown"
+    },
+    "rainAt": "Rain fetched {{time}}",
+    "tunnel": "Tunnel: GPS / phone signal may drop",
+    "on": "On",
+    "off": "Off",
+    "layer": {
+      "hospitals": "Hospitals",
+      "tunnels": "Tunnels"
+    },
+    "floodHidden": "Flood spots are hidden on the map. Routing still avoids flooded spots."
+  },
+  "hospital": {
+    "description": "What we know about this hospital, and where each fact comes from.",
+    "loading": "Loading…",
+    "loadError": "Could not load this hospital. Is the backend running?",
+    "listError": "Hospitals could not be loaded. Is the backend running?",
+    "capabilities": "Confirmed capabilities",
+    "capsUnknown": "Capabilities unknown: no source confirming any capability yet.",
+    "othersUnknown": "Capabilities not listed here are unknown, not absent.",
+    "checkedOn": "Checked on",
+    "autoCheck": "Automatic re-check",
+    "note": "Note",
+    "machineCheck": {
+      "verified": "Quote found on the page",
+      "not_reachable": "Page could not be reached by the script",
+      "none": "Not run"
+    },
+    "records": "Source records",
+    "nameThere": "Name there",
+    "address": "Address",
+    "phone": "Phone",
+    "type": "Facility type",
+    "openRecord": "Open the source record",
+    "location": "Map point {{lat}}, {{lon}}",
+    "locationFrom": "(point taken from this record)",
+    "sourceName": {
+      "osm": "OpenStreetMap",
+      "living_atlas": "India Hospital Directory"
+    }
+  },
+  "capability": {
+    "emergency_24x7": "24×7 emergency",
+    "trauma_centre": "Trauma centre",
+    "cath_lab": "Cath lab",
+    "cath_lab_24x7": "24×7 cath lab",
+    "stroke_thrombolysis": "Stroke clot-busting (thrombolysis)",
+    "stroke_thrombectomy": "Stroke clot removal (thrombectomy)",
+    "neurosurgery": "Neurosurgery",
+    "ct_scan": "CT scan",
+    "blood_bank": "Blood bank",
+    "burns": "Burns unit",
+    "nicu": "Newborn ICU (NICU)",
+    "picu": "Child ICU (PICU)",
+    "obstetrics_emergency": "Pregnancy emergency"
+  },
+  "flood": {
+    "description": "Live rain at this chronic flooding spot, the rule we apply, and why it is a flood spot.",
+    "now": "Rain now",
+    "mmPerH": "{{mm}} mm/h",
+    "level": {
+      "low": "Low risk",
+      "flood_risk": "Flood risk",
+      "severe": "Severe",
+      "unknown": "Rain unknown"
+    },
+    "stale": "Open-Meteo could not be reached: showing the last values fetched.",
+    "noData": "Open-Meteo could not be reached: rain is unknown.",
+    "loadError": "Rain could not be loaded. Is the backend running?",
+    "previousHour": "Last full hour",
+    "currentHour": "Hour in progress",
+    "endingAt": "ends {{time}}",
+    "fetched": "Fetched",
+    "gridCell": "Weather model cell",
+    "valueRule": "The value shown is the wetter of the two hours. It is model rain for a grid cell about 7–8 km wide, not a rain gauge at the spot.",
+    "ruleTitle": "Rule",
+    "rule": "At {{risk}} mm/h or more the spot is marked “flood risk” and routes avoid it. At {{severe}} mm/h or more it is “severe”.",
+    "limits": "Mumbai’s old drains were built for 25 mm/h at low tide. We have no tide data, so tide timing is not included.",
+    "why": "Why this is a flood spot",
+    "placedOn": "Placed on:"
+  },
+  "tunnel": {
+    "unnamed": "Unnamed tunnel",
+    "description": "Road tunnel from OpenStreetMap. GPS and phone signal may drop inside.",
+    "length": "Length",
+    "metres": "{{m}} m",
+    "signalNow": "Phone signal now",
+    "signalRule": "We have no live signal data, so the current signal is always unknown. Dated reports are listed below.",
+    "reports": "Signal reports",
+    "noReports": "No reports found for this tunnel.",
+    "reportedOn": "Reported on",
+    "finding": {
+      "no_signal_reported": "No mobile signal reported",
+      "antennas_planned": "Antennas planned"
+    },
+    "osmWays": "OpenStreetMap records",
+    "loadError": "Tunnels could not be loaded. Is the backend running?"
+  },
+  "cases": {
+    "title": "Active cases",
+    "empty": "No active cases",
+    "emptyHint": "Cases appear here as soon as a crew or the desk starts one.",
+    "loadError": "Cases could not be loaded. Is the backend running?",
+    "condition": "Condition",
+    "destination": "Going to",
+    "started": "Started"
   }
 }

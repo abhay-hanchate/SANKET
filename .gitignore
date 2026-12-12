@@ -27,3 +27,7 @@ data/raw/
 Thumbs.db
 .vscode/
 .idea/
+
+# browser test screenshots (local only)
+.playwright-shots/
+.playwright-mcp/

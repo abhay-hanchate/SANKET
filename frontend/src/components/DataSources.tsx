@@ -78,12 +78,8 @@ export function DataSourcesButton() {
                     <dd>{t(s.usedForKey as never)}</dd>
                     <dt className="text-muted-foreground">{t('dataSources.fetchedAt')}</dt>
                     <dd>{fmt(s.fetched_at)}</dd>
-                    {s.licence && (
-                      <>
-                        <dt className="text-muted-foreground">{t('dataSources.licence')}</dt>
-                        <dd lang="en">{s.licence}</dd>
-                      </>
-                    )}
+                    <dt className="text-muted-foreground">{t('dataSources.licence')}</dt>
+                    {s.licence ? <dd lang="en">{s.licence}</dd> : <dd>{t('dataSources.unknown')}</dd>}
                   </dl>
                   {s.url && (
                     <a

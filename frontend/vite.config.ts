@@ -12,5 +12,10 @@ export default defineConfig({
     },
   },
   // host: true so tablets/phones on the same Wi-Fi can open the dev server
-  server: { host: true, port: 5173 },
+  server: {
+    host: true,
+    port: 5173,
+    // backend (uvicorn, port 8000) behind the same origin: no CORS setup needed on tablets
+    proxy: { '/api': process.env.SANKET_API ?? 'http://127.0.0.1:8000' },
+  },
 })
