@@ -41,9 +41,15 @@ _Last updated: 2026-12-12_
   - Loader: one transaction, upsert, refuses a capability without URL + quote; a hospital that left the file but is used by a case/event stops the load (rollback).
   - Real load: 1,570 hospitals, 111 capabilities, 24 curated → COUNTS MATCH; re-running gives the same counts. `backend/sanket.sqlite` is git-ignored (rebuild with `python db.py`).
   - Tests: 17 backend tests pass (9 new in `test_db.py`).
+- **S1.9 Open-Meteo rain service:** `backend/weather.py` + `GET /api/flood-spots/rain`.
+  - One request for all flood spots (comma-separated coordinates), cached 10 minutes. `hourly=precipitation` = mm in the preceding hour = mm/h (Open-Meteo docs via Context7; over India data is hourly, so 15-min values are not used).
+  - Per spot: last complete hour, hour in progress, `mm_per_h` = the wetter of the two, level (< 25 low, ≥ 25 flood_risk, ≥ 50 severe), the model grid cell, and provenance (CC BY 4.0).
+  - If Open-Meteo fails: last good values marked `stale`, or every value null / "unknown". Never a made-up number.
+  - Live check (12 Dec, 13:46 UTC): all 10 spots 0.0 mm/h (dry season); second call served from cache (age 4 s).
+  - Tests: 31 backend tests pass (14 new in `test_weather.py`, incl. endpoint test with an injected fetch).
 
 ## Current tasks
-- S1.8 done on `feat/s1-data` (pushed); waiting for user OK before **S1.9 Open-Meteo rain service**.
+- S1.9 done on `feat/s1-data` (pushed); waiting for user OK before **S1.10 TomTom flow service**.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -58,6 +64,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 ## Known blockers
 - None technical. A native Hindi/Marathi reviewer is needed for S10.3 (all hi/mr strings so far are Claude's drafts).
 - Open-Meteo has no tide data, so the flood threshold ignores tide.
+- Open-Meteo grid over Mumbai is about 7-8 km: the 10 flood spots fall in 3 cells (e.g. Hindmata, King's Circle, Sion Road 24, Chunabhatti, Masjid Bunder share one), so they always show the same rain value. Stated in the provenance notes. `cell_selection=nearest` was tried and puts Masjid Bunder on a sea cell, so the default (land) is kept.
+- Rain level uses the wetter of the last complete hour and the hour in progress (standing water + what the ambulance drives into). This is our choice; change in `weather.py` if the team prefers one hour only.
 - Tunnel warning (S5.4): the length that triggers a warning is not decided yet (140 bores, most are short railway underpasses). Coastal Road signal today is unknown: the "no signal" reports are from April 2024 and antennas were planned after that.
 - Flood spots with a flyover over them (Hindmata, King's Circle, Dadar TT): the flyover stays dry. S3.4 must block only the road below (e.g. exclude `bridge=yes` edges from the avoid area), or flyovers get blocked too.
 - Flood-spot precision differs: underpass ways are exact, bus stops mark the named junction, and Masjid Bunder is an area label. S3.4 picks the avoid-area size; no radius has been chosen yet.
@@ -79,8 +87,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 - Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User checks S1.8.
-2. S1.9 Open-Meteo service: live mm/h per flood spot, 10-min cache.
+1. User checks S1.9.
+2. S1.10 TomTom flow service: live currentSpeed / freeFlowSpeed, 2-min cache, key hidden.
 
 ## How to run (so far)
 ```
@@ -107,5 +115,6 @@ backend\.venv\Scripts\python scripts\build_hospitals.py      # merged list + sam
 backend\.venv\Scripts\python scripts\build_flood_spots.py    # flood spots, coords from OSM -> data/derived/flood_spots.geojson + .csv
 backend\.venv\Scripts\python scripts\build_deadzones.py      # OSM road tunnels + dated signal reports -> data/derived/deadzones.geojson
 cd backend && .venv\Scripts\python db.py && cd ..          # SQLite: load hospitals + capabilities, check counts -> backend/sanket.sqlite
+# live rain: run the API (cd backend; .venv\Scripts\python -m uvicorn app:app --reload), then open http://localhost:8000/api/flood-spots/rain
 backend\.venv\Scripts\python -m pytest scripts\tests          # merge-rule tests
 ```
