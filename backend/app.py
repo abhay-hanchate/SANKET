@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from fastapi.middleware.cors import CORSMiddleware
 
 import candidates
+import crew
 import cases
 import deadzones
 import eta
@@ -263,6 +264,22 @@ async def _first_eta(case_token: str):
         await publish_eta(await asyncio.to_thread(_beat_once, case_token))
     except Exception:
         log.exception("first eta failed")
+
+
+class CrewUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    condition: cases.Condition
+    trend: crew.Trend
+
+
+@app.post("/api/cases/{case_token}/update")
+async def crew_update(case_token: str, u: CrewUpdate, svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+    """S5.6: 3-tap condition update from the crew; pushed live to the hospital, case and dispatcher channels."""
+    m = svc.run(crew.record_update, case_token, u.condition, u.trend)
+    if m is None:
+        raise HTTPException(status_code=404, detail="unknown case token")
+    await publish_eta([m])
+    return m
 
 
 class DeadZone(BaseModel):

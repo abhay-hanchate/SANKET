@@ -343,7 +343,9 @@
       "pickup_to_hospital": "Live drive time from the pickup point; the ambulance's live position is unknown"
     },
     "deadZone": "In a tunnel ({{name}}): no updates expected until about {{time}} (estimate)",
-    "deadZoneNoTime": "In a tunnel ({{name}}): updates will pause"
+    "deadZoneNoTime": "In a tunnel ({{name}}): updates will pause",
+    "crewUpdate": "Crew update {{time}}: {{condition}} · {{trend}}",
+    "crewChanged": "(was {{from}})"
   },
   "checklist": {
     "activate_cath_lab": "Activate cath lab",
@@ -428,6 +430,21 @@
       "notTold": "Could not tell the hospital (no connection).",
       "sayAhead": "Tunnel in {{d}}. The hospital has been told.",
       "sayIn": "In tunnel."
+    }
+  },
+  "crewUpdate": {
+    "open": "Update condition",
+    "title": "Condition update (3 taps)",
+    "close": "Close",
+    "step1": "1. Condition now",
+    "step2": "2. Since the last update",
+    "send": "3. Send to hospital",
+    "sent": "Sent to the hospital at {{time}}",
+    "error": "Not sent (no connection). Try again.",
+    "trend": {
+      "better": "Better",
+      "same": "Same",
+      "worse": "Worse"
     }
   }
 }

@@ -26,6 +26,14 @@ export async function sendDeadZone(token: string, body: { tunnel_id: string | nu
   if (!r.ok) throw new Error(`/dead-zone: HTTP ${r.status}`)
 }
 
+/** S5.6 3-tap crew condition update. */
+export type Trend = 'better' | 'same' | 'worse'
+export async function sendCrewUpdate(token: string, condition: string, trend: Trend): Promise<{ at: string }> {
+  const r = await fetch(`/api/cases/${encodeURIComponent(token)}/update`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ condition, trend }) })
+  if (!r.ok) throw new Error(`/update: HTTP ${r.status}`)
+  return (await r.json()) as { at: string }
+}
+
 /** Map source ids for the driver route line and destination dot. */
 export const ROUTE_SOURCE = 'drive-route'
 export const DEST_SOURCE = 'drive-dest'

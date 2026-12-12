@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { LngLatBounds, type GeoJSONSource, type Map as MlMap } from 'maplibre-gl'
 import { CircleCheck, CornerUpRight, Hourglass, TriangleAlert, HelpCircle, LocateFixed, LocateOff, Navigation, Volume2, VolumeX, Wifi, WifiOff } from 'lucide-react'
+import { CrewUpdate } from '@/components/CrewUpdate'
 import { MumbaiMap } from '@/components/MumbaiMap'
 import { Button } from '@/components/ui/button'
 import { BASEMAP_SOURCES } from '@/lib/basemap'
@@ -254,6 +255,7 @@ export default function Driver() {
           </div>
         </div>
       ) : null}
+      <CrewUpdate token={token} current={view?.condition ?? null} />
       {isOff ? <p role="status" className="bg-amber-300 p-2 text-lg font-semibold text-black">{t('driver.offRoute')}</p> : null}
       <div className="relative min-h-[50vh] flex-1">
         <div className="absolute inset-0"><MumbaiMap onLoad={(m) => { mapRef.current = m; drawRoute(m, viewRef.current); drawMe(m, fixRef.current) }} /></div>

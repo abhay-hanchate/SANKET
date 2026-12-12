@@ -12,6 +12,8 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from typing import Callable
 
+import crew
+
 HEARTBEAT_S = 60          # 02 §3: "60 s ETA heartbeat"
 TEAM_READY_MIN = 10       # 02 §3: T2 Activate at ETA <= 10 min
 POSITION_MAX_AGE_S = 180  # our choice: 3 missed heartbeats; older positions are not "live"
@@ -127,7 +129,7 @@ def incoming(conn: sqlite3.Connection, hospital_id: str, now: datetime | None = 
         dzp = {**json.loads(dz["payload"]), "at": dz["created_at"]} if dz else None
         if dzp and not (dzp["expected_back_at"] and dzp["expected_back_at"] > (now or datetime.now(timezone.utc)).isoformat(timespec="seconds")):
             dzp = None  # only while the ambulance is expected to be inside or just entering
-        out.append({"case_token": c["case_token"], "condition": c["condition"], "age_band": c["age_band"], "sex": c["sex"], "dead_zone": dzp,
+        out.append({"case_token": c["case_token"], "condition": c["condition"], "age_band": c["age_band"], "sex": c["sex"], "dead_zone": dzp, "crew_update": crew.latest(conn, c["case_token"]),
                     "eta": {**json.loads(e["payload"]), "at": e["created_at"]} if e else None,
                     "team_ready": {**json.loads(tr["payload"]), "at": tr["created_at"]} if tr else None})
     return out

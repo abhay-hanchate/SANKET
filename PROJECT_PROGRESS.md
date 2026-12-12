@@ -118,7 +118,9 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
     Gaps: each /drive call re-routes with TomTom (3 calls, 2-min cache), about once a minute per moving ambulance; first answer takes ~6 s cold; on phones the top nav pushes the map below the fold.
 19. S5.3 done: voice prompts (Web Speech) behind a Voice on/off button: destination, each turn ahead and at ≤100 m, in the chosen language; if the device has no voice for that language nothing is spoken and the screen says so. This PC has only en-US voices, so Hindi/Marathi speech is untested on a real voice (needs a phone with hi-IN / mr-IN voices).
 20. S5.4 done: tunnel-ahead warning on the driver screen from GraphHopper road_environment=tunnel spans (≥ 200 m, warn within 1 km), named from deadzones.geojson when matched; dead_zone message (02 §6 pre-flush) to hospital + dispatcher with an estimated "back in signal" time, shown on the hospital card. Not /api/tunnels as first planned: the routing graph marks tunnels on the exact route. Gaps: the S1.7 tunnel file misses some GraphHopper tunnels (e.g. 233 m near Haji Ali); dispatcher screen does not show the dead-zone message yet; the entry time uses the route's free-flow average speed.
-21. Next: S5.5 PWA offline + outbox sync.
+21. S5.5 offline PWA: deferred after the MVP (user decision 2026-12-13). Not built; the pitch shows it with screenshots and the 02 §6 description only.
+22. S5.6 part 1 done: 3-tap condition update on the driver screen (condition → trend → send), live on the hospital card; the case condition changes if the crew picks another. Gap: a changed condition does not re-check the hospital's capabilities yet (S6 backup switch).
+23. Next: S5.6 voice note (approach to be chosen by the user), then open the S5 PR.
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.
