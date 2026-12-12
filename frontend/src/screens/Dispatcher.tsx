@@ -4,6 +4,7 @@ import type { Map as MlMap } from 'maplibre-gl'
 import { FloodSpotPanel, TunnelPanel } from '@/components/HazardPanels'
 import { HospitalPanel } from '@/components/HospitalPanel'
 import { MapLegend } from '@/components/MapLegend'
+import { ALL_LAYERS_ON, type LayerVisibility } from '@/lib/layers'
 import { MumbaiMap } from '@/components/MumbaiMap'
 import { addFloodLayer, addTunnelLayer } from '@/components/hazardLayers'
 import { addHospitalLayer } from '@/components/hospitalLayer'
@@ -49,6 +50,8 @@ export default function Dispatcher() {
   const { t, i18n } = useTranslation()
   const [map, setMap] = useState<MlMap | null>(null)
   const [selected, setSelected] = useState<Selected>(null)
+  // display only: starts on every visit; hiding a layer never changes routing
+  const [visible, setVisible] = useState<LayerVisibility>(ALL_LAYERS_ON)
   const hospitals = useLoad<HospitalCollection>(fetchHospitals)
   const rain = useLoad<RainResponse>(fetchRain, RAIN_REFRESH_MS)
   const tunnels = useLoad<TunnelCollection>(fetchTunnels)
@@ -56,23 +59,23 @@ export default function Dispatcher() {
   const select = useCallback((kind: 'hospital' | 'flood' | 'tunnel') => (id: string) => setSelected({ kind, id }), [])
 
   useEffect(() => {
-    if (!map || !hospitals.data) return
+    if (!map || !hospitals.data || !visible.hospitals) return
     return addHospitalLayer(map, hospitals.data, select('hospital'))
-  }, [map, hospitals.data, select])
+  }, [map, hospitals.data, visible.hospitals, select])
 
   useEffect(() => {
-    if (!map || !tunnels.data) return
+    if (!map || !tunnels.data || !visible.tunnels) return
     return addTunnelLayer(map, tunnels.data, select('tunnel'))
-  }, [map, tunnels.data, select])
+  }, [map, tunnels.data, visible.tunnels, select])
 
   // flood labels are translated, so the layer is rebuilt when rain or the language changes
   const lang = i18n.resolvedLanguage
   useEffect(() => {
-    if (!map || !rain.data) return
+    if (!map || !rain.data || !visible.flood) return
     const label = (s: FloodSpotRain) =>
       `${s.name}\n${s.mm_per_h == null ? t('dataSources.unknown') : t('flood.mmPerH', { mm: s.mm_per_h.toFixed(1) })} · ${t(`flood.level.${s.level}`)}`
     return addFloodLayer(map, rain.data.spots, label, select('flood'))
-  }, [map, rain.data, lang, t, select])
+  }, [map, rain.data, visible.flood, lang, t, select])
 
   const sources = useMemo<ScreenSource[]>(() => [
     ...BASEMAP_SOURCES,
@@ -109,7 +112,8 @@ export default function Dispatcher() {
           <MumbaiMap className="h-full w-full" onLoad={setMap} />
         </div>
         <div className="absolute left-2 top-2 z-10 max-w-[75%]">
-          <MapLegend counts={counts} rainFetchedAt={rain.data?.provenance.fetched_at ?? null} />
+          <MapLegend counts={counts} rainFetchedAt={rain.data?.provenance.fetched_at ?? null}
+            visible={visible} onVisibleChange={setVisible} />
         </div>
       </div>
       <HospitalPanel id={selected?.kind === 'hospital' ? selected.id : null} onClose={() => setSelected(null)} />

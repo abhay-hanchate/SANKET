@@ -90,3 +90,18 @@ describe('ownsTap', () => {
     expect(ownsTap(map, e, 'tunnels-hit')).toBe(false)
   })
 })
+
+describe('layer switches', () => {
+  it('turns the flood layer off and says routing still avoids flooded spots', async () => {
+    const { default: userEvent } = await import('@testing-library/user-event')
+    const onChange = vi.fn()
+    const { rerender } = render(<MapLegend counts={null} visible={{ hospitals: true, flood: true, tunnels: true }} onVisibleChange={onChange} />)
+    const sw = screen.getByRole('switch', { name: /Flood spots/ })
+    expect(sw).toHaveAttribute('aria-checked', 'true')
+    await userEvent.click(sw)
+    expect(onChange).toHaveBeenCalledWith({ hospitals: true, flood: false, tunnels: true })
+    rerender(<MapLegend counts={null} visible={{ hospitals: true, flood: false, tunnels: true }} onVisibleChange={onChange} />)
+    expect(screen.getByRole('switch', { name: /Flood spots/ })).toHaveAttribute('aria-checked', 'false')
+    expect(screen.getByRole('status')).toHaveTextContent(/Routing still avoids flooded spots/)
+  })
+})

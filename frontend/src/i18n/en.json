@@ -68,7 +68,14 @@
       "unknown": "Rain unknown"
     },
     "rainAt": "Rain fetched {{time}}",
-    "tunnel": "Tunnel: GPS / phone signal may drop"
+    "tunnel": "Tunnel: GPS / phone signal may drop",
+    "on": "On",
+    "off": "Off",
+    "layer": {
+      "hospitals": "Hospitals",
+      "tunnels": "Tunnels"
+    },
+    "floodHidden": "Flood spots are hidden on the map. Routing still avoids flooded spots."
   },
   "hospital": {
     "description": "What we know about this hospital, and where each fact comes from.",
