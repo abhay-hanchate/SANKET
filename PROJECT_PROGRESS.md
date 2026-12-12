@@ -120,7 +120,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 20. S5.4 done: tunnel-ahead warning on the driver screen from GraphHopper road_environment=tunnel spans (≥ 200 m, warn within 1 km), named from deadzones.geojson when matched; dead_zone message (02 §6 pre-flush) to hospital + dispatcher with an estimated "back in signal" time, shown on the hospital card. Not /api/tunnels as first planned: the routing graph marks tunnels on the exact route. Gaps: the S1.7 tunnel file misses some GraphHopper tunnels (e.g. 233 m near Haji Ali); dispatcher screen does not show the dead-zone message yet; the entry time uses the route's free-flow average speed.
 21. S5.5 offline PWA: deferred after the MVP (user decision 2026-12-13). Not built; the pitch shows it with screenshots and the 02 §6 description only.
 22. S5.6 part 1 done: 3-tap condition update on the driver screen (condition → trend → send), live on the hospital card; the case condition changes if the crew picks another. Gap: a changed condition does not re-check the hospital's capabilities yet (S6 backup switch).
-23. Next: S5.6 voice note (approach to be chosen by the user), then open the S5 PR.
+23. S5.6 voice note deferred after the MVP (user decision 2026-12-13); pitch only. S5 PR opened (awaiting approval).
+24. Next: S6 backup switch shown on driver + family screens.
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.
