@@ -103,7 +103,7 @@ def drive_range(route: dict, traffic_get: Callable[[float, float], dict]) -> dic
 
 def ranges_for(origin: tuple[float, float], dests: dict[str, tuple[float, float]],
                traffic_get: Callable[[float, float], dict], route_fn: Callable = graphhopper_route,
-               flood_areas: list[dict] | None = None) -> dict[str, dict]:
+               flood_areas: list[dict] | None = None, geometry: bool = False) -> dict[str, dict]:
     """hospital_id -> drive_range(...) or {"error": ...}. Routes and samples are fetched in parallel.
 
     S3.4: if the normal route passes through an active flood area, it is re-routed with those areas
@@ -126,8 +126,11 @@ def ranges_for(origin: tuple[float, float], dests: dict[str, tuple[float, float]
                     not_avoided = [a["name"] for a in still]
                 except RouteError:
                     not_avoided = [a["name"] for a in hit]
-            return hid, {**drive_range(route, traffic_get), "error": None,
-                         "flood_avoided": avoided, "flood_not_avoided": not_avoided}
+            out = {**drive_range(route, traffic_get), "error": None,
+                   "flood_avoided": avoided, "flood_not_avoided": not_avoided}
+            if geometry:  # the driver map needs the line itself (S5.1)
+                out["coordinates"] = route["coordinates"]
+            return hid, out
         except RouteError as e:
             return hid, {"error": str(e), "range_min": None, "free_flow_min": None}
     with ThreadPoolExecutor(MAX_WORKERS) as ex:

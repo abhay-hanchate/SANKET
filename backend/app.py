@@ -43,10 +43,11 @@ async def _sweep_holds():
         await asyncio.sleep(handshake.SWEEP_S)
 
 
-def live_ranges(origin, dests):
+def live_ranges(origin, dests, geometry: bool = False):
     """Live drive-time range with TomTom traffic and active flood areas, as used for the case options."""
     areas = floodblock.active_areas(get_rain_service().get()["spots"])
-    return routing.ranges_for(origin, dests, lambda la, lo: get_traffic_service().get(la, lo), flood_areas=areas)
+    return routing.ranges_for(origin, dests, lambda la, lo: get_traffic_service().get(la, lo), flood_areas=areas,
+                              geometry=geometry)
 
 
 async def publish_eta(msgs: list[dict]):
@@ -294,3 +295,42 @@ async def ws_case(ws: WebSocket, case_token: str):
 @app.websocket("/ws/dispatcher")
 async def ws_dispatcher(ws: WebSocket):
     await _listen("dispatcher", ws)
+
+
+# ---- S5.1 driver ------------------------------------------------------------------------
+CHIP = {"accepted": "confirmed", "hold_pending": "waiting", "heads_up": "waiting", "cannot_take": "waiting",
+        "declined": "rerouting", "timeout": "rerouting", None: "not_asked"}
+
+
+def drive_view(conn, case_token: str, lat: float | None, lon: float | None, ranges=live_ranges) -> dict | None:
+    case = conn.execute("SELECT * FROM cases WHERE case_token = ?", (case_token,)).fetchone()
+    if case is None:
+        return None
+    out = {"case_token": case_token, "condition": case["condition"], "destination": None, "route": None, "hold": None}
+    hid = case["destination_hospital_id"]
+    if hid is None:
+        return out
+    h = conn.execute("SELECT id, name, lat, lon FROM hospitals WHERE id = ?", (hid,)).fetchone()
+    out["destination"] = dict(h)
+    st = handshake.state_of(conn, case_token, hid)
+    out["hold"] = {"state": st["state"], "chip": CHIP[st["state"]], "deadline": st["deadline"]}
+    if lat is not None and lon is not None:
+        origin, basis = (lat, lon), "device"
+    elif case["pickup_lat"] is not None:
+        origin, basis = (case["pickup_lat"], case["pickup_lon"]), "pickup"
+    else:
+        out["origin"] = None
+        return out
+    out["origin"] = {"lat": origin[0], "lon": origin[1], "basis": basis}
+    out["route"] = ranges(origin, {hid: (h["lat"], h["lon"])}, geometry=True)[hid]
+    return out
+
+
+@app.get("/api/cases/{case_token}/drive")
+def case_drive(case_token: str, lat: float | None = Query(None, ge=18.8, le=19.5), lon: float | None = Query(None, ge=72.6, le=73.4),
+               svc: HandshakeService = Depends(get_handshake_service)) -> dict:
+    """Driver view: destination, live route + drive-time range from the device position (or the pickup point), hospital answer."""
+    out = svc.run(drive_view, case_token, lat, lon)
+    if out is None:
+        raise HTTPException(status_code=404, detail="unknown case token")
+    return out

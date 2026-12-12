@@ -113,7 +113,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 14. S4.2 done: hospital screen (live inbox, 90 s countdown, Accept / Decline + reason); dispatcher Send here sends the hold and shows the answer live. Countdown uses the device clock against the server deadline.
 15. S4.3 done: server 90 s timer (silence = decline), warm standby with heads-up, automatic switch to standby on decline/timeout, all steps logged. Found the cause of the "flaky" vitest start: a stale node_modules/.vite/lock file left when the Vite dev server is force-stopped; delete it after stopping Vite.
 16. S4.4 done: 60 s ETA heartbeat + team-ready checklist at ETA ≤ 10 min (basis: pickup→hospital drive time until S5 gives the live ambulance position).
-17. Next: S4 PR to main (awaiting user approval to merge), then S5 driver dashboard.
+17. S4 PR #7 open (awaiting approval). S5 started on feat/s5-driver, branched from feat/s4-handshake. S5.1 done: driver layout + /drive endpoint. Root cause of the vitest start failure: a Vite dev-server lock in node_modules/.vite; vitest now uses node_modules/.vite-vitest. A second dev server needs --bypass-lock (Vite 8 allows one per project).
+18. Next: S5.2 device geolocation, route progress, turn instructions.
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.

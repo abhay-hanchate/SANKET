@@ -347,5 +347,21 @@
     "o_neg_2_units": "2 units O-negative blood ready",
     "ot_ready": "Operating theatre ready",
     "nicu_ready": "NICU ready"
+  },
+  "driver": {
+    "enterToken": "Case token",
+    "open": "Open case",
+    "noDestination": "Waiting for a destination",
+    "go": "Go to {{name}}, {{a}}–{{b}} min",
+    "goOne": "Go to {{name}}, {{a}} min",
+    "goNoTime": "Go to {{name}} (time unknown)",
+    "fromPickup": "Time from the pickup point; your live position comes next.",
+    "loadError": "Could not load the route. Is the backend running?",
+    "chip": {
+      "confirmed": "Hospital confirmed",
+      "waiting": "Waiting for hospital",
+      "rerouting": "Re-routing",
+      "not_asked": "Hospital not asked yet"
+    }
   }
 }
