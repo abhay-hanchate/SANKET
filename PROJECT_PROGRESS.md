@@ -9,9 +9,10 @@ _Last updated: 2026-12-12_
 - Research for ranking, flood threshold, flood spots, payment scope → `BUILD_SECTIONS.md` §1 (PR #1, merged).
 - Research source register `research/` (PR #2, merged).
 - **S0.1 Backend skeleton:** FastAPI `/health`, `.env` via pydantic-settings (SecretStr), CORS for Vite, `requirements*.txt`, 3 pytest tests passing; live check ok; key never in logs or responses.
+- **S0.2 Frontend skeleton:** Vite 8 + React 19 + TS 7, Tailwind 4, shadcn (radix-nova), React Router 8; launcher + 6 empty screens (`/dispatcher`, `/hospital`, `/driver`, `/family[/:token]`, `/trust`, `/messages`). Build passes; Playwright checked 8 routes × 4 viewports (links ≥ 48 px, no sideways scroll, 0 errors).
 
 ## Current tasks
-- S0.1 done; waiting for user OK before **S0.2 Frontend skeleton** (branch `feat/s0-foundation`).
+- S0.2 done; waiting for user OK before **S0.3 i18n en/hi/mr** (branch `feat/s0-foundation`).
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -26,10 +27,11 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 ## Known blockers
 - None technical. A native Hindi/Marathi reviewer is needed for S10.3.
 - Open-Meteo has no tide data, so the flood threshold ignores tide.
+- Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User checks S0.1 (see run steps below).
-2. S0.2 Frontend skeleton → S0.3 i18n → S0.4 Data-sources panel → PR for S0.
+1. User checks S0.2 (see run steps below).
+2. S0.3 i18n (also add a Devanagari font: the Geist font has no Hindi/Marathi glyphs) → S0.4 Data-sources panel → PR for S0.
 
 ## How to run (so far)
 ```
@@ -37,4 +39,8 @@ cd backend
 python -m venv .venv && .venv\Scripts\pip install -r requirements.txt -r requirements-dev.txt
 .venv\Scripts\python -m pytest -q
 .venv\Scripts\python -m uvicorn app:app --reload   # http://localhost:8000/health
+
+cd ..\frontend
+npm install
+npm run dev        # http://localhost:5173 (also on LAN IP for tablets)
 ```
