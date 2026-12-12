@@ -56,7 +56,8 @@
       "floodAvoid": "Flood spots avoided when rain ≥ 25 mm/h",
       "bypass": "Bypass check threshold (stroke)",
       "holdCard": "Case details on the hold card (no name)",
-      "handshake": "Requests and answers"
+      "handshake": "Requests and answers",
+      "eta": "ETA to this hospital"
     }
   },
   "dispatcher": {
@@ -326,5 +327,25 @@
     "rerouted": "{{from}} said no or did not answer. Re-routed to {{to}}; hold request sent.",
     "noStandby": "{{from}} said no or did not answer, and there is no standby. Choose another hospital below.",
     "standby": "Standby (already warned): {{name}}"
+  },
+  "incoming": {
+    "title": "On the way to you (accepted)",
+    "eta": "Arrives in {{a}}–{{b}} min",
+    "etaOne": "Arrives in {{a}} min",
+    "etaUnknown": "Arrival time unknown",
+    "basis": "Live drive time from the pickup point; the ambulance's own position is not live yet",
+    "updated": "updated {{time}}",
+    "teamReady": "Get the team ready: arriving in ≤ {{m}} min",
+    "noChecklist": "The protocol lists no condition-specific checklist for this case: receive in the emergency department.",
+    "notYet": "Team-ready checklist appears at ≤ {{m}} min."
+  },
+  "checklist": {
+    "activate_cath_lab": "Activate cath lab",
+    "stroke_code": "Call stroke code",
+    "ct_on_hold": "Hold the CT scanner",
+    "trauma_call": "Trauma call",
+    "o_neg_2_units": "2 units O-negative blood ready",
+    "ot_ready": "Operating theatre ready",
+    "nicu_ready": "NICU ready"
   }
 }

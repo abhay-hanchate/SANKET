@@ -13,10 +13,12 @@ from fastapi.middleware.cors import CORSMiddleware
 import candidates
 import cases
 import deadzones
+import eta
 import db
 import floodblock
 import handshake
 import hospitals
+import routing
 import traffic
 import weather
 from config import Settings, get_settings
@@ -41,11 +43,44 @@ async def _sweep_holds():
         await asyncio.sleep(handshake.SWEEP_S)
 
 
+def live_ranges(origin, dests):
+    """Live drive-time range with TomTom traffic and active flood areas, as used for the case options."""
+    areas = floodblock.active_areas(get_rain_service().get()["spots"])
+    return routing.ranges_for(origin, dests, lambda la, lo: get_traffic_service().get(la, lo), flood_areas=areas)
+
+
+async def publish_eta(msgs: list[dict]):
+    for m in msgs:
+        await asyncio.gather(handshake.hub.send(f"hospital:{m['hospital_id']}", m), handshake.hub.send(f"case:{m['case_token']}", m),
+                             handshake.hub.send("dispatcher", m))
+
+
+def _beat_once(case_token: str | None = None) -> list[dict]:
+    conn = db.connect(db.DEFAULT_DB)
+    try:
+        if case_token is None:
+            return eta.beat(conn, live_ranges)
+        return [m for c in eta.accepted_cases(conn) if c["case_token"] == case_token for m in eta.update(conn, c, live_ranges)]
+    finally:
+        conn.close()
+
+
+async def _eta_heartbeat():
+    """S4.4: every 60 s, a fresh ETA for every accepted case; team-ready checklist at ETA <= 10 min."""
+    while True:
+        await asyncio.sleep(eta.HEARTBEAT_S)
+        try:
+            await publish_eta(await asyncio.to_thread(_beat_once))  # routing calls block: keep them off the event loop
+        except Exception:
+            log.exception("eta heartbeat failed")
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    task = asyncio.create_task(_sweep_holds())
+    tasks = [asyncio.create_task(_sweep_holds()), asyncio.create_task(_eta_heartbeat())]
     yield
-    task.cancel()
+    for t in tasks:
+        t.cancel()
 
 
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
@@ -217,13 +252,23 @@ async def handshake_event(case_token: str, e: HandshakeEvent, svc: HandshakeServ
         raise HTTPException(status_code=409, detail=str(err))
     await handshake.hub.publish(st)
     await handshake.publish_all(extra)
+    if e.event == "accepted":  # first ETA (and checklist if already <= 10 min) right away, not after 60 s
+        asyncio.create_task(_first_eta(case_token))
     return {**st, "rerouted": next((c for c in extra if c.get("type") == "destination"), None)}
+
+
+async def _first_eta(case_token: str):
+    try:
+        await publish_eta(await asyncio.to_thread(_beat_once, case_token))
+    except Exception:
+        log.exception("first eta failed")
 
 
 @app.get("/api/inbox/{hospital_id:path}")
 def hospital_inbox(hospital_id: str, svc: HandshakeService = Depends(get_handshake_service)) -> dict:
     """Open heads-ups and holds for one hospital screen. Holds carry age band, sex, condition, vitals; never a name."""
     return {"hospital_id": hospital_id, "requests": svc.run(handshake.inbox, hospital_id),
+            "incoming": svc.run(eta.incoming, hospital_id), "team_ready_min": eta.TEAM_READY_MIN, "heartbeat_s": eta.HEARTBEAT_S,
             "hold_timeout_s": handshake.HOLD_TIMEOUT_S, "decline_reasons": list(handshake.DECLINE_REASONS)}
 
 

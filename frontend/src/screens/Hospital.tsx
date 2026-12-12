@@ -1,17 +1,20 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
-import { BellRing, Check, Hourglass, Search, Wifi, WifiOff, X } from 'lucide-react'
+import { Ambulance, BellRing, Check, ClipboardCheck, Hourglass, Search, Wifi, WifiOff, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { VITALS } from '@/lib/cases'
 import { useScreenSources } from '@/lib/data-sources-context'
-import { DECLINE_REASONS, fetchInbox, sendHandshake, useLive, useSecondsLeft, type DeclineReason, type InboxItem } from '@/lib/handshake'
+import { useTime } from '@/lib/format'
+import { DECLINE_REASONS, fetchInbox, sendHandshake, useLive, useSecondsLeft, type DeclineReason, type Incoming, type InboxItem } from '@/lib/handshake'
 import { fetchHospitals, type HospitalProps } from '@/lib/hospitals'
 import type { ScreenSource } from '@/lib/provenance'
 
 const SOURCES: ScreenSource[] = [
   { id: 'crew_input', name: 'Ambulance crew input (case form)', kind: 'live', usedForKey: 'dataSources.usedFor.holdCard' },
   { id: 'sanket_events', name: 'SANKET event log (this system’s database)', kind: 'live', usedForKey: 'dataSources.usedFor.handshake' },
+  { id: 'graphhopper', name: 'GraphHopper 11.1 routes on OpenStreetMap roads', kind: 'computed', url: 'https://www.graphhopper.com/open-source/', licence: 'Apache 2.0 (software); map data ODbL 1.0', usedForKey: 'dataSources.usedFor.eta' },
+  { id: 'tomtom_flow', name: 'TomTom Traffic Flow API (flowSegmentData)', kind: 'live', url: 'https://developer.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data', usedForKey: 'dataSources.usedFor.traffic' },
   { id: 'osm', name: 'OpenStreetMap hospitals', kind: 'real', url: 'https://www.openstreetmap.org/copyright', licence: 'ODbL 1.0', usedForKey: 'dataSources.usedFor.hospitalsOsm' },
 ]
 const STORE = 'sanket.hospitalScreen'
@@ -122,6 +125,35 @@ function RequestCard({ r, onAnswer, busy }: { r: InboxItem; onAnswer: (event: 'a
   )
 }
 
+function IncomingCard({ c, readyMin }: { c: Incoming; readyMin: number }) {
+  const { t } = useTranslation()
+  const time = useTime()
+  const r = c.eta?.range_min
+  return (
+    <li className={`flex flex-col gap-2 rounded-lg border-2 p-4 ${c.team_ready ? 'border-red-800' : 'border-green-800'} bg-white`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="flex items-center gap-2 text-lg font-semibold"><Ambulance aria-hidden className="size-6" />
+          {c.condition ? t(`condition.${c.condition}`, { defaultValue: c.condition }) : t('dataSources.unknown')}</span>
+        <span className="font-mono text-base">{c.case_token}</span>
+      </div>
+      <p className="text-2xl font-bold">
+        {r ? (r[0] === r[1] ? t('incoming.etaOne', { a: r[0] }) : t('incoming.eta', { a: r[0], b: r[1] })) : t('incoming.etaUnknown')}
+      </p>
+      <p className="text-sm text-muted-foreground">
+        {t('incoming.basis')}{c.eta ? ` · ${t('incoming.updated', { time: time(c.eta.at) })}` : ''}
+      </p>
+      {c.team_ready ? (
+        <div role="alert" className="rounded-md border-2 border-red-800 bg-red-50 p-3 text-red-950">
+          <p className="flex items-center gap-2 text-lg font-bold"><ClipboardCheck aria-hidden className="size-6" />{t('incoming.teamReady', { m: readyMin })}</p>
+          {c.team_ready.checklist.length ? (
+            <ul className="mt-1 list-disc ps-8 text-lg">{c.team_ready.checklist.map((i) => <li key={i}>{t(`checklist.${i}`, { defaultValue: i })}</li>)}</ul>
+          ) : <p className="text-base">{t('incoming.noChecklist')}</p>}
+        </div>
+      ) : <p className="text-base">{t('incoming.notYet', { m: readyMin })}</p>}
+    </li>
+  )
+}
+
 export default function Hospital() {
   const { t } = useTranslation()
   useScreenSources(SOURCES)
@@ -129,13 +161,15 @@ export default function Hospital() {
   const id = params.get('id') ?? localStorage.getItem(`${STORE}.id`)
   const name = params.get('name') ?? localStorage.getItem(`${STORE}.name`)
   const [items, setItems] = useState<InboxItem[] | null>(null)
+  const [incoming, setIncoming] = useState<Incoming[]>([])
+  const [readyMin, setReadyMin] = useState(10)
   const [err, setErr] = useState(false)
   const [busy, setBusy] = useState(false)
   const [last, setLast] = useState<string | null>(null)
 
   const load = useCallback(() => {
     if (!id) return
-    fetchInbox(id).then((d) => { setItems(d.requests); setErr(false) }).catch((e: unknown) => { console.error(e); setErr(true) })
+    fetchInbox(id).then((d) => { setItems(d.requests); setIncoming(d.incoming ?? []); setReadyMin(d.team_ready_min); setErr(false) }).catch((e: unknown) => { console.error(e); setErr(true) })
   }, [id])
   useEffect(load, [load])
   const live = useLive(id ? `/ws/hospital/${encodeURI(id)}` : null, load)
@@ -174,7 +208,13 @@ export default function Hospital() {
           {last ? <p role="status" className="rounded-md border p-2 text-base">{last}</p> : null}
           {err ? <p role="alert" className="text-base text-amber-900">{t('hospitalScreen.loadError')}</p> : null}
           {items == null && !err ? <p role="status" className="text-base">{t('hospital.loading')}</p> : null}
-          {items?.length === 0 ? <p className="text-lg text-muted-foreground">{t('hospitalScreen.none')}</p> : null}
+          {incoming.length ? (
+            <>
+              <h2 className="text-xl font-semibold">{t('incoming.title')}</h2>
+              <ul className="flex flex-col gap-3">{incoming.map((c) => <IncomingCard key={c.case_token} c={c} readyMin={readyMin} />)}</ul>
+            </>
+          ) : null}
+          {items?.length === 0 && !incoming.length ? <p className="text-lg text-muted-foreground">{t('hospitalScreen.none')}</p> : null}
           <ul className="flex flex-col gap-3">
             {items?.map((r) => <RequestCard key={`${r.case_token}-${r.state ?? ''}`} r={r} onAnswer={answer(r)} busy={busy} />)}
           </ul>

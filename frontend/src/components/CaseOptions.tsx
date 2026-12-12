@@ -124,6 +124,7 @@ export function CaseOptions({ token }: { token: string }) {
       if (m.to) { const to = m.to; setChosen((c) => (c ? { ...c, destination_hospital_id: to, standby_hospital_id: null } : c)); setHold(null) }
       return
     }
+    if (m.type !== 'handshake') return
     setHold((h) => (h === 'error' ? h : h == null || h.hospital_id === m.hospital_id || (chosenRef.current === m.hospital_id) ? m : h))
   })
 

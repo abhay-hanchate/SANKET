@@ -20,7 +20,12 @@ export type HoldCard = {
   vitals?: Record<string, number> | null
 }
 export type InboxItem = HsStatus & { card: HoldCard }
-export type Inbox = { hospital_id: string; requests: InboxItem[]; hold_timeout_s: number; decline_reasons: string[] }
+export type Incoming = {
+  case_token: string; condition: string | null; age_band: string | null; sex: string | null
+  eta: { range_min: [number, number] | null; free_flow_min: number | null; error: string | null; basis: string; at: string } | null
+  team_ready: { checklist: string[]; eta_fast_min: number; at: string } | null
+}
+export type Inbox = { hospital_id: string; requests: InboxItem[]; incoming: Incoming[]; team_ready_min: number; heartbeat_s: number; hold_timeout_s: number; decline_reasons: string[] }
 
 export async function fetchInbox(hospitalId: string, signal?: AbortSignal): Promise<Inbox> {
   const r = await fetch(`/api/inbox/${encodeURI(hospitalId)}`, { signal })
@@ -38,7 +43,7 @@ export async function sendHandshake(token: string, hospital_id: string, event: '
 }
 
 export type DestinationMsg = { type: 'destination'; case_token: string; from: string; to: string | null; at: string }
-export type LiveMsg = (HsStatus & { type: 'handshake' }) | DestinationMsg
+export type LiveMsg = (HsStatus & { type: 'handshake' }) | DestinationMsg | { type: 'eta' | 'team_ready'; case_token: string; hospital_id: string }
 
 export const RECONNECT_MS = 3000
 

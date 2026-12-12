@@ -112,7 +112,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 13. S3 merged (PR #6). S4.1 done: handshake state machine + WebSocket hub (backend/handshake.py).
 14. S4.2 done: hospital screen (live inbox, 90 s countdown, Accept / Decline + reason); dispatcher Send here sends the hold and shows the answer live. Countdown uses the device clock against the server deadline.
 15. S4.3 done: server 90 s timer (silence = decline), warm standby with heads-up, automatic switch to standby on decline/timeout, all steps logged. Found the cause of the "flaky" vitest start: a stale node_modules/.vite/lock file left when the Vite dev server is force-stopped; delete it after stopping Vite.
-16. Next: S4.4 team-ready checklist at ETA ≤ 10 min + 60 s ETA heartbeat.
+16. S4.4 done: 60 s ETA heartbeat + team-ready checklist at ETA ≤ 10 min (basis: pickup→hospital drive time until S5 gives the live ambulance position).
+17. Next: S4 PR to main (awaiting user approval to merge), then S5 driver dashboard.
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.

@@ -46,4 +46,16 @@ describe('Hospital screen', () => {
     renderAt('/hospital')
     expect(screen.getByText('Which hospital is this screen for?')).toBeInTheDocument()
   })
+
+  it('shows an accepted case with its ETA basis and the team-ready checklist', async () => {
+    const inbox = { ...hold(), requests: [], team_ready_min: 10, heartbeat_s: 60,
+      incoming: [{ case_token: 'C-7F3K2Q', condition: 'stroke', age_band: null, sex: null,
+        eta: { range_min: [3, 5], free_flow_min: 3.4, error: null, basis: 'pickup_to_hospital', at: '2026-12-13T10:00:00+00:00' },
+        team_ready: { checklist: ['stroke_code', 'ct_on_hold'], eta_fast_min: 3, at: '2026-12-13T10:00:00+00:00' } }] }
+    vi.stubGlobal('fetch', vi.fn(() => ok(inbox)))
+    renderAt('/hospital?id=osm:way/1')
+    expect(await screen.findByText('Arrives in 3–5 min')).toBeInTheDocument()
+    expect(screen.getByText(/from the pickup point/)).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent(/Get the team ready.*Call stroke code.*Hold the CT scanner/)
+  })
 })
