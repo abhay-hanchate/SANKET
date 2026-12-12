@@ -1,7 +1,7 @@
 # SANKET MVP: instructions for Claude
 
 Hackathon prototype for Singularity 2.0 PS-01 (Golden-Hour Ambulance Routing & Hospital Pre-Alert, Mumbai).
-Design and research docs live in `../PS01_GoldenHour_Ambulance/`. **`plan.md` there is the build plan and wins on conflicts.**
+Design and research docs live in `../PS01_GoldenHour_Ambulance/`. **`BUILD_SECTIONS.md` (this folder) is the working order and holds the research-based decisions; `plan.md` gives scope and data rules.** Report to the user after every section.
 All code lives in this folder (`MVP/`), using the structure from plan.md §9: `backend/ frontend/ scripts/ data/ routing/`.
 
 ## Session start (always)

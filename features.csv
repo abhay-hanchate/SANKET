@@ -1,14 +1,48 @@
 Feature ID,Feature name,Description,Priority,Status,Related PR,Notes
 F00,Workflow setup,"Git repo, CLAUDE.md, features.csv, PROJECT_PROGRESS.md, .gitignore",P0,Completed,,Bootstrap commit on main
-F01,Data pipeline + GraphHopper,"OSM MMR crop, hospitals (OSM + Living Atlas, curated capabilities with URLs), BMC flood spots, OSM tunnels, Open-Meteo, TITCO facts; GraphHopper running locally",P0,Planned,,plan.md §10 step 1. Check: route KEM→Sion returns a sensible time
-F02,Dispatcher map,"MapLibre map with real hospitals, flood spots (always on, colour by live rain), tunnels, active cases",P0,Planned,,Step 2
-F03,New case + top-3 recommendation,"Condition picker → top 3 hospitals with one-line reason and TomTom traffic-aware drive-time range",P0,Planned,,Step 3. Ranking method pending answer to Q3
-F04,Hospital screen + 90s handshake,"Incoming patient card, 90 s Accept/Decline over WebSockets (silence = decline), get-team-ready checklist at ETA ≤10 min",P0,Planned,,Step 4. Never holds the ambulance
-F05,Driver dashboard,"Big route + ETA, hospital-confirmed chip, voice prompts (en/hi/mr), tunnel warning, offline PWA",P0,Planned,,Step 5. Test in airplane mode
-F06,Backup switch,"Decline/timeout → instant re-route to standby hospital, visible on dispatcher, driver and family screens",P0,Planned,,Step 6
-F07,Patient & family dashboard,"Phone page: hospital, ETA, status, what to do; no diagnosis; 3 languages",P0,Planned,,Step 7. Opens from logged message link
-F08,Message log,"sms_log table + screen with filters and phone-bubble preview; masked phones",P1,Planned,,Step 8. No SMS provider
-F09,BMC trust dashboard,"Trust score per hospital from real accept/decline events; '2+ hospitals tried' counter",P1,Planned,,Step 9
-F10,Polish & QA,"Native hi/mr review, 1280×800 / 1024×768 / 768 / 390 tests, WCAG AA, 2× screenshots",P1,Planned,,Step 10
-F11,Data sources panel,"ⓘ panel on every screen listing what is real and its source",P0,Planned,,Cross-cutting; built with F02 and reused
-F12,i18n (en/hi/mr),"i18next with en/hi/mr JSON, toggle on every screen, no hard-coded text",P0,Planned,,Cross-cutting
+F00b,Build sections + research decisions,"BUILD_SECTIONS.md: small sections, ranking/flood/threshold decisions from research",P0,Testing,,Awaiting user approval via PR
+S0.1,Backend skeleton,"FastAPI app, /health, .env loading, requirements.txt",P0,Planned,,feat/s0-foundation
+S0.2,Frontend skeleton,"Vite+React+TS, Tailwind, shadcn, router with 6 screens",P0,Planned,,feat/s0-foundation
+S0.3,i18n en/hi/mr,"i18next JSON files + toggle on every screen",P0,Planned,,feat/s0-foundation
+S0.4,Data-sources panel,"Reusable ⓘ panel + provenance format",P0,Planned,,feat/s0-foundation
+S1.1,OSM extract + MMR crop,"Geofabrik western zone → pyosmium crop",P0,Planned,,feat/s1-data
+S1.2,GraphHopper running,"Jar + config, KEM→Sion test",P0,Planned,,feat/s1-data
+S1.3,Living Atlas hospitals,"REST fetch with source",P0,Planned,,feat/s1-data
+S1.4,OSM hospitals + dedupe,"amenity=hospital, 150 m name dedupe",P0,Planned,,feat/s1-data
+S1.5,Curated capabilities,"~25 hospitals, URL per capability",P0,Planned,,feat/s1-data
+S1.6,Flood spots,"Researched named spots with source + OSM coords",P0,Planned,,feat/s1-data
+S1.7,Tunnels / dead zones,"OSM tunnel=yes → geojson",P0,Planned,,feat/s1-data
+S1.8,SQLite schema + loader,"hospitals, capabilities, cases, events, sms_log",P0,Planned,,feat/s1-data
+S1.9,Open-Meteo service,"Live mm/h per flood spot, 10-min cache",P0,Planned,,feat/s1-data
+S1.10,TomTom service,"Flow segment data, 2-min cache, key hidden",P0,Planned,,feat/s1-data
+S1.11,TITCO facts,"titco_facts.json with citation",P1,Planned,,feat/s1-data
+S2.1,Base map,"MapLibre + OpenFreeMap",P0,Planned,,feat/s2-dispatcher-map
+S2.2,Hospitals layer,"Icon+colour+label, details with sources",P0,Planned,,feat/s2-dispatcher-map
+S2.3,Flood + tunnel layers,"Colour by live rain (25/50 mm/h)",P0,Planned,,feat/s2-dispatcher-map
+S2.4,Active cases panel,"Empty state",P1,Planned,,feat/s2-dispatcher-map
+S3.1,Case form,"Condition, age band, sex, vitals; no name",P0,Planned,,feat/s3-recommendation
+S3.2,Candidate filter,"Stabilise-first, capability gate, 60-min",P0,Planned,,feat/s3-recommendation
+S3.3,Route + traffic range,"GraphHopper × sampled TomTom",P0,Planned,,feat/s3-recommendation
+S3.4,Flood avoidance,"Spots ≥25 mm/h blocked in custom model",P0,Planned,,feat/s3-recommendation
+S3.5,Tiered ranking + top-3,"Lexicographic tiers, reasons, override",P0,Planned,,feat/s3-recommendation
+S4.1,WebSocket hub + state machine,"Heads-up/hold/ack/decline/timeout",P0,Planned,,feat/s4-handshake
+S4.2,Hospital screen,"Card, 90 s countdown, accept/decline+reason",P0,Planned,,feat/s4-handshake
+S4.3,Timeout + standby,"Silence = decline; standby; event log",P0,Planned,,feat/s4-handshake
+S4.4,Team-ready + heartbeat,"Checklist at ETA ≤10; 60 s ETA update",P1,Planned,,feat/s4-handshake
+S5.1,Driver layout,"Big map, one line, status chip",P0,Planned,,feat/s5-driver
+S5.2,Geolocation + turns,"Live device position; unknown if denied",P0,Planned,,feat/s5-driver
+S5.3,Voice prompts,"Web Speech en/hi/mr, text fallback",P1,Planned,,feat/s5-driver
+S5.4,Tunnel warning,"DEAD_ZONE before tunnels",P0,Planned,,feat/s5-driver
+S5.5,Offline PWA,"Cache + outbox sync, airplane test",P0,Planned,,feat/s5-driver
+S5.6,3-tap update + voice note,"On-device note",P1,Planned,,feat/s5-driver
+S6.1,Backup switch,"Re-route to standby on all screens",P0,Planned,,feat/s6-backup
+S7.1,Family page,"Hospital, ETA, status, what to do; no diagnosis; no payment text",P0,Planned,,feat/s7-family
+S7.2,Family language,"Phone language + remembered",P1,Planned,,feat/s7-family
+S8.1,send_sms + sms_log,"Logged on destination/change/arrival",P1,Planned,,feat/s8-message-log
+S8.2,Message log screen,"Filters + bubble preview",P1,Planned,,feat/s8-message-log
+S9.1,Trust metrics,"Matched ÷ all claims; 2+ hospitals counter",P1,Planned,,feat/s9-trust
+S9.2,Trust dashboard UI,"Live updates",P1,Planned,,feat/s9-trust
+S10.1,Viewport tests,"Playwright at 4 sizes",P1,Planned,,feat/s10-polish
+S10.2,Accessibility,"AA, labels, 48 px",P1,Planned,,feat/s10-polish
+S10.3,Translation review,"Native hi/mr sign-off",P1,Planned,,feat/s10-polish
+S10.4,README + screenshots,"3-command run, 2× shots",P1,Planned,,feat/s10-polish

@@ -3,26 +3,28 @@
 _Last updated: 2026-12-12_
 
 ## Completed
-- **F00 Workflow setup:** git repo, `CLAUDE.md`, `features.csv`, `PROJECT_PROGRESS.md`, `.gitignore`.
-- Tooling: Context7, Playwright MCP, Chrome DevTools MCP, shadcn MCP, Java (Temurin 21), pyosmium.
-- Full read of PS-01 and all research docs; requirement checklist done (in chat, 2026-12-12).
+- **F00 Workflow setup:** git repo, `CLAUDE.md`, `features.csv`, `PROJECT_PROGRESS.md`, `.gitignore` (on `main`).
+- Tooling: Context7, Playwright MCP, Chrome DevTools MCP, shadcn MCP, frontend-design skill, Java (Temurin 21), pyosmium.
+- TomTom key: `backend/.env` copied into MVP (git-ignored); key removed from `plan.md`, now present only in `.env` files.
+- Research for ranking, flood threshold, flood spots, payment scope → `BUILD_SECTIONS.md` §1.
 
 ## Current tasks
-- Waiting for the user's answers to the open questions below before starting F01.
+- **F00b `BUILD_SECTIONS.md`:** waiting for user approval (PR on `docs/build-sections`).
+
+## Decisions taken (see BUILD_SECTIONS.md §1)
+- Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
+- Flood avoidance at ≥ 25 mm/h (Mumbai drain design capacity); "severe" at ≥ 50 mm/h (BMC upgrade standard). No tide feed (stated).
+- Flood spots: named spots repeatedly recorded by BMC and the news, each with a source.
+- Payment / no-deposit removed (not in the PS).
+- Ambulance position comes from driver-device geolocation, else "unknown". SQLite without SpatiaLite.
 
 ## Pending features
-F01 Data pipeline + GraphHopper → F02 Dispatcher map → F03 Top-3 recommendation → F04 Hospital handshake → F05 Driver dashboard → F06 Backup switch → F07 Family dashboard → F08 Message log → F09 Trust dashboard → F10 Polish. Cross-cutting: F11 Data-sources panel, F12 i18n. See `features.csv`.
+S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Handshake → S5 Driver → S6 Backup → S7 Family → S8 Message log → S9 Trust → S10 Polish. See `features.csv`.
 
-## Known blockers / open questions
-1. Confirm all code goes in `MVP/` (not `PS01_GoldenHour_Ambulance/prototype/`); copy `backend/.env` here.
-2. TomTom key is in plain text in `plan.md` §11.1: remove it?
-3. Ranking without invented numbers: tiered (confirmed > unconfirmed > declined), then slow-end drive time?
-4. Flood rain threshold source (proposed: IMD "heavy rain").
-5. Traffic range method: sample route points, high end = time × worst freeFlow/current ratio?
-6. BMC flood-spot list: user-provided or researched?
-7. Curated hospital capabilities: Claude to research URLs?
-8. "No deposit" wording: general legal statement only?
+## Known blockers
+- None technical. A native Hindi/Marathi reviewer is needed for S10.3.
+- Open-Meteo has no tide data, so the flood threshold ignores tide.
 
 ## Next steps
-1. Get answers to the questions above.
-2. Branch `feat/f01-data-pipeline`; start plan.md §10 step 1.
+1. User reviews and approves the `BUILD_SECTIONS.md` PR.
+2. Start S0.1 on `feat/s0-foundation`.
