@@ -39,6 +39,15 @@
       "real": "Real data",
       "live": "Live input",
       "computed": "Computed from real data"
+    },
+    "usedFor": {
+      "basemap": "Base map: roads, places and labels"
     }
+  },
+  "dispatcher": {
+    "title": "Dispatcher desk"
+  },
+  "map": {
+    "label": "Map of Mumbai"
   }
 }

@@ -95,8 +95,9 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 - Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User reviews the S1 PR (do not merge without approval).
-2. S2.1 base map (OpenFreeMap tiles) per BUILD_SECTIONS.md.
+1. S1 merged (PR #4). S2 on `feat/s2-dispatcher-map`.
+2. S2.1 done: MapLibre 6.22 + OpenFreeMap positron base map on /dispatcher (Mumbai bounds, checked at 4 viewports). Gaps: maplibre chunk >500 kB (lazy-load later); 2 harmless console warnings from the positron style itself.
+3. Next: S2.2 hospitals layer.
 
 ## How to run (so far)
 ```
