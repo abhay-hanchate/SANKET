@@ -16,9 +16,10 @@ _Last updated: 2026-12-12_
 - **S1.1 OSM extract:** `scripts/fetch_osm.py` downloads Geofabrik India western-zone (224 MB, Last-Modified 12 Dec 2026) and crops to the MMR box with pyosmium → `routing/mmr.osm.pbf` (22.2 MB, git-ignored). Keeps only turn-restriction and hospital relations. `scripts/verify_osm_extract.py`: 0 missing way-node refs; WEH/EEH/LBS/JVLR/Sion-Panvel + Sion/Nair/Rajawadi/Jogeshwari/MGM Navi Mumbai found; road network within box ± 0.5°. Provenance + checksum in `data/sources/osm_extract.json`.
 - **S1.2 GraphHopper:** 11.1 jar, `routing/config.yml` (car + OSM turn restrictions, hybrid/LM mode so per-request flood-area custom models work). Graph builds in ~20 s. `scripts/route_smoke_test.py`: KEM → Sion 4.85 km, 4.5 min free-flow; blocking an area on the route makes it reroute around it. See `routing/README.md`.
 - **S1.3 Living Atlas hospitals:** `scripts/fetch_living_atlas.py` pages the Esri India Hospital Directory (no key) → `data/sources/living_atlas_hospitals.geojson`: 456 facilities in the box, all fetched, no duplicates; 48 hospital-class (KEM, Sion, Nair, JJ, Rajawadi, Cooper not listed); the rest are health posts/PHCs/sub-centres. Public facilities only.
+- **S1.4 Merged hospital list:** `scripts/build_hospitals.py` → `data/derived/hospitals.geojson`: 1,581 hospitals, each with every source record + URL. OSM: amenity/healthcare=hospital or named building=hospital (35 unnamed skipped). Living Atlas: 48 hospital-class rows (health posts etc. left out, counted). Merge (`scripts/hospital_merge.py`, 7 tests): same name within 150 m or inside the matching OSM outline. 850 near-but-different-name pairs listed for review, not merged.
 
 ## Current tasks
-- S1.3 done on `feat/s1-data`; waiting for user OK before **S1.4 OSM hospitals + merge/dedupe**.
+- S1.4 done on `feat/s1-data`; waiting for user OK before **S1.5 curated capabilities + same-as links**.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -33,6 +34,7 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 ## Known blockers
 - None technical. A native Hindi/Marathi reviewer is needed for S10.3 (all hi/mr strings so far are Claude's drafts).
 - Open-Meteo has no tide data, so the flood threshold ignores tide.
+- Big hospital campuses stay split in S1.4 (directory points are 185 m–1 km from the OSM building: KEM, JJ, Nair, Sion); no radius was invented to force them together; fixed by a reviewed same-as list in S1.5.
 - Living Atlas lists public facilities only and states no licence (shown as "unknown" in the ⓘ panel); private hospitals come from OSM.
 - GraphHopper free-flow times are optimistic for Mumbai (KEM → Sion 4.5 min); live TomTom factor applied in S3.
 - KEM Hospital is tagged `building=hospital`, not `amenity=hospital`, in OSM: must be added via the curated list (S1.5) with a source.
@@ -40,8 +42,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 - Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User checks S1.3.
-2. S1.4 OSM hospitals (amenity=hospital + named building=hospital) merged with Living Atlas hospital-class rows; dedupe same name within 150 m.
+1. User checks S1.4.
+2. S1.5 curated capabilities for ~25 key hospitals (URL per value) + reviewed same-as links for split campuses.
 
 ## How to run (so far)
 ```
@@ -63,4 +65,6 @@ backend\.venv\Scripts\python scripts\verify_osm_extract.py # checks
 cd routing && java -Xmx3g -jar graphhopper-web-11.1.jar server config.yml   # wait for 'Started Server'
 backend\.venv\Scripts\python scripts\route_smoke_test.py   # from MVP, in another terminal
 backend\.venv\Scripts\python scripts\fetch_living_atlas.py   # hospital directory -> data/sources/
+backend\.venv\Scripts\python scripts\build_hospitals.py      # merged list -> data/derived/hospitals.geojson
+backend\.venv\Scripts\python -m pytest scripts\tests          # merge-rule tests
 ```
