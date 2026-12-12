@@ -53,9 +53,11 @@ _Last updated: 2026-12-12_
   - Key hidden: SecretStr from `backend/.env`; the httpx/httpcore loggers are raised to WARNING because httpx logs every request URL (with the key) at INFO — a test proves the leak exists without this guard; error text is redacted; `repr()` hides it.
   - Live check (12 Dec, 13:49 UTC): Hindmata 24/24 km/h, Andheri station 14/22 km/h, near Kala Nagar 27/42 km/h; repeat call from cache; key absent from responses and from the debug-level server log.
   - Tests: 39 backend tests pass (8 new in `test_traffic.py`).
+- **S1.11 TITCO facts:** `scripts/build_titco_facts.py` → `data/derived/titco_facts.json`: 5 facts for the screens, each number read by JSON path from `data/sources/titco/out_titco.json` (copied with `titco_analysis.py` from `../PS01_GoldenHour_Ambulance/sim/`; sha256 stored). Citation: TITCO collaborators, Zenodo doi:10.5281/zenodo.7832819, CC BY 4.0. The mortality fact carries its caveat: adjusted transfer OR 1.068 (95% CI 0.936-1.22), not significant.
+  - Tests: 39 script tests pass (4 new).
 
 ## Current tasks
-- S1.10 done on `feat/s1-data` (pushed); waiting for user OK before **S1.11 titco_facts.json** (last S1 step; then PR to main).
+- S1 complete on `feat/s1-data` (pushed); PR to `main` opened for review — do not merge without the user's approval. Next: **S2 Dispatcher map** after the user's OK.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -93,9 +95,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 - Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User checks S1.10.
-2. S1.11 `titco_facts.json` from `sim/out_titco.json` (facts file with citation).
-3. Then: push, open the S1 PR to `main` with real test output (do not merge).
+1. User reviews the S1 PR (do not merge without approval).
+2. S2.1 base map (OpenFreeMap tiles) per BUILD_SECTIONS.md.
 
 ## How to run (so far)
 ```
@@ -124,5 +125,6 @@ backend\.venv\Scripts\python scripts\build_deadzones.py      # OSM road tunnels 
 cd backend && .venv\Scripts\python db.py && cd ..          # SQLite: load hospitals + capabilities, check counts -> backend/sanket.sqlite
 # live rain: run the API (cd backend; .venv\Scripts\python -m uvicorn app:app --reload), then open http://localhost:8000/api/flood-spots/rain
 # live traffic: http://localhost:8000/api/traffic/flow?lat=19.119&lon=72.847   (needs TOMTOM_API_KEY in backend/.env)
+backend\.venv\Scripts\python scripts\build_titco_facts.py    # TITCO facts with citation -> data/derived/titco_facts.json
 backend\.venv\Scripts\python -m pytest scripts\tests          # merge-rule tests
 ```

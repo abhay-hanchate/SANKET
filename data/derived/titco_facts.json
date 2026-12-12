@@ -1,0 +1,109 @@
+{
+ "provenance": {
+  "id": "titco_facts",
+  "kind": "computed",
+  "built_at": "2026-12-12T13:51:48+00:00",
+  "input": {
+   "file": "data/sources/titco/out_titco.json",
+   "sha256": "256ae633047acb6ecf0b056f60e1cce5aa1dc82a06f1562fc6ca214d3a0779fb",
+   "n_total": 16000
+  },
+  "citation": {
+   "dataset": "Towards Improved Trauma Care Outcomes (TITCO) collaborators (2020). The original anonymized TITCO cohort (v1.0.0). Zenodo.",
+   "doi": "https://doi.org/10.5281/zenodo.7832819",
+   "data_url": "https://github.com/titco/titco-I",
+   "licence": "CC BY 4.0",
+   "cohort": "16,000 trauma patients, 4 public university hospitals (JPNATC Delhi, KEM Mumbai, LTMGH Sion Mumbai, SSKM Kolkata), 2013-2015",
+   "analysis": "SANKET team, data/sources/titco/titco_analysis.py (computed, not peer-reviewed)"
+  }
+ },
+ "facts": [
+  {
+   "id": "transferred_share",
+   "text_en": "71.0% of trauma patients reached these hospitals only after being sent on from another hospital.",
+   "scope": "Patients with transfer status recorded, 4 hospitals, 2013-2015.",
+   "values": {
+    "pct": {
+     "path": "pct_transferred",
+     "value": 71.0
+    }
+   }
+  },
+  {
+   "id": "delay_transferred_vs_direct",
+   "text_en": "Median injury-to-arrival time: 14.0 h if transferred, 1.5 h if brought directly.",
+   "scope": "Patients with valid injury and arrival times.",
+   "values": {
+    "tr": {
+     "path": "inj_to_arr_h_by_transfer.Yes.median",
+     "value": 14.0
+    },
+    "dir": {
+     "path": "inj_to_arr_h_by_transfer.No.median",
+     "value": 1.5
+    },
+    "n_tr": {
+     "path": "inj_to_arr_h_by_transfer.Yes.n",
+     "value": 10623
+    },
+    "n_dir": {
+     "path": "inj_to_arr_h_by_transfer.No.n",
+     "value": 4285
+    }
+   }
+  },
+  {
+   "id": "golden_hour_share",
+   "text_en": "Arrived within 1 hour of injury: 1.3% of transferred patients vs 39.5% of direct ones.",
+   "scope": "Patients with valid injury and arrival times.",
+   "values": {
+    "tr": {
+     "path": "pct_arrive_within_1h.Yes",
+     "value": 1.3
+    },
+    "dir": {
+     "path": "pct_arrive_within_1h.No",
+     "value": 39.5
+    }
+   }
+  },
+  {
+   "id": "ambulance_share_transferred",
+   "text_en": "86.8% of transferred patients came by ambulance.",
+   "scope": "Transferred patients with a recorded mode of transport.",
+   "values": {
+    "pct": {
+     "path": "mot_by_transfer_pct.Yes.Ambulance",
+     "value": 86.8
+    }
+   }
+  },
+  {
+   "id": "mortality_transferred_vs_direct",
+   "text_en": "Deaths: 24.1% of transferred vs 19.6% of direct patients (unadjusted).",
+   "scope": "Unadjusted. After adjusting for age, sex, ISS, BP, GCS, heart rate and mechanism, the transfer odds ratio is 1.068 (95% CI 0.936-1.22): not significant. Do not claim transfer causes deaths.",
+   "values": {
+    "tr": {
+     "path": "mortality_by_transfer_pct.Yes.mortality",
+     "value": 24.1
+    },
+    "dir": {
+     "path": "mortality_by_transfer_pct.No.mortality",
+     "value": 19.6
+    },
+    "or": {
+     "path": "logit_transfer_adjusted.terms.tran01.OR",
+     "value": 1.068
+    },
+    "ci_lo": {
+     "path": "logit_transfer_adjusted.terms.tran01.CI95.0",
+     "value": 0.936
+    },
+    "ci_hi": {
+     "path": "logit_transfer_adjusted.terms.tran01.CI95.1",
+     "value": 1.22
+    }
+   }
+  }
+ ]
+}
