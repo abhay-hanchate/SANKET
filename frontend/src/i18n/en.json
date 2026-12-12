@@ -399,6 +399,21 @@
       "denied": "Your location: unknown (permission denied)",
       "unavailable": "Your location: unknown (no signal)",
       "unsupported": "Your location: unknown (not supported on this device)"
+    },
+    "voice": {
+      "on": "Voice on",
+      "off": "Voice off",
+      "unsupported": "Voice is not available in this browser: follow the text.",
+      "loading": "Looking for a voice on this device…",
+      "no_voice": "No {{lang}} voice on this device: follow the text, or switch language."
+    },
+    "say": {
+      "m": "{{n}} metres",
+      "km": "{{n}} kilometres",
+      "ahead": "In {{d}}, {{turn}}",
+      "now": "Now, {{turn}}",
+      "goTo": "Go to {{name}}",
+      "on": "Voice prompts on"
     }
   }
 }

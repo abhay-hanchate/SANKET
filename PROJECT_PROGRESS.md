@@ -116,7 +116,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 17. S4 PR #7 open (awaiting approval). S5 started on feat/s5-driver, branched from feat/s4-handshake. S5.1 done: driver layout + /drive endpoint. Root cause of the vitest start failure: a Vite dev-server lock in node_modules/.vite; vitest now uses node_modules/.vite-vitest. A second dev server needs --bypass-lock (Vite 8 allows one per project).
 18. S4 merged (PR #7). S5.2 done: live device geolocation on /driver ("unknown" when denied / no signal / unsupported), route progress (km left, next turn with distance), off-route re-ask, turn sentences in en/hi/mr built from GraphHopper sign + OSM street name (GraphHopper 11.1 has no hi/mr). ETA heartbeat now uses the latest driver position (≤180 s, basis ambulance_position), else pickup; hospital screen shows the basis.
     Gaps: each /drive call re-routes with TomTom (3 calls, 2-min cache), about once a minute per moving ambulance; first answer takes ~6 s cold; on phones the top nav pushes the map below the fold.
-19. Next: S5.3 voice prompts (Web Speech, en/hi/mr, text fallback).
+19. S5.3 done: voice prompts (Web Speech) behind a Voice on/off button: destination, each turn ahead and at ≤100 m, in the chosen language; if the device has no voice for that language nothing is spoken and the screen says so. This PC has only en-US voices, so Hindi/Marathi speech is untested on a real voice (needs a phone with hi-IN / mr-IN voices).
+20. Next: S5.4 tunnel-ahead warning (GET /api/tunnels).
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.

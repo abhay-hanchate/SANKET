@@ -3,7 +3,7 @@ import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { LngLatBounds, type GeoJSONSource, type Map as MlMap } from 'maplibre-gl'
-import { CircleCheck, CornerUpRight, Hourglass, HelpCircle, LocateFixed, LocateOff, Navigation, Wifi, WifiOff } from 'lucide-react'
+import { CircleCheck, CornerUpRight, Hourglass, HelpCircle, LocateFixed, LocateOff, Navigation, Volume2, VolumeX, Wifi, WifiOff } from 'lucide-react'
 import { MumbaiMap } from '@/components/MumbaiMap'
 import { Button } from '@/components/ui/button'
 import { BASEMAP_SOURCES } from '@/lib/basemap'
@@ -11,6 +11,7 @@ import { useScreenSources } from '@/lib/data-sources-context'
 import { DEST_SOURCE, ME_SOURCE, ROUTE_SOURCE, fetchDrive, type Chip, type DriveView } from '@/lib/drive'
 import { useGeolocation, type Fix, type GeoStatus } from '@/lib/geo'
 import { offRoute, progress, signKey, type Instruction } from '@/lib/progress'
+import { announcement, useVoice, type Said } from '@/lib/voice'
 import { useLive } from '@/lib/handshake'
 import type { ScreenSource } from '@/lib/provenance'
 
@@ -86,8 +87,14 @@ function TokenEntry({ onSet }: { onSet: (t: string) => void }) {
   )
 }
 
-export default function Driver() {
+/** Distances for speech: words, not unit symbols ("380 metres", not "380 m"). */
+function useSpokenDistance() {
   const { t } = useTranslation()
+  return (m: number) => m < 1000 ? t('driver.say.m', { n: Math.round(m / 10) * 10 }) : t('driver.say.km', { n: Math.round(m / 100) / 10 })
+}
+
+export default function Driver() {
+  const { t, i18n } = useTranslation()
   useScreenSources(SOURCES)
   const [params, setParams] = useSearchParams()
   const token = params.get('case') ?? localStorage.getItem(STORE)
@@ -122,6 +129,28 @@ export default function Driver() {
   }, [geo, hadDeviceView, isOff, load])
   useEffect(() => { if (mapRef.current) drawMe(mapRef.current, fixRef.current) }, [geo])
   const dist = useDistance()
+  const sayDist = useSpokenDistance()
+  const voice = useVoice(i18n.language)
+  const said = useRef<Said>({ turn: null, near: false })
+  const saidDest = useRef<string | null>(null)
+  const { enabled: voiceOn, status: voiceStatus, speak } = voice
+  // destination first: it resets the turn memory, and is said before the first turn
+  useEffect(() => {
+    const d = view?.destination?.name ?? null
+    if (!d || d === saidDest.current) return
+    saidDest.current = d
+    said.current = { turn: null, near: false }  // new destination: new turns
+    if (voiceOn) speak(t('driver.say.goTo', { name: d }))
+  }, [view, voiceOn, speak, t])
+  useEffect(() => {
+    const a = announcement(said.current, prog)
+    if (!a || !prog?.next) return
+    said.current = a.said
+    if (!voiceOn) return
+    const turn = turnText(t, prog.next)
+    if (a.kind === 'now') speak(t('driver.say.now', { turn }), true)
+    else speak(t('driver.say.ahead', { d: sayDist(prog.toNextM ?? 0), turn }))
+  }, [prog, voiceOn, speak, t, sayDist])
   const live = useLive(token ? `/ws/case/${encodeURIComponent(token)}` : null, load)
 
   if (!token) return <TokenEntry onSet={(tk) => { localStorage.setItem(STORE, tk); setParams({ case: tk }) }} />
@@ -144,6 +173,14 @@ export default function Driver() {
             <ChipIcon aria-hidden className="size-6" />{t(`driver.chip.${chip}`)}
           </span>
           <span className="font-mono text-base">{token}</span>
+          <button type="button" aria-pressed={voiceOn} onClick={() => {
+              const on = !voiceOn
+              if (on) { said.current = { turn: null, near: false }; saidDest.current = null; speak(t('driver.say.on')) }  // say the destination and current turn again
+              voice.setEnabled(on)
+            }}
+            className={`inline-flex min-h-12 items-center gap-2 rounded-md border-2 px-4 text-lg font-semibold ${voiceOn ? 'border-white bg-white text-black' : 'border-slate-400 text-white'}`}>
+            {voiceOn ? <Volume2 aria-hidden className="size-6" /> : <VolumeX aria-hidden className="size-6" />}{voiceOn ? t('driver.voice.on') : t('driver.voice.off')}
+          </button>
           <span className={`ms-auto flex items-center gap-1 text-base ${live ? 'text-green-300' : 'text-amber-300'}`}>
             {live ? <Wifi aria-hidden className="size-5" /> : <WifiOff aria-hidden className="size-5" />}{live ? t('hospitalScreen.live') : t('hospitalScreen.offline')}
           </span>
@@ -153,6 +190,7 @@ export default function Driver() {
           {geo.status === 'live' ? (geo.fix?.accuracy != null ? t('driver.loc.live', { m: Math.round(geo.fix.accuracy) }) : t('driver.loc.liveNoAcc')) : t(`driver.loc.${geo.status}`)}
           {prog ? <span className="ms-auto font-semibold text-white">{t('driver.left', { d: dist(prog.remainingM) })}</span> : null}
         </p>
+        {voiceOn && voiceStatus !== 'ready' ? <p role="status" className="text-base text-amber-300">{t(`driver.voice.${voiceStatus}`, { lang: t(`language.${i18n.language as 'en'}`) })}</p> : null}
         {view?.origin?.basis === 'pickup' ? <p className="text-sm text-slate-300">{t('driver.fromPickup')}</p> : null}
         {err ? <p role="alert" className="text-base text-amber-300">{t('driver.loadError')}</p> : null}
       </div>

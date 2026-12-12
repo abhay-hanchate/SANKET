@@ -1,7 +1,9 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { DataSourcesProvider } from '@/components/DataSources'
+import i18n from '@/i18n'
 import Driver from '@/screens/Driver'
 
 vi.mock('@/components/MumbaiMap', () => ({ MumbaiMap: () => <div data-testid="map" /> }))
@@ -17,6 +19,12 @@ const VIEW = { case_token: 'C-GVX5EW', condition: 'stroke',
   origin: { lat: 19.009618, lon: 72.842035, basis: 'pickup' },
   route: { range_min: [3, 4], free_flow_min: 3.7, distance_km: 3.71, error: null, coordinates: [[72.842, 19.0096], [72.838, 19.033]] },
   hold: { state: 'accepted', chip: 'confirmed', deadline: null } }
+// Device-position view: a shortened part of the live Hindmata -> Hinduja route (2026-12-13).
+const DEV = { ...VIEW, origin: { lat: 19.0101, lon: 72.842, basis: 'device' },
+  route: { ...VIEW.route, coordinates: [[72.842, 19.0096], [72.842, 19.0106], [72.842, 19.0116], [72.843, 19.0116]],
+    instructions: [{ sign: 0, street_name: 'Vincent Road', distance_m: 222, interval: [0, 2], exit_number: null },
+      { sign: 2, street_name: 'Lady Jamshedji Road', distance_m: 105, interval: [2, 3], exit_number: null },
+      { sign: 4, street_name: null, distance_m: 0, interval: [3, 3], exit_number: null }] } }
 const ok = (b: unknown) => Promise.resolve(new Response(JSON.stringify(b), { status: 200 }))
 const renderAt = (url: string) => render(<MemoryRouter initialEntries={[url]}><DataSourcesProvider><Driver /></DataSourcesProvider></MemoryRouter>)
 
@@ -39,17 +47,29 @@ describe('Driver screen', () => {
 
   it('sends the live position to /drive and shows the next turn', async () => {
     geolocation((ok) => ok({ coords: { latitude: 19.0101, longitude: 72.842, accuracy: 12 }, timestamp: 0 } as GeolocationPosition))
-    const dev = { ...VIEW, origin: { lat: 19.0101, lon: 72.842, basis: 'device' },
-      route: { ...VIEW.route, coordinates: [[72.842, 19.0096], [72.842, 19.0106], [72.842, 19.0116], [72.843, 19.0116]],
-        instructions: [{ sign: 0, street_name: 'Vincent Road', distance_m: 222, interval: [0, 2], exit_number: null },
-          { sign: 2, street_name: 'Lady Jamshedji Road', distance_m: 105, interval: [2, 3], exit_number: null },
-          { sign: 4, street_name: null, distance_m: 0, interval: [3, 3], exit_number: null }] } }
-    const f = vi.fn(() => ok(dev)); vi.stubGlobal('fetch', f)
+    const f = vi.fn(() => ok(DEV)); vi.stubGlobal('fetch', f)
     renderAt('/driver?case=C-GVX5EW')
     expect(await screen.findByText('Turn right onto Lady Jamshedji Road')).toBeInTheDocument()
     expect(screen.getByText('In 170 m:')).toBeInTheDocument()
     expect(screen.getByText('Your location: live (±12 m)')).toBeInTheDocument()
     expect(f).toHaveBeenCalledWith('/api/cases/C-GVX5EW/drive?lat=19.0101&lon=72.842&acc=12', expect.anything())
+  })
+
+  it('speaks the next turn in words when voice is switched on, and says when the language has no voice', async () => {
+    geolocation((ok) => ok({ coords: { latitude: 19.0101, longitude: 72.842, accuracy: 12 }, timestamp: 0 } as GeolocationPosition))
+    const spoken: { text: string; lang: string }[] = []
+    vi.stubGlobal('SpeechSynthesisUtterance', class { text: string; voice: unknown; lang = ''; constructor(t: string) { this.text = t } })
+    vi.stubGlobal('speechSynthesis', { getVoices: () => [{ lang: 'en-IN', name: 'Heera' }], addEventListener: () => {}, removeEventListener: () => {},
+      cancel: () => {}, speak: (u: { text: string; lang: string }) => spoken.push({ text: u.text, lang: u.lang }) })
+    vi.stubGlobal('fetch', vi.fn(() => ok(DEV)))
+    renderAt('/driver?case=C-GVX5EW')
+    await userEvent.click(await screen.findByRole('button', { name: 'Voice off' }))
+    await waitFor(() => expect(spoken.map((s) => s.text)).toContain('In 170 metres, Turn right onto Lady Jamshedji Road'))
+    expect(spoken.map((s) => s.text).slice(0, 3)).toEqual(['Voice prompts on', 'Go to P D Hinduja Hospital & Medical Research Centre (Mahim)', 'In 170 metres, Turn right onto Lady Jamshedji Road'])
+    expect(spoken[0].lang).toBe('en-IN')
+    await i18n.changeLanguage('mr')
+    expect(await screen.findByText('या उपकरणावर मराठी आवाज नाही: लिहिलेल्या सूचना पाहा, किंवा भाषा बदला.')).toBeInTheDocument()
+    await i18n.changeLanguage('en')
   })
 
   it('asks for the case token when none is set', () => {
