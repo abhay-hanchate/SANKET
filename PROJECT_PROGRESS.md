@@ -14,7 +14,7 @@ _Last updated: 2026-12-12_
 - **S0.4 Data-sources panel:** `Provenance` format (`id, name, kind, url, fetched_at, licence`) in `backend/models.py` + `frontend/src/lib/provenance.ts`; kind is only `real` / `live` / `computed`, so mock/random sources can't exist. ⓘ button in the shell on every screen; screens register their sources with `useScreenSources()`; panel shows each source's kind (colour + icon + word), what it is used for, fetch time (or "unknown"), licence and verify link. Empty screens say so. Tests: pytest 8/8, Vitest 3/3, Playwright 32/32.
 
 ## Current tasks
-- **S0 Foundation complete**: PR for `feat/s0-foundation` → `main` awaiting user review. Next: S1 Data and routing.
+- **S0 Foundation complete**: PR #3 (`feat/s0-foundation` → `main`) awaiting user review. Next: S1 Data and routing.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
