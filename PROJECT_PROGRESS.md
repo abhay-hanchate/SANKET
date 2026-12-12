@@ -47,9 +47,15 @@ _Last updated: 2026-12-12_
   - If Open-Meteo fails: last good values marked `stale`, or every value null / "unknown". Never a made-up number.
   - Live check (12 Dec, 13:46 UTC): all 10 spots 0.0 mm/h (dry season); second call served from cache (age 4 s).
   - Tests: 31 backend tests pass (14 new in `test_weather.py`, incl. endpoint test with an injected fetch).
+- **S1.10 TomTom flow service:** `backend/traffic.py` + `GET /api/traffic/flow?lat=..&lon=..`.
+  - TomTom flowSegmentData (absolute, zoom 10, km/h) for the segment nearest the point: frc, current / free-flow speed, travel times, confidence, road closure, segment geometry, plus computed `speed_ratio` (for scaling GraphHopper times in S3).
+  - 2-minute cache per point (rounded to ~1 m, at most 2,000 points). On failure: last values marked stale, else segment null.
+  - Key hidden: SecretStr from `backend/.env`; the httpx/httpcore loggers are raised to WARNING because httpx logs every request URL (with the key) at INFO — a test proves the leak exists without this guard; error text is redacted; `repr()` hides it.
+  - Live check (12 Dec, 13:49 UTC): Hindmata 24/24 km/h, Andheri station 14/22 km/h, near Kala Nagar 27/42 km/h; repeat call from cache; key absent from responses and from the debug-level server log.
+  - Tests: 39 backend tests pass (8 new in `test_traffic.py`).
 
 ## Current tasks
-- S1.9 done on `feat/s1-data` (pushed); waiting for user OK before **S1.10 TomTom flow service**.
+- S1.10 done on `feat/s1-data` (pushed); waiting for user OK before **S1.11 titco_facts.json** (last S1 step; then PR to main).
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -87,8 +93,9 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 - Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User checks S1.9.
-2. S1.10 TomTom flow service: live currentSpeed / freeFlowSpeed, 2-min cache, key hidden.
+1. User checks S1.10.
+2. S1.11 `titco_facts.json` from `sim/out_titco.json` (facts file with citation).
+3. Then: push, open the S1 PR to `main` with real test output (do not merge).
 
 ## How to run (so far)
 ```
@@ -116,5 +123,6 @@ backend\.venv\Scripts\python scripts\build_flood_spots.py    # flood spots, coor
 backend\.venv\Scripts\python scripts\build_deadzones.py      # OSM road tunnels + dated signal reports -> data/derived/deadzones.geojson
 cd backend && .venv\Scripts\python db.py && cd ..          # SQLite: load hospitals + capabilities, check counts -> backend/sanket.sqlite
 # live rain: run the API (cd backend; .venv\Scripts\python -m uvicorn app:app --reload), then open http://localhost:8000/api/flood-spots/rain
+# live traffic: http://localhost:8000/api/traffic/flow?lat=19.119&lon=72.847   (needs TOMTOM_API_KEY in backend/.env)
 backend\.venv\Scripts\python -m pytest scripts\tests          # merge-rule tests
 ```
