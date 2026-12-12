@@ -1,0 +1,14 @@
+{
+  "app": { "name": "SANKET", "screensHeading": "SANKET screens" },
+  "nav": { "label": "Screens" },
+  "screens": {
+    "dispatcher": "Dispatcher",
+    "hospital": "Hospital",
+    "driver": "Driver",
+    "family": "Family",
+    "trust": "Trust",
+    "messages": "Message log"
+  },
+  "placeholder": { "builtIn": "Built in section {{section}}" },
+  "language": { "label": "Language", "en": "English", "hi": "हिंदी", "mr": "मराठी" }
+}

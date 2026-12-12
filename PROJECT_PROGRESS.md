@@ -10,9 +10,10 @@ _Last updated: 2026-12-12_
 - Research source register `research/` (PR #2, merged).
 - **S0.1 Backend skeleton:** FastAPI `/health`, `.env` via pydantic-settings (SecretStr), CORS for Vite, `requirements*.txt`, 3 pytest tests passing; live check ok; key never in logs or responses.
 - **S0.2 Frontend skeleton:** Vite 8 + React 19 + TS 7, Tailwind 4, shadcn (radix-nova), React Router 8; launcher + 6 empty screens (`/dispatcher`, `/hospital`, `/driver`, `/family[/:token]`, `/trust`, `/messages`). Build passes; Playwright checked 8 routes × 4 viewports (links ≥ 48 px, no sideways scroll, 0 errors).
+- **S0.3 i18n:** i18next with bundled `src/i18n/{en,hi,mr}.json`; opens in the saved choice, else the phone's language (hi-IN → हिंदी, mr-IN → मराठी, others → English); toggle on every screen (labelled in its own script, 48 px); `<html lang>` kept in sync; Noto Sans Devanagari added; `npm run check:i18n` enforces identical keys. Browser-tested on all routes.
 
 ## Current tasks
-- S0.2 done; waiting for user OK before **S0.3 i18n en/hi/mr** (branch `feat/s0-foundation`).
+- S0.3 done; waiting for user OK before **S0.4 Data-sources panel** (branch `feat/s0-foundation`), then the S0 PR.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -25,13 +26,13 @@ _Last updated: 2026-12-12_
 S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Handshake → S5 Driver → S6 Backup → S7 Family → S8 Message log → S9 Trust → S10 Polish. See `features.csv`.
 
 ## Known blockers
-- None technical. A native Hindi/Marathi reviewer is needed for S10.3.
+- None technical. A native Hindi/Marathi reviewer is needed for S10.3 (all hi/mr strings so far are Claude's drafts).
 - Open-Meteo has no tide data, so the flood threshold ignores tide.
 - Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User checks S0.2 (see run steps below).
-2. S0.3 i18n (also add a Devanagari font: the Geist font has no Hindi/Marathi glyphs) → S0.4 Data-sources panel → PR for S0.
+1. User checks S0.3 (see run steps below).
+2. S0.4 Data-sources panel → push branch + PR for S0.
 
 ## How to run (so far)
 ```

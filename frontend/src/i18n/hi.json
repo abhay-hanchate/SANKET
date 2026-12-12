@@ -1,0 +1,14 @@
+{
+  "app": { "name": "संकेत", "screensHeading": "संकेत स्क्रीन" },
+  "nav": { "label": "स्क्रीन" },
+  "screens": {
+    "dispatcher": "डिस्पैचर",
+    "hospital": "अस्पताल",
+    "driver": "ड्राइवर",
+    "family": "परिवार",
+    "trust": "विश्वसनीयता",
+    "messages": "संदेश लॉग"
+  },
+  "placeholder": { "builtIn": "खंड {{section}} में बनेगा" },
+  "language": { "label": "भाषा", "en": "English", "hi": "हिंदी", "mr": "मराठी" }
+}
