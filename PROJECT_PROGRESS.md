@@ -12,9 +12,52 @@ _Last updated: 2026-12-12_
 - **S0.2 Frontend skeleton:** Vite 8 + React 19 + TS 7, Tailwind 4, shadcn (radix-nova), React Router 8; launcher + 6 empty screens (`/dispatcher`, `/hospital`, `/driver`, `/family[/:token]`, `/trust`, `/messages`). Build passes; Playwright checked 8 routes × 4 viewports (links ≥ 48 px, no sideways scroll, 0 errors).
 - **S0.3 i18n:** i18next with bundled `src/i18n/{en,hi,mr}.json`; opens in the saved choice, else the phone's language (hi-IN → हिंदी, mr-IN → मराठी, others → English); toggle on every screen (labelled in its own script, 48 px); `<html lang>` kept in sync; Noto Sans Devanagari added; `npm run check:i18n` enforces identical keys. Browser-tested on all routes.
 - **S0.4 Data-sources panel:** `Provenance` format (`id, name, kind, url, fetched_at, licence`) in `backend/models.py` + `frontend/src/lib/provenance.ts`; kind is only `real` / `live` / `computed`, so mock/random sources can't exist. ⓘ button in the shell on every screen; screens register their sources with `useScreenSources()`; panel shows each source's kind (colour + icon + word), what it is used for, fetch time (or "unknown"), licence and verify link. Empty screens say so. Tests: pytest 8/8, Vitest 3/3, Playwright 32/32.
+- **S0 merged as PR #3.**
+- **S1.1 OSM extract:** `scripts/fetch_osm.py` downloads Geofabrik India western-zone (224 MB, Last-Modified 12 Dec 2026) and crops to the MMR box with pyosmium → `routing/mmr.osm.pbf` (22.2 MB, git-ignored). Keeps only turn-restriction and hospital relations. `scripts/verify_osm_extract.py`: 0 missing way-node refs; WEH/EEH/LBS/JVLR/Sion-Panvel + Sion/Nair/Rajawadi/Jogeshwari/MGM Navi Mumbai found; road network within box ± 0.5°. Provenance + checksum in `data/sources/osm_extract.json`.
+- **S1.2 GraphHopper:** 11.1 jar, `routing/config.yml` (car + OSM turn restrictions, hybrid/LM mode so per-request flood-area custom models work). Graph builds in ~20 s. `scripts/route_smoke_test.py`: KEM → Sion 4.85 km, 4.5 min free-flow; blocking an area on the route makes it reroute around it. See `routing/README.md`.
+- **S1.3 Living Atlas hospitals:** `scripts/fetch_living_atlas.py` pages the Esri India Hospital Directory (no key) → `data/sources/living_atlas_hospitals.geojson`: 456 facilities in the box, all fetched, no duplicates; 48 hospital-class (KEM, Sion, Nair, JJ, Rajawadi, Cooper not listed); the rest are health posts/PHCs/sub-centres. Public facilities only.
+- **S1.4 Merged hospital list:** `scripts/build_hospitals.py` → `data/derived/hospitals.geojson`: 1,581 hospitals, each with every source record + URL. OSM: amenity/healthcare=hospital or named building=hospital (35 unnamed skipped). Living Atlas: 48 hospital-class rows (health posts etc. left out, counted). Merge (`scripts/hospital_merge.py`, 7 tests): same name within 150 m or inside the matching OSM outline. 850 near-but-different-name pairs listed for review, not merged.
+
+- **S1.5 Curated capabilities + same-as links:**
+  - `data/curated/curated_hospitals.csv`: 24 key hospitals, 35 source records. It is the reviewed same-as list; every multi-record link cites the official address.
+  - `data/curated/hospital_capabilities.csv`: 111 confirmed capabilities, each with a URL and a verbatim quote. Sources are official sites, BMC/DMER RTI PDFs and one FPJ news report. Anything not listed is unknown.
+  - `scripts/verify_curated.py` (httpx + pypdf) checks each quote against the live page: 98/111 capability and 31/33 address quotes found, 0 missing. 13 rows are not machine-checkable (Nanavati and Fortis return 403, rgmctmc.edu.in is down) and were read by hand on 12 Dec.
+  - `build_hospitals.py` applies the links and capabilities: 11 split records joined, 1,581 → 1,570 hospitals, and curated hospitals show their official name.
+  - Tests: 22 script tests pass.
+- **S1.6 Flood spots:**
+  - `data/curated/flood_spots.csv`: 10 chronic spots (Hindmata, Gandhi Market, King's Circle, Dadar TT Circle, Road No. 24 Sion, Milan / Andheri / Malad subways, Chunabhatti, Masjid Bunder). Each row has a source URL and a verbatim quote; `verify_curated.py` found all 11 quotes (10 flooding + 1 location), 0 missing.
+  - `scripts/build_flood_spots.py` takes coordinates only from the OSM objects named in the CSV (12 objects in `routing/mmr.osm.pbf`) → `data/derived/flood_spots.geojson` (point + member geometries + sources) and `data/derived/flood_spots.csv`.
+  - Andheri Subway has no named OSM object: placed on way/1122281531, the only road under the railway bridges between Andheri and Jogeshwari (PTI: "between Andheri and Jogeshwari railway stations").
+  - Not placed (named only as a long road or an area, or no source says which underpass): Kurla LBS Road, Wadala Fire Station Road, Khar and Dahisar subways, Parel / Dadar station areas, Sion Junction.
+  - Tests: 29 script tests pass (7 new in `test_flood.py`).
+- **S1.7 Tunnels / dead zones:**
+  - `scripts/build_deadzones.py` → `data/derived/deadzones.geojson`: 140 road-tunnel bores from 147 OSM ways (road class + `tunnel=yes`; ways sharing a node are one bore; building passages, footways and culverts left out). 19 bores are longer than 100 m.
+  - Acceptance check in the build: Mumbai Coastal Road (2 bores, 3,243 m and 3,116 m in OSM) and Eastern Freeway (2 bores, 578 m and 502 m) present.
+  - Signal is never assumed: `signal.current` is always "unknown". `data/curated/tunnel_reports.csv` holds 3 dated reports: Coastal Road southbound had no signal (Apr 2024); antennas were planned for both bores by May 2024; no later confirmation found. All 3 quotes machine-verified.
+  - Tests: 35 script tests pass (6 new in `test_tunnels.py`).
+- **S1.8 SQLite schema + loader:** `backend/db.py` (stdlib sqlite3, SQLite 3.50.4, STRICT tables, foreign keys on per connection).
+  - Tables: `hospitals`, `hospital_capabilities` (loaded), `cases`, `events`, `sms_log` (plan.md §5 columns; empty until live use), `loaded_files` (built_at + sha256 of the loaded file).
+  - Privacy in the schema: cases have a token and no name; phones must be masked (`*XX*`); languages en/hi/mr only.
+  - Loader: one transaction, upsert, refuses a capability without URL + quote; a hospital that left the file but is used by a case/event stops the load (rollback).
+  - Real load: 1,570 hospitals, 111 capabilities, 24 curated → COUNTS MATCH; re-running gives the same counts. `backend/sanket.sqlite` is git-ignored (rebuild with `python db.py`).
+  - Tests: 17 backend tests pass (9 new in `test_db.py`).
+- **S1.9 Open-Meteo rain service:** `backend/weather.py` + `GET /api/flood-spots/rain`.
+  - One request for all flood spots (comma-separated coordinates), cached 10 minutes. `hourly=precipitation` = mm in the preceding hour = mm/h (Open-Meteo docs via Context7; over India data is hourly, so 15-min values are not used).
+  - Per spot: last complete hour, hour in progress, `mm_per_h` = the wetter of the two, level (< 25 low, ≥ 25 flood_risk, ≥ 50 severe), the model grid cell, and provenance (CC BY 4.0).
+  - If Open-Meteo fails: last good values marked `stale`, or every value null / "unknown". Never a made-up number.
+  - Live check (12 Dec, 13:46 UTC): all 10 spots 0.0 mm/h (dry season); second call served from cache (age 4 s).
+  - Tests: 31 backend tests pass (14 new in `test_weather.py`, incl. endpoint test with an injected fetch).
+- **S1.10 TomTom flow service:** `backend/traffic.py` + `GET /api/traffic/flow?lat=..&lon=..`.
+  - TomTom flowSegmentData (absolute, zoom 10, km/h) for the segment nearest the point: frc, current / free-flow speed, travel times, confidence, road closure, segment geometry, plus computed `speed_ratio` (for scaling GraphHopper times in S3).
+  - 2-minute cache per point (rounded to ~1 m, at most 2,000 points). On failure: last values marked stale, else segment null.
+  - Key hidden: SecretStr from `backend/.env`; the httpx/httpcore loggers are raised to WARNING because httpx logs every request URL (with the key) at INFO — a test proves the leak exists without this guard; error text is redacted; `repr()` hides it.
+  - Live check (12 Dec, 13:49 UTC): Hindmata 24/24 km/h, Andheri station 14/22 km/h, near Kala Nagar 27/42 km/h; repeat call from cache; key absent from responses and from the debug-level server log.
+  - Tests: 39 backend tests pass (8 new in `test_traffic.py`).
+- **S1.11 TITCO facts:** `scripts/build_titco_facts.py` → `data/derived/titco_facts.json`: 5 facts for the screens, each number read by JSON path from `data/sources/titco/out_titco.json` (copied with `titco_analysis.py` from `../PS01_GoldenHour_Ambulance/sim/`; sha256 stored). Citation: TITCO collaborators, Zenodo doi:10.5281/zenodo.7832819, CC BY 4.0. The mortality fact carries its caveat: adjusted transfer OR 1.068 (95% CI 0.936-1.22), not significant.
+  - Tests: 39 script tests pass (4 new).
 
 ## Current tasks
-- **S0 Foundation complete**: PR #3 (`feat/s0-foundation` → `main`) awaiting user review. Next: S1 Data and routing.
+- S1 complete on `feat/s1-data` (pushed); PR to `main` opened for review — do not merge without the user's approval. Next: **S2 Dispatcher map** after the user's OK.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -29,11 +72,31 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 ## Known blockers
 - None technical. A native Hindi/Marathi reviewer is needed for S10.3 (all hi/mr strings so far are Claude's drafts).
 - Open-Meteo has no tide data, so the flood threshold ignores tide.
+- Open-Meteo grid over Mumbai is about 7-8 km: the 10 flood spots fall in 3 cells (e.g. Hindmata, King's Circle, Sion Road 24, Chunabhatti, Masjid Bunder share one), so they always show the same rain value. Stated in the provenance notes. `cell_selection=nearest` was tried and puts Masjid Bunder on a sea cell, so the default (land) is kept.
+- Rain level uses the wetter of the last complete hour and the hour in progress (standing water + what the ambulance drives into). This is our choice; change in `weather.py` if the team prefers one hour only.
+- Tunnel warning (S5.4): the length that triggers a warning is not decided yet (140 bores, most are short railway underpasses). Coastal Road signal today is unknown: the "no signal" reports are from April 2024 and antennas were planned after that.
+- Flood spots with a flyover over them (Hindmata, King's Circle, Dadar TT): the flyover stays dry. S3.4 must block only the road below (e.g. exclude `bridge=yes` edges from the avoid area), or flyovers get blocked too.
+- Flood-spot precision differs: underpass ways are exact, bus stops mark the named junction, and Masjid Bunder is an area label. S3.4 picks the avoid-area size; no radius has been chosen yet.
+- Big campuses split in S1.4 are now joined by the reviewed same-as list (S1.5), not by a bigger radius. Non-curated hospitals can still be split.
+- Capability gaps, because no official page states them:
+  - KEM: 24×7 casualty is unknown;
+  - JJ: cath lab and burns are unknown (department pages are script-rendered);
+  - Rajawadi: every capability is unknown.
+
+  All of these show as "unconfirmed", never as "absent".
+- CSMH Kalwa: the directory point and the OSM node are 934 m apart. The OSM node is used by the precedence rule, but which one marks the entrance is unconfirmed. rgmctmc.edu.in was unreachable on 12 Dec.
+- OSM naming traps, noted in the curated CSV and not linked:
+  - "PD Hinduja Hospital" (way/357472305) is the Khar branch; Mahim is the way tagged "Hinduja Clinic";
+  - "bhabha hospital" near Kurla is the Kurla Bhabha, not Bandra Bhabha.
+- Living Atlas lists public facilities only and states no licence (shown as "unknown" in the ⓘ panel); private hospitals come from OSM.
+- GraphHopper free-flow times are optimistic for Mumbai (KEM → Sion 4.5 min); live TomTom factor applied in S3.
+- KEM Hospital is tagged `building=hospital`, not `amenity=hospital`, in OSM: must be added via the curated list (S1.5) with a source.
+- pyosmium `osmium.apply()` with a Python handler hangs at exit on this Windows machine; scripts use `FileProcessor` (exits cleanly).
 - Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User reviews/merges the S0 PR.
-2. S1.1 OSM extract + MMR crop on `feat/s1-data`.
+1. User reviews the S1 PR (do not merge without approval).
+2. S2.1 base map (OpenFreeMap tiles) per BUILD_SECTIONS.md.
 
 ## How to run (so far)
 ```
@@ -47,4 +110,21 @@ npm install
 npm run dev        # http://localhost:5173 (also on LAN IP for tablets)
 npm test           # Vitest component tests
 npm run check:i18n # en/hi/mr key parity
+
+cd ..
+backend\.venv\Scripts\pip install -r scripts\requirements.txt
+backend\.venv\Scripts\python scripts\fetch_osm.py          # download + crop (~7 min)
+backend\.venv\Scripts\python scripts\verify_osm_extract.py # checks
+cd routing && java -Xmx3g -jar graphhopper-web-11.1.jar server config.yml   # wait for 'Started Server'
+backend\.venv\Scripts\python scripts\route_smoke_test.py   # from MVP, in another terminal
+backend\.venv\Scripts\python scripts\fetch_living_atlas.py   # hospital directory -> data/sources/
+backend\.venv\Scripts\python scripts\verify_curated.py       # check curated quotes on live pages -> data/sources/curated_checks.json
+backend\.venv\Scripts\python scripts\build_hospitals.py      # merged list + same-as + capabilities -> data/derived/hospitals.geojson
+backend\.venv\Scripts\python scripts\build_flood_spots.py    # flood spots, coords from OSM -> data/derived/flood_spots.geojson + .csv
+backend\.venv\Scripts\python scripts\build_deadzones.py      # OSM road tunnels + dated signal reports -> data/derived/deadzones.geojson
+cd backend && .venv\Scripts\python db.py && cd ..          # SQLite: load hospitals + capabilities, check counts -> backend/sanket.sqlite
+# live rain: run the API (cd backend; .venv\Scripts\python -m uvicorn app:app --reload), then open http://localhost:8000/api/flood-spots/rain
+# live traffic: http://localhost:8000/api/traffic/flow?lat=19.119&lon=72.847   (needs TOMTOM_API_KEY in backend/.env)
+backend\.venv\Scripts\python scripts\build_titco_facts.py    # TITCO facts with citation -> data/derived/titco_facts.json
+backend\.venv\Scripts\python -m pytest scripts\tests          # merge-rule tests
 ```

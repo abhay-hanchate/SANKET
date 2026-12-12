@@ -1,0 +1,752 @@
+{
+ "type": "FeatureCollection",
+ "provenance": {
+  "id": "flood_spots",
+  "name": "SANKET chronic flooding spots (named by BMC / news; located on OSM objects)",
+  "kind": "computed",
+  "built_at": "2026-12-12T13:35:08+00:00",
+  "tool": "pyosmium 4.4.0; scripts/build_flood_spots.py",
+  "inputs": {
+   "curated": {
+    "file": "data/curated/flood_spots.csv",
+    "kind": "real (hand-curated; every spot has a source URL and verbatim quote)",
+    "machine_checked_at": "2026-12-12T13:34:57+00:00",
+    "checks": "data/sources/curated_checks.json"
+   },
+   "osm": {
+    "file": "routing/mmr.osm.pbf",
+    "licence": "ODbL 1.0 (OpenStreetMap contributors)",
+    "see": "data/sources/osm_extract.json"
+   }
+  },
+  "coverage": "Not a complete list: BMC counts about 450-500 waterlogging spots and publishes no consolidated list (BUILD_SECTIONS.md 1.3). Spots we could not place are in data/curated/README.md.",
+  "counts": {
+   "spots": 10,
+   "osm_objects": 12
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "f:hindmata",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.842035,
+     19.009618
+    ]
+   },
+   "properties": {
+    "spot_id": "hindmata",
+    "name": "Hindmata (Dadar East / Parel)",
+    "anchor": "OSM bus stops \"Hindmata Cinema\" on both sides of Dr Ambedkar Road, under the Hindmata Flyover",
+    "note": "The Hindmata Flyover (OSM bridge=yes, layer 1) passes over this junction; only the road below floods.",
+    "point_rule": "mean of the coordinates of the OSM member objects",
+    "members_extent_m": 55,
+    "osm_members": [
+     {
+      "ref": "node/9739425791",
+      "url": "https://www.openstreetmap.org/node/9739425791",
+      "tags": {
+       "highway": "bus_stop",
+       "name": "Hindmata Cinema",
+       "public_transport": "platform"
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        72.8419304,
+        19.0091379
+       ]
+      }
+     },
+     {
+      "ref": "node/9739425792",
+      "url": "https://www.openstreetmap.org/node/9739425792",
+      "tags": {
+       "highway": "bus_stop",
+       "name": "Hindmata Cinema",
+       "public_transport": "platform"
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        72.8421396,
+        19.010099
+       ]
+      }
+     }
+    ],
+    "sources": [
+     {
+      "role": "flooding",
+      "url": "https://www.mid-day.com/mumbai/mumbai-news/article/mumbai-heavy-rain-floods-hindmata-gandhi-market-andheri-subway-again-23594220",
+      "quote": "the chronic waterlogging spots of Hindmata in Dadar East and Gandhi Market area near Matunga faced flooding",
+      "checked_on": "2026-12-12",
+      "machine_check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "f:gandhi_market",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.860011,
+     19.034886
+    ]
+   },
+   "properties": {
+    "spot_id": "gandhi_market",
+    "name": "Gandhi Market (King's Circle / Matunga)",
+    "anchor": "OSM bus stop \"Gandhi Market\"",
+    "note": "BMC Lidar water-level pilot site (FPJ 2025-11-03).",
+    "point_rule": "mean of the coordinates of the OSM member objects",
+    "members_extent_m": 0,
+    "osm_members": [
+     {
+      "ref": "node/9788462273",
+      "url": "https://www.openstreetmap.org/node/9788462273",
+      "tags": {
+       "highway": "bus_stop",
+       "name": "Gandhi Market",
+       "public_transport": "platform"
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        72.8600112,
+        19.0348858
+       ]
+      }
+     }
+    ],
+    "sources": [
+     {
+      "role": "flooding",
+      "url": "https://www.freepressjournal.in/mumbai/mumbai-bmc-plans-to-set-up-lidar-based-flood-detection-system-at-citys-chronic-waterlogging-spots-like-hindmata-gandhi-market-andheri-subway",
+      "quote": "will be tested at Hindmata, Gandhi Market, Andheri Subway, Malad Subway and the holding ponds at St Xavier’s and PM Garden",
+      "checked_on": "2026-12-12",
+      "machine_check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "f:kings_circle",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.854943,
+     19.027119
+    ]
+   },
+   "properties": {
+    "spot_id": "kings_circle",
+    "name": "King's Circle",
+    "anchor": "OSM roundabout \"King's Circle\" (highway=trunk, junction=roundabout)",
+    "note": "King's Circle Flyover (bridge=yes) runs past it; the at-grade roundabout is the spot.",
+    "point_rule": "mean of the coordinates of the OSM member objects",
+    "members_extent_m": 51,
+    "osm_members": [
+     {
+      "ref": "way/22849127",
+      "url": "https://www.openstreetmap.org/way/22849127",
+      "tags": {
+       "highway": "trunk",
+       "junction": "roundabout",
+       "name": "King's Circle"
+      },
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         72.8548297,
+         19.0266746
+        ],
+        [
+         72.8547937,
+         19.0268596
+        ],
+        [
+         72.854823,
+         19.0270457
+        ],
+        [
+         72.8548364,
+         19.0270808
+        ],
+        [
+         72.8548926,
+         19.027183
+        ],
+        [
+         72.8550243,
+         19.0273186
+        ],
+        [
+         72.8550966,
+         19.0273652
+        ],
+        [
+         72.8552453,
+         19.027423
+        ]
+       ]
+      }
+     }
+    ],
+    "sources": [
+     {
+      "role": "flooding",
+      "url": "https://www.hindustantimes.com/mumbai-news/bmc-s-monsoon-preparedness-claim-goes-down-the-drain-as-malad-subway-floods/story-F1ES2nsN1hSIBobA3IWXOK.html",
+      "quote": "The BMC said it had received eight complaints of waterlogging from Dharavi, Dadar TT circle, King’s Circle",
+      "checked_on": "2026-12-12",
+      "machine_check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "f:dadar_tt_circle",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.847802,
+     19.017817
+    ]
+   },
+   "properties": {
+    "spot_id": "dadar_tt_circle",
+    "name": "Dadar TT Circle (Khodadad Circle)",
+    "anchor": "OSM area \"Dadar TT Circle\" / Khodadad Circle",
+    "note": "Dadar TT flyover (bridge=yes) passes nearby; the circle below is the spot.",
+    "point_rule": "mean of the coordinates of the OSM member objects",
+    "members_extent_m": 30,
+    "osm_members": [
+     {
+      "ref": "way/113566067",
+      "url": "https://www.openstreetmap.org/way/113566067",
+      "tags": {
+       "name": "Khodadad Circle"
+      },
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         72.8476191,
+         19.017928
+        ],
+        [
+         72.8476794,
+         19.0179926
+        ],
+        [
+         72.8477499,
+         19.0180362
+        ],
+        [
+         72.847837,
+         19.0180659
+        ],
+        [
+         72.8479092,
+         19.0180587
+        ],
+        [
+         72.8479505,
+         19.0180448
+        ],
+        [
+         72.8479628,
+         19.0180372
+        ],
+        [
+         72.8479753,
+         19.0180295
+        ],
+        [
+         72.8480293,
+         19.017976
+        ],
+        [
+         72.8480627,
+         19.0179087
+        ],
+        [
+         72.8480658,
+         19.0178038
+        ],
+        [
+         72.8480393,
+         19.0177355
+        ],
+        [
+         72.8479934,
+         19.0176704
+        ],
+        [
+         72.8479356,
+         19.0176172
+        ],
+        [
+         72.8478641,
+         19.0175815
+        ],
+        [
+         72.8477744,
+         19.0175697
+        ],
+        [
+         72.8476915,
+         19.017581
+        ],
+        [
+         72.8476675,
+         19.0175961
+        ],
+        [
+         72.84765,
+         19.0176072
+        ],
+        [
+         72.8476352,
+         19.0176195
+        ],
+        [
+         72.8476015,
+         19.0176628
+        ],
+        [
+         72.8475775,
+         19.0177261
+        ],
+        [
+         72.8475756,
+         19.01779
+        ],
+        [
+         72.8475858,
+         19.0178589
+        ],
+        [
+         72.8476191,
+         19.017928
+        ]
+       ]
+      }
+     }
+    ],
+    "sources": [
+     {
+      "role": "flooding",
+      "url": "https://www.hindustantimes.com/mumbai-news/bmc-s-monsoon-preparedness-claim-goes-down-the-drain-as-malad-subway-floods/story-F1ES2nsN1hSIBobA3IWXOK.html",
+      "quote": "The BMC said it had received eight complaints of waterlogging from Dharavi, Dadar TT circle, King’s Circle",
+      "checked_on": "2026-12-12",
+      "machine_check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "f:sion_road_24",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.860529,
+     19.040759
+    ]
+   },
+   "properties": {
+    "spot_id": "sion_road_24",
+    "name": "Road No. 24, Sion",
+    "anchor": "OSM road \"Road No 24\" / Swami Shri Vallabhdas Road (Sion)",
+    "note": "Source is from 2016 (BMC list of 66 chronic spots); no newer page naming it was found.",
+    "point_rule": "mean of the coordinates of the OSM member objects",
+    "members_extent_m": 372,
+    "osm_members": [
+     {
+      "ref": "way/49681503",
+      "url": "https://www.openstreetmap.org/way/49681503",
+      "tags": {
+       "highway": "residential",
+       "name": "Swami Shri Vallabhdas Road"
+      },
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         72.8586419,
+         19.0379303
+        ],
+        [
+         72.8590105,
+         19.0385082
+        ],
+        [
+         72.8592428,
+         19.0388724
+        ],
+        [
+         72.8593126,
+         19.0389819
+        ],
+        [
+         72.8597449,
+         19.0396598
+        ],
+        [
+         72.8600798,
+         19.0401849
+        ],
+        [
+         72.8606641,
+         19.0409987
+        ],
+        [
+         72.8607522,
+         19.0411214
+        ],
+        [
+         72.8607914,
+         19.0411759
+        ],
+        [
+         72.8608632,
+         19.041276
+        ],
+        [
+         72.8609248,
+         19.0413618
+        ],
+        [
+         72.8610856,
+         19.0415857
+        ],
+        [
+         72.8611229,
+         19.0416326
+        ],
+        [
+         72.8611689,
+         19.041699
+        ],
+        [
+         72.861258,
+         19.0418188
+        ],
+        [
+         72.8612617,
+         19.0418237
+        ],
+        [
+         72.8617616,
+         19.042475
+        ],
+        [
+         72.8618264,
+         19.0425594
+        ]
+       ]
+      }
+     }
+    ],
+    "sources": [
+     {
+      "role": "flooding",
+      "url": "https://www.hindustantimes.com/mumbai/bmc-identifies-270-spots-prone-to-flooding/story-DYuwBTbfT3sL8vdUjdhXnN.html",
+      "quote": "The civic body’s list includes 66 chronic flooding spots such as Hindmata, road number 24 at Sion, Milan subway",
+      "checked_on": "2026-12-12",
+      "machine_check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "f:milan_subway",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.842833,
+     19.09045
+    ]
+   },
+   "properties": {
+    "spot_id": "milan_subway",
+    "name": "Milan Subway (Santacruz / Vile Parle)",
+    "anchor": "OSM road \"Milan Subway\" (tunnel=yes, layer -1) under the Western Railway",
+    "note": "BMC holding tank + pumps since 2021-22; still on the 2026 dewatering list.",
+    "point_rule": "mean of the coordinates of the OSM member objects",
+    "members_extent_m": 24,
+    "osm_members": [
+     {
+      "ref": "way/39532540",
+      "url": "https://www.openstreetmap.org/way/39532540",
+      "tags": {
+       "highway": "tertiary",
+       "layer": "-1",
+       "name": "Milan Subway",
+       "tunnel": "yes"
+      },
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         72.8426101,
+         19.0904782
+        ],
+        [
+         72.843056,
+         19.0904223
+        ]
+       ]
+      }
+     }
+    ],
+    "sources": [
+     {
+      "role": "flooding",
+      "url": "https://www.freepressjournal.in/mumbai/mumbai-monsoon-preparedness-bmc-proposes-110-crore-dewatering-pump-plan-to-tackle-flooding-at-key-waterlogging-hotspots",
+      "quote": "to tackle chronic waterlogging at low-lying locations such as Milan Subway, Chunabhatti, Masjid Bunder, Kurla LBS Road and Wadala Fire Station Road",
+      "checked_on": "2026-12-12",
+      "machine_check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "f:andheri_subway",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.847254,
+     19.124205
+    ]
+   },
+   "properties": {
+    "spot_id": "andheri_subway",
+    "name": "Andheri Subway",
+    "anchor": "OSM road (secondary, unnamed) that passes under the Western Railway bridges between Andheri and Jogeshwari",
+    "note": "OSM has no object named Andheri Subway. Picked by geometry on routing/mmr.osm.pbf: between Andheri station and the Balasaheb Thackeray Flyover (19.120-19.140 N), this way is the only motor road that crosses the railway where the rail ways are tagged bridge=yes (crossing at 72.8472, 19.1242). Consistent with the detours named in the source (Gokhale bridge to the south, Balasaheb Thackeray flyover to the north).",
+    "point_rule": "mean of the coordinates of the OSM member objects",
+    "members_extent_m": 26,
+    "osm_members": [
+     {
+      "ref": "way/1122281531",
+      "url": "https://www.openstreetmap.org/way/1122281531",
+      "tags": {
+       "highway": "secondary"
+      },
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         72.847033,
+         19.1242427
+        ],
+        [
+         72.8472271,
+         19.1242087
+        ],
+        [
+         72.8475008,
+         19.124165
+        ]
+       ]
+      }
+     }
+    ],
+    "sources": [
+     {
+      "role": "flooding",
+      "url": "https://www.mid-day.com/mumbai/mumbai-news/article/mumbai-andheri-subway-shut-10-times-in-july-over-flooding-23586179",
+      "quote": "The Andheri subway is a crucial east-west connector in the western suburbs and a known flooding hotspot every monsoon",
+      "checked_on": "2026-12-12",
+      "machine_check": "verified"
+     },
+     {
+      "role": "location",
+      "url": "https://www.mid-day.com/mumbai/mumbai-news/article/mumbai-rains-andheri-subway-shut-twice-due-to-waterlogging-water-stock-in-lakes-rises-23295194",
+      "quote": "A busy subway between Andheri and Jogeshwari railway stations of the Western Railway had to be kept shut for traffic twice during the day due to accumulation of water around it",
+      "checked_on": "2026-12-12",
+      "machine_check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "f:malad_subway",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.8492,
+     19.189285
+    ]
+   },
+   "properties": {
+    "spot_id": "malad_subway",
+    "name": "Malad Subway",
+    "anchor": "OSM roads \"Malad Underpass\" (tunnel=yes, layer -1, both carriageways) under the Western Railway",
+    "note": "News calls it Malad Subway; OSM names it Malad Underpass. It is the only road under the railway at Malad.",
+    "point_rule": "mean of the coordinates of the OSM member objects",
+    "members_extent_m": 22,
+    "osm_members": [
+     {
+      "ref": "way/150350594",
+      "url": "https://www.openstreetmap.org/way/150350594",
+      "tags": {
+       "highway": "secondary",
+       "layer": "-1",
+       "name": "Malad Underpass",
+       "tunnel": "yes"
+      },
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         72.8493485,
+         19.1892029
+        ],
+        [
+         72.8490123,
+         19.189232
+        ]
+       ]
+      }
+     },
+     {
+      "ref": "way/121715803",
+      "url": "https://www.openstreetmap.org/way/121715803",
+      "tags": {
+       "highway": "secondary",
+       "layer": "-1",
+       "name": "Malad Underpass",
+       "tunnel": "yes"
+      },
+      "geometry": {
+       "type": "LineString",
+       "coordinates": [
+        [
+         72.8490375,
+         19.1893657
+        ],
+        [
+         72.8494015,
+         19.1893377
+        ]
+       ]
+      }
+     }
+    ],
+    "sources": [
+     {
+      "role": "flooding",
+      "url": "https://www.freepressjournal.in/mumbai/mumbai-bmc-plans-to-set-up-lidar-based-flood-detection-system-at-citys-chronic-waterlogging-spots-like-hindmata-gandhi-market-andheri-subway",
+      "quote": "will be tested at Hindmata, Gandhi Market, Andheri Subway, Malad Subway and the holding ponds at St Xavier’s and PM Garden",
+      "checked_on": "2026-12-12",
+      "machine_check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "f:chunabhatti",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.867414,
+     19.052089
+    ]
+   },
+   "properties": {
+    "spot_id": "chunabhatti",
+    "name": "Chunabhatti (Eastern Express Highway)",
+    "anchor": "OSM bus stop \"Chunabhatti\"",
+    "note": "The same FPJ page lists the works as \"Chunabhatti, Eastern Express Highway (L ward)\"; the exact flooded stretch is not given, so this marks the named locality.",
+    "point_rule": "mean of the coordinates of the OSM member objects",
+    "members_extent_m": 0,
+    "osm_members": [
+     {
+      "ref": "node/9788462267",
+      "url": "https://www.openstreetmap.org/node/9788462267",
+      "tags": {
+       "highway": "bus_stop",
+       "name": "Chunabhatti",
+       "public_transport": "platform"
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        72.8674141,
+        19.0520886
+       ]
+      }
+     }
+    ],
+    "sources": [
+     {
+      "role": "flooding",
+      "url": "https://www.freepressjournal.in/mumbai/mumbai-monsoon-preparedness-bmc-proposes-110-crore-dewatering-pump-plan-to-tackle-flooding-at-key-waterlogging-hotspots",
+      "quote": "to tackle chronic waterlogging at low-lying locations such as Milan Subway, Chunabhatti, Masjid Bunder, Kurla LBS Road and Wadala Fire Station Road",
+      "checked_on": "2026-12-12",
+      "machine_check": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "f:masjid_bunder",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.839624,
+     18.951986
+    ]
+   },
+   "properties": {
+    "spot_id": "masjid_bunder",
+    "name": "Masjid Bunder",
+    "anchor": "OSM place=suburb label \"Masjid Bunder\" (area-level, least precise anchor)",
+    "note": "The source names the area only; no street is given.",
+    "point_rule": "mean of the coordinates of the OSM member objects",
+    "members_extent_m": 0,
+    "osm_members": [
+     {
+      "ref": "node/1640185006",
+      "url": "https://www.openstreetmap.org/node/1640185006",
+      "tags": {
+       "name": "Masjid Bunder",
+       "place": "suburb"
+      },
+      "geometry": {
+       "type": "Point",
+       "coordinates": [
+        72.8396237,
+        18.9519858
+       ]
+      }
+     }
+    ],
+    "sources": [
+     {
+      "role": "flooding",
+      "url": "https://www.freepressjournal.in/mumbai/mumbai-monsoon-preparedness-bmc-proposes-110-crore-dewatering-pump-plan-to-tackle-flooding-at-key-waterlogging-hotspots",
+      "quote": "to tackle chronic waterlogging at low-lying locations such as Milan Subway, Chunabhatti, Masjid Bunder, Kurla LBS Road and Wadala Fire Station Road",
+      "checked_on": "2026-12-12",
+      "machine_check": "verified"
+     }
+    ]
+   }
+  }
+ ]
+}

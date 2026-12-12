@@ -1,0 +1,52 @@
+# SANKET GraphHopper 11.1 config.
+# Based on config-example.yml from the 11.1 release (github.com/graphhopper/graphhopper/blob/11.1/config-example.yml).
+# Run from this folder:  java -Xmx2g -jar graphhopper-web-11.1.jar server config.yml
+# Delete graph-cache/ after any change to mmr.osm.pbf or this file.
+graphhopper:
+  datareader.file: mmr.osm.pbf
+  graph.location: graph-cache
+
+  profiles:
+    - name: car
+      # OSM turn restrictions are kept in our MMR crop (scripts/fetch_osm.py), so use them.
+      turn_costs:
+        vehicle_types: [motorcar, motor_vehicle]
+        u_turn_costs: 60
+      custom_model_files: [car.json]
+
+  # No speed mode (CH): it rejects per-request custom models.
+  # Hybrid mode (LM) keeps routing fast AND allows a per-request custom_model,
+  # which S3 uses to avoid flood-spot areas when live rain crosses the threshold.
+  profiles_ch: []
+  profiles_lm:
+    - profile: car
+
+  # car.json needs car_access, car_average_speed, road_access.
+  # road_class / road_environment / max_speed are returned as path details (tunnels, road type).
+  graph.encoded_values: car_access, car_average_speed, road_access, road_class, road_environment, max_speed
+
+  prepare.min_network_size: 200
+  prepare.subnetworks.threads: 1
+  routing.snap_preventions_default: tunnel, bridge, ferry
+  routing.non_ch.max_waypoint_distance: 1000000
+  import.osm.ignored_highways: footway,construction,cycleway,path,steps
+  graph.dataaccess.default_type: RAM_STORE
+
+server:
+  application_connectors:
+    - type: http
+      port: 8989
+      bind_host: localhost
+      max_request_header_size: 50k
+  request_log:
+    appenders: []
+  admin_connectors:
+    - type: http
+      port: 8990
+      bind_host: localhost
+
+logging:
+  appenders:
+    - type: console
+      time_zone: UTC
+      log_format: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

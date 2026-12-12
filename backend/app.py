@@ -1,7 +1,11 @@
 """SANKET MVP backend entry point. Run: uvicorn app:app --reload (from backend/)."""
-from fastapi import Depends, FastAPI
+from functools import lru_cache
+
+from fastapi import Depends, FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 
+import traffic
+import weather
 from config import Settings, get_settings
 
 settings = get_settings()
@@ -23,3 +27,28 @@ def health(s: Settings = Depends(get_settings)) -> dict:
         "app": s.app_name,
         "tomtom_key_configured": s.tomtom_api_key is not None and bool(s.tomtom_api_key.get_secret_value()),
     }
+
+
+@lru_cache
+def get_rain_service() -> weather.RainService:
+    """One service (and one 10-minute cache) per process."""
+    return weather.RainService(weather.load_spots())
+
+
+@app.get("/api/flood-spots/rain")
+def flood_spot_rain(svc: weather.RainService = Depends(get_rain_service)) -> dict:
+    """Live rain (mm/h) and flood level at every flood spot, from Open-Meteo (S1.9)."""
+    return svc.get()
+
+
+@lru_cache
+def get_traffic_service() -> traffic.TrafficService:
+    """One service (and one 2-minute cache) per process. The key never leaves the service."""
+    return traffic.TrafficService(get_settings().tomtom_api_key)
+
+
+@app.get("/api/traffic/flow")
+def traffic_flow(lat: float = Query(ge=-90, le=90), lon: float = Query(ge=-180, le=180),
+                 svc: traffic.TrafficService = Depends(get_traffic_service)) -> dict:
+    """Live TomTom speed on the road segment nearest the point (S1.10)."""
+    return svc.get(lat, lon)
