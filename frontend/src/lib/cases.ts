@@ -65,6 +65,8 @@ export type RouteInfo = {
   samples_used?: number
   road_closure_reported?: boolean
   traffic_errors?: string[]
+  flood_avoided?: string[]
+  flood_not_avoided?: string[]
   error: string | null
 }
 
@@ -91,6 +93,7 @@ export type CaseRoutes = {
   unconfirmed?: RoutedCandidate[]
   over_limit?: RoutedCandidate[]
   time_limit_min?: number
+  flood?: { active: { spot_id: string; name: string; mm_per_h: number | null }[]; block_radius_m: number; threshold_mm_per_h: number; rain_error: string | null }
 }
 
 export async function fetchCaseRoutes(token: string, signal?: AbortSignal): Promise<CaseRoutes> {

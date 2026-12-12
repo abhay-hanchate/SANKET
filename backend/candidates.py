@@ -151,14 +151,14 @@ def for_case(conn: sqlite3.Connection, case_token: str, each: int = SHORTLIST_EA
 
 
 def with_ranges(out: dict, traffic_get: Callable[[float, float], dict], route_fn: Callable = routing.graphhopper_route,
-                custom_model: dict | None = None) -> dict:
-    """S3.3: add a drive-time range to every shortlisted hospital, then apply the 60-minute limit."""
+                flood_areas: list[dict] | None = None) -> dict:
+    """S3.3/S3.4: drive-time range per shortlisted hospital (avoiding active flood areas), then the 60-min limit."""
     if out.get("error"):
         return out
     origin = (out["pickup"]["lat"], out["pickup"]["lon"])
     cands = out["confirmed"] + out["unconfirmed"]
     ranges = routing.ranges_for(origin, {c["hospital_id"]: (c["lat"], c["lon"]) for c in cands}, traffic_get,
-                                route_fn, custom_model)
+                                route_fn, flood_areas)
     for group in ("confirmed", "unconfirmed"):
         objs = [Candidate(**{k: v for k, v in c.items() if k in Candidate.__dataclass_fields__}) for c in out[group]]
         rmap = {c.hospital_id: (tuple(ranges[c.hospital_id]["range_min"]) if ranges[c.hospital_id].get("range_min") else None)
@@ -175,9 +175,9 @@ class CandidateService:
         self.path = path
 
     def with_routes(self, case_token: str, traffic_get: Callable[[float, float], dict],
-                    route_fn: Callable = routing.graphhopper_route) -> dict | None:
+                    route_fn: Callable = routing.graphhopper_route, flood_areas: list[dict] | None = None) -> dict | None:
         out = self.get(case_token)
-        return None if out is None else with_ranges(out, traffic_get, route_fn)
+        return None if out is None else with_ranges(out, traffic_get, route_fn, flood_areas)
 
     def get(self, case_token: str) -> dict | None:
         conn = db.connect(self.path)

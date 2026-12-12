@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CircleCheck, CircleHelp, Clock } from 'lucide-react'
+import { CircleCheck, CircleHelp, Clock, CloudRain, TriangleAlert } from 'lucide-react'
 import { fetchCaseRoutes, type CaseRoutes, type RoutedCandidate } from '@/lib/cases'
 
 /** Drive time as a range ("14–19 min"); free-flow only when traffic is unknown, labelled as such. */
@@ -30,6 +30,12 @@ function Row({ c }: { c: RoutedCandidate }) {
         </span>
       </span>
       <span className="flex items-center gap-1.5 text-base"><Clock aria-hidden className="size-5" /><DriveTime r={c.route} /></span>
+      {c.route.flood_avoided?.length ? (
+        <span className="flex w-full items-center gap-1.5 text-sm text-[#0b5cad]"><CloudRain aria-hidden className="size-4 shrink-0" />{t('options.floodAvoided', { spots: c.route.flood_avoided.join(', ') })}</span>
+      ) : null}
+      {c.route.flood_not_avoided?.length ? (
+        <span className="flex w-full items-center gap-1.5 text-sm font-semibold text-amber-900"><TriangleAlert aria-hidden className="size-4 shrink-0" />{t('options.floodNotAvoided', { spots: c.route.flood_not_avoided.join(', ') })}</span>
+      ) : null}
     </li>
   )
 }
@@ -54,6 +60,13 @@ export function CaseOptions({ token }: { token: string }) {
     <section aria-labelledby="opt-title" className="flex flex-col gap-3">
       <h2 id="opt-title" className="text-xl font-semibold">{t('options.title')}</h2>
       <p className="text-sm text-muted-foreground">{t('options.how', { limit: d.time_limit_min })}</p>
+      {d.flood?.active.length ? (
+        <p role="status" className="flex items-start gap-2 rounded-md border border-[#0b5cad] bg-blue-50 p-2 text-base text-blue-950">
+          <CloudRain aria-hidden className="mt-0.5 size-5 shrink-0" />
+          {t('options.floodBanner', { spots: d.flood.active.map((a) => a.name).join(', '), mm: d.flood.threshold_mm_per_h, r: d.flood.block_radius_m })}
+        </p>
+      ) : null}
+      {d.flood?.rain_error ? <p className="text-sm text-amber-900">{t('options.floodRainUnknown')}</p> : null}
       {d.requirement_note ? <p className="text-sm text-muted-foreground" lang="en">{d.requirement_note}</p> : null}
       <h3 className="text-lg font-semibold">{t('options.confirmedTitle')}</h3>
       {d.confirmed?.length ? <ul className="flex flex-col gap-2">{d.confirmed.map((c) => <Row key={c.hospital_id} c={c} />)}</ul>

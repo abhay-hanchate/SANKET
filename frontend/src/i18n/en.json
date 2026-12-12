@@ -254,6 +254,10 @@
     "range": "{{a}}–{{b}} min",
     "trafficUnknown": "{{m}} min free-flow (traffic unknown)",
     "noRoute": "No road route found",
-    "single": "{{a}} min"
+    "single": "{{a}} min",
+    "floodAvoided": "Avoids flooded {{spots}}",
+    "floodNotAvoided": "No route avoids flooded {{spots}}: passes through it",
+    "floodBanner": "Live rain ≥ {{mm}} mm/h at {{spots}}. Routes avoid {{r}} m around these spots.",
+    "floodRainUnknown": "Live rain unknown: flood spots are not being avoided."
   }
 }

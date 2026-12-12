@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import candidates
 import cases
 import deadzones
+import floodblock
 import hospitals
 import traffic
 import weather
@@ -117,9 +118,16 @@ def case_candidates(case_token: str, svc: candidates.CandidateService = Depends(
 
 @app.get("/api/cases/{case_token}/routes")
 def case_routes(case_token: str, svc: candidates.CandidateService = Depends(get_candidate_service),
-                tsvc: traffic.TrafficService = Depends(get_traffic_service)) -> dict:
-    """Shortlist + GraphHopper route + TomTom-sampled drive-time range per hospital, 60-min limit (S3.3)."""
-    out = svc.with_routes(case_token, lambda la, lo: tsvc.get(la, lo))
+                tsvc: traffic.TrafficService = Depends(get_traffic_service),
+                rsvc: weather.RainService = Depends(get_rain_service)) -> dict:
+    """Shortlist + GraphHopper route + TomTom-sampled drive-time range per hospital, 60-min limit (S3.3),
+    avoiding flood spots whose live rain is at or above the flood-risk level (S3.4)."""
+    rain = rsvc.get()
+    areas = floodblock.active_areas(rain["spots"])
+    out = svc.with_routes(case_token, lambda la, lo: tsvc.get(la, lo), flood_areas=areas)
     if out is None:
         raise HTTPException(status_code=404, detail="unknown case token")
+    out["flood"] = {"active": areas, "block_radius_m": floodblock.BLOCK_RADIUS_M,
+                    "threshold_mm_per_h": rain["thresholds_mm_per_h"]["flood_risk"],
+                    "rain_fetched_at": rain["provenance"]["fetched_at"], "rain_error": rain["error"], "stale": rain["stale"]}
     return out

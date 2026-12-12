@@ -35,4 +35,15 @@ describe('CaseOptions', () => {
     render(<CaseOptions token="C-X" />)
     expect(await screen.findByRole('alert')).toHaveTextContent(/Pickup location is unknown/)
   })
+
+  it('names the flooded spot a route avoids (test input, not live rain)', async () => {
+    const flooded: CaseRoutes = { ...DATA,
+      confirmed: [cand({ hospital_id: 'a', name: 'P D Hinduja Hospital & Medical Research Centre',
+        route: { free_flow_min: 5, range_min: [5, 8], distance_km: 4.2, error: null, flood_avoided: ['Hindmata'] } })],
+      flood: { active: [{ spot_id: 'hindmata', name: 'Hindmata', mm_per_h: 31 }], block_radius_m: 150, threshold_mm_per_h: 25, rain_error: null } }
+    vi.stubGlobal('fetch', vi.fn(() => ok(flooded)))
+    render(<CaseOptions token="C-LIVE01" />)
+    expect(await screen.findByText('Avoids flooded Hindmata')).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent(/≥ 25 mm\/h at Hindmata.*150 m/)
+  })
 })

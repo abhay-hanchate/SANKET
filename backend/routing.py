@@ -18,6 +18,7 @@ from typing import Callable
 
 import httpx
 
+import floodblock
 from config import get_settings
 
 SAMPLE_FRACTIONS = (1 / 6, 1 / 2, 5 / 6)
@@ -102,12 +103,31 @@ def drive_range(route: dict, traffic_get: Callable[[float, float], dict]) -> dic
 
 def ranges_for(origin: tuple[float, float], dests: dict[str, tuple[float, float]],
                traffic_get: Callable[[float, float], dict], route_fn: Callable = graphhopper_route,
-               custom_model: dict | None = None) -> dict[str, dict]:
-    """hospital_id -> drive_range(...) or {"error": ...}. Routes and samples are fetched in parallel."""
+               flood_areas: list[dict] | None = None) -> dict[str, dict]:
+    """hospital_id -> drive_range(...) or {"error": ...}. Routes and samples are fetched in parallel.
+
+    S3.4: if the normal route passes through an active flood area, it is re-routed with those areas
+    blocked and the route says which spots it avoided. If no route avoids them, the normal route is kept
+    and flood_not_avoided names the spots, so the crew sees it.
+    """
+    areas = flood_areas or []
+
     def one(item):
         hid, dest = item
         try:
-            return hid, {**drive_range(route_fn(origin, dest, custom_model), traffic_get), "error": None}
+            route = route_fn(origin, dest, None)
+            avoided, not_avoided = [], []
+            hit = floodblock.crossed(route["coordinates"], areas)
+            if hit:
+                try:
+                    route = route_fn(origin, dest, floodblock.custom_model(areas))
+                    still = floodblock.crossed(route["coordinates"], hit)
+                    avoided = [a["name"] for a in hit if a not in still]
+                    not_avoided = [a["name"] for a in still]
+                except RouteError:
+                    not_avoided = [a["name"] for a in hit]
+            return hid, {**drive_range(route, traffic_get), "error": None,
+                         "flood_avoided": avoided, "flood_not_avoided": not_avoided}
         except RouteError as e:
             return hid, {"error": str(e), "range_min": None, "free_flow_min": None}
     with ThreadPoolExecutor(MAX_WORKERS) as ex:
