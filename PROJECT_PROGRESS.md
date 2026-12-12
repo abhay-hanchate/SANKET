@@ -30,9 +30,14 @@ _Last updated: 2026-12-12_
   - Andheri Subway has no named OSM object: placed on way/1122281531, the only road under the railway bridges between Andheri and Jogeshwari (PTI: "between Andheri and Jogeshwari railway stations").
   - Not placed (named only as a long road or an area, or no source says which underpass): Kurla LBS Road, Wadala Fire Station Road, Khar and Dahisar subways, Parel / Dadar station areas, Sion Junction.
   - Tests: 29 script tests pass (7 new in `test_flood.py`).
+- **S1.7 Tunnels / dead zones:**
+  - `scripts/build_deadzones.py` → `data/derived/deadzones.geojson`: 140 road-tunnel bores from 147 OSM ways (road class + `tunnel=yes`; ways sharing a node are one bore; building passages, footways and culverts left out). 19 bores are longer than 100 m.
+  - Acceptance check in the build: Mumbai Coastal Road (2 bores, 3,243 m and 3,116 m in OSM) and Eastern Freeway (2 bores, 578 m and 502 m) present.
+  - Signal is never assumed: `signal.current` is always "unknown". `data/curated/tunnel_reports.csv` holds 3 dated reports: Coastal Road southbound had no signal (Apr 2024); antennas were planned for both bores by May 2024; no later confirmation found. All 3 quotes machine-verified.
+  - Tests: 35 script tests pass (6 new in `test_tunnels.py`).
 
 ## Current tasks
-- S1.6 done on `feat/s1-data`; waiting for user OK before **S1.7 tunnels → deadzones.geojson**.
+- S1.7 done on `feat/s1-data` (pushed); waiting for user OK before **S1.8 SQLite schema + loader**.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -47,6 +52,7 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 ## Known blockers
 - None technical. A native Hindi/Marathi reviewer is needed for S10.3 (all hi/mr strings so far are Claude's drafts).
 - Open-Meteo has no tide data, so the flood threshold ignores tide.
+- Tunnel warning (S5.4): the length that triggers a warning is not decided yet (140 bores, most are short railway underpasses). Coastal Road signal today is unknown: the "no signal" reports are from April 2024 and antennas were planned after that.
 - Flood spots with a flyover over them (Hindmata, King's Circle, Dadar TT): the flyover stays dry. S3.4 must block only the road below (e.g. exclude `bridge=yes` edges from the avoid area), or flyovers get blocked too.
 - Flood-spot precision differs: underpass ways are exact, bus stops mark the named junction, and Masjid Bunder is an area label. S3.4 picks the avoid-area size; no radius has been chosen yet.
 - Big campuses split in S1.4 are now joined by the reviewed same-as list (S1.5), not by a bigger radius. Non-curated hospitals can still be split.
@@ -67,8 +73,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 - Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User checks S1.6.
-2. S1.7 OSM tunnels → `deadzones.geojson` (Coastal Road and Eastern Freeway tunnels present).
+1. User checks S1.7.
+2. S1.8 SQLite schema (hospitals, capabilities, cases, events, sms_log) + loader; counts must match the geojson files.
 
 ## How to run (so far)
 ```
@@ -93,5 +99,6 @@ backend\.venv\Scripts\python scripts\fetch_living_atlas.py   # hospital director
 backend\.venv\Scripts\python scripts\verify_curated.py       # check curated quotes on live pages -> data/sources/curated_checks.json
 backend\.venv\Scripts\python scripts\build_hospitals.py      # merged list + same-as + capabilities -> data/derived/hospitals.geojson
 backend\.venv\Scripts\python scripts\build_flood_spots.py    # flood spots, coords from OSM -> data/derived/flood_spots.geojson + .csv
+backend\.venv\Scripts\python scripts\build_deadzones.py      # OSM road tunnels + dated signal reports -> data/derived/deadzones.geojson
 backend\.venv\Scripts\python -m pytest scripts\tests          # merge-rule tests
 ```

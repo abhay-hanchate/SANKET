@@ -70,3 +70,24 @@ BMC counts about 450-500 spots but publishes no consolidated list, so this is a 
 - Khar Subway, Dahisar Subway: named in the 2016 BMC list, but no source said which underpass it is.
 - Parel, Dadar station area: area names only. Hindmata, in Parel, is in the list.
 - Sion Junction: "Sion Junction" may be Sion Circle, but no source said so.
+
+## tunnel_reports.csv (S1.7)
+Dated reports about mobile signal inside a road tunnel. `scripts/build_deadzones.py` builds `data/derived/deadzones.geojson`:
+- It includes every OSM road with `tunnel=yes` (building passages, footways and culverts are left out).
+- Ways that share a node are joined into one bore.
+- Each bore keeps its length, OSM ways and any reports.
+
+| Column | Meaning |
+|---|---|
+| `tunnel_key` | Our id for the reported tunnel |
+| `osm_refs` | The OSM way(s) of the bore the report is about (`way/N;way/N`) |
+| `finding` | `no_signal_reported`, `antennas_planned` or `signal_confirmed` |
+| `reported_on` | Date of the report. Old reports stay old, and the UI shows the date. |
+| `source_url`, `evidence_quote`, `checked_on`, `note` | As in the other files |
+
+- **Signal is never assumed.** `signal.current` is always `unknown`; reports are listed with their dates.
+- Coastal Road, the southbound bore (way/1266293268 + way/1078682564):
+  - no signal reported in April 2024 (TOI; Indian Express / PTI);
+  - antennas planned for both bores by 20 May 2024 (Lokmat).
+- No later report confirms that coverage works, so the current state is unknown.
+- Eastern Freeway tunnels: no report found.

@@ -1,7 +1,7 @@
 {
  "id": "curated_checks",
  "kind": "computed",
- "checked_at": "2026-12-12T13:34:57+00:00",
+ "checked_at": "2026-12-12T13:40:27+00:00",
  "tool": "scripts/verify_curated.py (httpx + pypdf; quote search on normalised page text)",
  "capabilities": [
   {
@@ -9,7 +9,7 @@
    "capability": "cath_lab",
    "source_url": "https://www.kem.edu/cardiology",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null
   },
   {
@@ -17,7 +17,7 @@
    "capability": "cath_lab_24x7",
    "source_url": "https://www.kem.edu/cardiology",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null
   },
   {
@@ -25,7 +25,7 @@
    "capability": "neurosurgery",
    "source_url": "https://www.kem.edu/neurosurgery",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null
   },
   {
@@ -33,7 +33,7 @@
    "capability": "burns",
    "source_url": "https://www.kem.edu/plastic-surgery",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null
   },
   {
@@ -41,7 +41,7 @@
    "capability": "nicu",
    "source_url": "https://www.kem.edu/neonatology",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null
   },
   {
@@ -49,7 +49,7 @@
    "capability": "ct_scan",
    "source_url": "https://www.mcgm.gov.in/irj/portal/anonymous/qlgskemhosp1?guest_user=english",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:51+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -57,7 +57,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://ltmgh.com/citizen-charter/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -65,7 +65,7 @@
    "capability": "obstetrics_emergency",
    "source_url": "https://ltmgh.com/citizen-charter/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -73,7 +73,7 @@
    "capability": "ct_scan",
    "source_url": "https://ltmgh.com/citizen-charter/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -81,7 +81,7 @@
    "capability": "nicu",
    "source_url": "https://ltmgh.com/citizen-charter/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -89,7 +89,7 @@
    "capability": "picu",
    "source_url": "https://ltmgh.com/citizen-charter/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -97,7 +97,7 @@
    "capability": "trauma_centre",
    "source_url": "https://ltmgh.com/hospital-departments/neurosurgery/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -105,7 +105,7 @@
    "capability": "neurosurgery",
    "source_url": "https://ltmgh.com/hospital-departments/neurosurgery/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -113,7 +113,7 @@
    "capability": "burns",
    "source_url": "https://ltmgh.com/hospital-departments/surgery/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -121,7 +121,7 @@
    "capability": "blood_bank",
    "source_url": "https://ltmgh.com/about-ltmgh/blood-bank/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -129,7 +129,7 @@
    "capability": "cath_lab",
    "source_url": "https://ltmgh.com/hospital-departments/cardiology/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -137,7 +137,7 @@
    "capability": "blood_bank",
    "source_url": "https://tnmcnair.edu.in/blood-bank/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -145,7 +145,7 @@
    "capability": "cath_lab",
    "source_url": "https://tnmcnair.edu.in/pgmsr/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -153,7 +153,7 @@
    "capability": "nicu",
    "source_url": "https://tnmcnair.edu.in/pgmsr/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -161,7 +161,7 @@
    "capability": "picu",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/B.Y.L.Nair%20Hospital/RTI%20Manuals/B.Y.L.Nair_Hosp_RTI_E02.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -169,7 +169,7 @@
    "capability": "ct_scan",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/B.Y.L.Nair%20Hospital/RTI%20Manuals/B.Y.L.Nair_Hosp_RTI_E02.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -177,7 +177,7 @@
    "capability": "neurosurgery",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/B.Y.L.Nair%20Hospital/RTI%20Manuals/B.Y.L.Nair_Hosp_RTI_E02.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -185,7 +185,7 @@
    "capability": "neurosurgery",
    "source_url": "https://gmcjjh.edu.in/jj-hospital-opd-information/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null
   },
   {
@@ -193,7 +193,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://hbtmc.edu.in/hospital",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null
   },
   {
@@ -201,7 +201,7 @@
    "capability": "blood_bank",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Cooper%20Hospital/RTI%20Manuals/Cooper_RTI_E02.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -209,7 +209,7 @@
    "capability": "trauma_centre",
    "source_url": "https://www.freepressjournal.in/mumbai/mumbai-news-night-time-ct-scan-unavailability-raises-safety-concerns-at-jogeshwari-trauma-hospital-due-to-technician-shortage",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -217,7 +217,7 @@
    "capability": "ct_scan",
    "source_url": "https://www.freepressjournal.in/mumbai/mumbai-news-night-time-ct-scan-unavailability-raises-safety-concerns-at-jogeshwari-trauma-hospital-due-to-technician-shortage",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -225,7 +225,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -233,7 +233,7 @@
    "capability": "ct_scan",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -241,7 +241,7 @@
    "capability": "nicu",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -249,7 +249,7 @@
    "capability": "picu",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -257,7 +257,7 @@
    "capability": "blood_bank",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -265,7 +265,7 @@
    "capability": "blood_bank",
    "source_url": "https://rgmctmc.edu.in/about/other-services/blood-bank/",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": "ConnectError"
   },
   {
@@ -273,7 +273,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Shatabdi%20Hospital%20Govandi/RTI%20Manuals/SHATABDI_RTI_E_01.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:50+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -281,7 +281,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://www.hindujahospital.com/speciality/emergency/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -289,7 +289,7 @@
    "capability": "trauma_centre",
    "source_url": "https://www.hindujahospital.com/speciality/emergency/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -297,7 +297,7 @@
    "capability": "ct_scan",
    "source_url": "https://www.hindujahospital.com/speciality/emergency/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -305,7 +305,7 @@
    "capability": "blood_bank",
    "source_url": "https://www.hindujahospital.com/speciality/emergency/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -313,7 +313,7 @@
    "capability": "cath_lab",
    "source_url": "https://www.hindujahospital.com/speciality/centre-cardiac-care/cardiology/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -321,7 +321,7 @@
    "capability": "stroke_thrombolysis",
    "source_url": "https://www.hindujahospital.com/speciality/interventional-radiology/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -329,7 +329,7 @@
    "capability": "nicu",
    "source_url": "https://www.hindujahospital.com/locate-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -337,7 +337,7 @@
    "capability": "picu",
    "source_url": "https://www.hindujahospital.com/locate-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -345,7 +345,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://www.lilavatihospital.com/services/accident--emergency-department",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -353,7 +353,7 @@
    "capability": "trauma_centre",
    "source_url": "https://www.lilavatihospital.com/services/accident--emergency-department",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -361,7 +361,7 @@
    "capability": "ct_scan",
    "source_url": "https://www.lilavatihospital.com/services/accident--emergency-department",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -369,7 +369,7 @@
    "capability": "cath_lab",
    "source_url": "https://www.lilavatihospital.com/patients-care/floor-directory",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -377,7 +377,7 @@
    "capability": "nicu",
    "source_url": "https://www.lilavatihospital.com/patients-care/floor-directory",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -385,7 +385,7 @@
    "capability": "picu",
    "source_url": "https://www.lilavatihospital.com/patients-care/floor-directory",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -393,7 +393,7 @@
    "capability": "blood_bank",
    "source_url": "https://www.lilavatihospital.com/patients-care/floor-directory",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -401,7 +401,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_accidentemergency.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:18+00:00",
    "error": null
   },
   {
@@ -409,7 +409,7 @@
    "capability": "trauma_centre",
    "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_accidentemergency.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:18+00:00",
    "error": null
   },
   {
@@ -417,7 +417,7 @@
    "capability": "cath_lab",
    "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_cardiacsciences.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:18+00:00",
    "error": null
   },
   {
@@ -425,7 +425,7 @@
    "capability": "cath_lab_24x7",
    "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_cardiacsciences.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:18+00:00",
    "error": null
   },
   {
@@ -433,7 +433,7 @@
    "capability": "ct_scan",
    "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_cardiacsciences.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:18+00:00",
    "error": null
   },
   {
@@ -441,7 +441,7 @@
    "capability": "stroke_thrombolysis",
    "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_neurosciences/stroke.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -449,7 +449,7 @@
    "capability": "stroke_thrombectomy",
    "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_neurosciences/stroke.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -457,7 +457,7 @@
    "capability": "neurosurgery",
    "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_neurosciences/stroke.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -465,7 +465,7 @@
    "capability": "nicu",
    "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_criticalcare.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -473,7 +473,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://www.nanavatimaxhospital.org/our-specialities/accident-and-emergency",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:53+00:00",
+   "fetched_at": "2026-12-12T13:40:21+00:00",
    "error": "HTTP 403"
   },
   {
@@ -481,7 +481,7 @@
    "capability": "cath_lab",
    "source_url": "https://www.nanavatimaxhospital.org/our-specialities/heart-institute",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:53+00:00",
+   "fetched_at": "2026-12-12T13:40:21+00:00",
    "error": "HTTP 403"
   },
   {
@@ -489,7 +489,7 @@
    "capability": "cath_lab_24x7",
    "source_url": "https://www.nanavatimaxhospital.org/our-specialities/heart-institute",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:53+00:00",
+   "fetched_at": "2026-12-12T13:40:21+00:00",
    "error": "HTTP 403"
   },
   {
@@ -497,7 +497,7 @@
    "capability": "stroke_thrombolysis",
    "source_url": "https://www.nanavatimaxhospital.org/our-specialities/stroke-unit",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:54+00:00",
+   "fetched_at": "2026-12-12T13:40:22+00:00",
    "error": "HTTP 403"
   },
   {
@@ -505,7 +505,7 @@
    "capability": "stroke_thrombectomy",
    "source_url": "https://www.nanavatimaxhospital.org/our-specialities/stroke-unit",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:54+00:00",
+   "fetched_at": "2026-12-12T13:40:22+00:00",
    "error": "HTTP 403"
   },
   {
@@ -513,7 +513,7 @@
    "capability": "neurosurgery",
    "source_url": "https://www.nanavatimaxhospital.org/our-specialities/centre-for-neurosciences",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:53+00:00",
+   "fetched_at": "2026-12-12T13:40:21+00:00",
    "error": "HTTP 403"
   },
   {
@@ -521,7 +521,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": "HTTP 403"
   },
   {
@@ -529,7 +529,7 @@
    "capability": "trauma_centre",
    "source_url": "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": "HTTP 403"
   },
   {
@@ -537,7 +537,7 @@
    "capability": "cath_lab",
    "source_url": "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": "HTTP 403"
   },
   {
@@ -545,7 +545,7 @@
    "capability": "nicu",
    "source_url": "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": "HTTP 403"
   },
   {
@@ -553,7 +553,7 @@
    "capability": "picu",
    "source_url": "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": "HTTP 403"
   },
   {
@@ -561,7 +561,7 @@
    "capability": "blood_bank",
    "source_url": "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": "HTTP 403"
   },
   {
@@ -569,7 +569,7 @@
    "capability": "cath_lab",
    "source_url": "https://www.jupiterhospital.com/specialities/thane/cardiology-thane/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -577,7 +577,7 @@
    "capability": "stroke_thrombectomy",
    "source_url": "https://www.jupiterhospital.com/specialities/thane/neurology-thane/stroke-management/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -585,7 +585,7 @@
    "capability": "ct_scan",
    "source_url": "https://www.jupiterhospital.com/specialities/thane/neurology-thane/stroke-management/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -593,7 +593,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://www.jupiterhospital.com/specialities/thane/paediatrics-thane/paediatric-emergency-care/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null
   },
   {
@@ -601,7 +601,7 @@
    "capability": "cath_lab",
    "source_url": "https://jaslokhospital.net/emergency-medicine",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -609,7 +609,7 @@
    "capability": "ct_scan",
    "source_url": "https://jaslokhospital.net/emergency-medicine",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -617,7 +617,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://www.bombayhospital.com/emergency",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -625,7 +625,7 @@
    "capability": "cath_lab",
    "source_url": "https://www.bombayhospital.com/services/cardiology",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -633,7 +633,7 @@
    "capability": "cath_lab_24x7",
    "source_url": "https://www.bombayhospital.com/services/cardiology",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -641,7 +641,7 @@
    "capability": "ct_scan",
    "source_url": "https://www.bombayhospital.com/services/cardiology",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -649,7 +649,7 @@
    "capability": "stroke_thrombolysis",
    "source_url": "https://www.bombayhospital.com/services/stroke-treatment-mumbai",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -657,7 +657,7 @@
    "capability": "stroke_thrombectomy",
    "source_url": "https://www.bombayhospital.com/services/stroke-treatment-mumbai",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -665,7 +665,7 @@
    "capability": "neurosurgery",
    "source_url": "https://bombayhospital.com/services/neurosurgery",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null
   },
   {
@@ -673,7 +673,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://www.rfhospital.org/care-centres/critical-care-emergency-medicine/emergency-medical-services",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:22+00:00",
    "error": null
   },
   {
@@ -681,7 +681,7 @@
    "capability": "ct_scan",
    "source_url": "https://www.rfhospital.org/care-centres/critical-care-emergency-medicine/emergency-medical-services",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:22+00:00",
    "error": null
   },
   {
@@ -689,7 +689,7 @@
    "capability": "stroke_thrombolysis",
    "source_url": "https://www.rfhospital.org/care-centres/neuro-sciences/neurology",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:23+00:00",
    "error": null
   },
   {
@@ -697,7 +697,7 @@
    "capability": "stroke_thrombectomy",
    "source_url": "https://www.rfhospital.org/care-centres/neuro-sciences/neurology",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:23+00:00",
    "error": null
   },
   {
@@ -705,7 +705,7 @@
    "capability": "cath_lab",
    "source_url": "https://www.rfhospital.org/care-centres/cardiac-sciences/cardiology",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:54+00:00",
+   "fetched_at": "2026-12-12T13:40:22+00:00",
    "error": null
   },
   {
@@ -713,7 +713,7 @@
    "capability": "cath_lab_24x7",
    "source_url": "https://www.rfhospital.org/care-centres/cardiac-sciences/cardiology",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:54+00:00",
+   "fetched_at": "2026-12-12T13:40:22+00:00",
    "error": null
   },
   {
@@ -721,7 +721,7 @@
    "capability": "nicu",
    "source_url": "https://www.rfhospital.org/care-centres/obstetrics-gynaecology",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:23+00:00",
    "error": null
   },
   {
@@ -729,7 +729,7 @@
    "capability": "obstetrics_emergency",
    "source_url": "https://www.rfhospital.org/care-centres/obstetrics-gynaecology",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:23+00:00",
    "error": null
   },
   {
@@ -737,7 +737,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://holyfamilyhospital.in/speciality/emergency-medicine",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -745,7 +745,7 @@
    "capability": "stroke_thrombolysis",
    "source_url": "https://holyfamilyhospital.in/speciality/emergency-medicine",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -753,7 +753,7 @@
    "capability": "cath_lab",
    "source_url": "https://holyfamilyhospital.in/blog/where-do-you-go-in-times-of-a-medical-emergency",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null
   },
   {
@@ -761,7 +761,7 @@
    "capability": "blood_bank",
    "source_url": "https://holyfamilyhospital.in/blog/where-do-you-go-in-times-of-a-medical-emergency",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null
   },
   {
@@ -769,7 +769,7 @@
    "capability": "cath_lab_24x7",
    "source_url": "https://holyfamilyhospital.in/blog/what-is-a-hybrid-cath-lab-and-why-is-it-safer-for-heart-patients",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null
   },
   {
@@ -777,7 +777,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -785,7 +785,7 @@
    "capability": "stroke_thrombolysis",
    "source_url": "https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -793,7 +793,7 @@
    "capability": "nicu",
    "source_url": "https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -801,7 +801,7 @@
    "capability": "picu",
    "source_url": "https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -809,7 +809,7 @@
    "capability": "stroke_thrombectomy",
    "source_url": "https://www.apollohospitals.com/mumbai/clinical-excellence/neurosciences",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -817,7 +817,7 @@
    "capability": "neurosurgery",
    "source_url": "https://www.apollohospitals.com/mumbai/clinical-excellence/neurosciences",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -825,7 +825,7 @@
    "capability": "cath_lab",
    "source_url": "https://www.apollohospitals.com/apollo-in-the-news/apollo-hospitals-launches-a-state-of-the-art-world-class-contemporary",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -833,7 +833,7 @@
    "capability": "burns",
    "source_url": "https://www.burns-india.com/abthsp.htm",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -841,7 +841,7 @@
    "capability": "cath_lab",
    "source_url": "https://www.wockhardthospitals.com/mumbai/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:23+00:00",
    "error": null
   },
   {
@@ -849,7 +849,7 @@
    "capability": "emergency_24x7",
    "source_url": "https://www.masinahospital.com/department-pages/emergency-medical-services",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -857,7 +857,7 @@
    "capability": "ct_scan",
    "source_url": "https://www.masinahospital.com/department-pages/emergency-medical-services",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -865,7 +865,7 @@
    "capability": "burns",
    "source_url": "https://www.masinahospital.com/inpatient-care",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -873,7 +873,7 @@
    "capability": "nicu",
    "source_url": "https://www.masinahospital.com/inpatient-care",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -881,7 +881,7 @@
    "capability": "picu",
    "source_url": "https://www.masinahospital.com/inpatient-care",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -889,7 +889,7 @@
    "capability": "blood_bank",
    "source_url": "https://www.masinahospital.com/masina-campus",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   }
  ],
@@ -899,7 +899,7 @@
    "member": "osm:way/113570526",
    "source_url": "https://www.kem.edu/opd-timings",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null
   },
   {
@@ -907,7 +907,7 @@
    "member": "living_atlas:objectid/68068",
    "source_url": "https://www.kem.edu/opd-timings",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null
   },
   {
@@ -915,7 +915,7 @@
    "member": "osm:way/1413471846",
    "source_url": "https://ltmgh.com/contact-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -923,7 +923,7 @@
    "member": "osm:way/49681498",
    "source_url": "https://ltmgh.com/contact-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -931,7 +931,7 @@
    "member": "osm:node/7664032232",
    "source_url": "https://ltmgh.com/contact-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -939,7 +939,7 @@
    "member": "osm:node/7225067271",
    "source_url": "https://ltmgh.com/contact-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -947,7 +947,7 @@
    "member": "living_atlas:objectid/58307",
    "source_url": "https://ltmgh.com/contact-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -955,7 +955,7 @@
    "member": "osm:node/7225067284",
    "source_url": "https://tnmcnair.edu.in/contact-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -963,7 +963,7 @@
    "member": "living_atlas:objectid/68102",
    "source_url": "https://tnmcnair.edu.in/contact-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -971,7 +971,7 @@
    "member": "osm:way/803325198",
    "source_url": "https://gmcjjh.edu.in/contact-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null
   },
   {
@@ -979,7 +979,7 @@
    "member": "living_atlas:objectid/4336",
    "source_url": "https://gmcjjh.edu.in/contact-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null
   },
   {
@@ -987,7 +987,7 @@
    "member": "living_atlas:objectid/4351",
    "source_url": "https://gmcjjh.edu.in/contact-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null
   },
   {
@@ -995,7 +995,7 @@
    "member": "osm:way/1126013369",
    "source_url": "https://hbtmc.edu.in/contact-us",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null
   },
   {
@@ -1003,7 +1003,7 @@
    "member": "osm:way/554967613",
    "source_url": "https://dmer.maharashtra.gov.in/english/wp-content/uploads/2024/07/CPS_Provisional-Contact-details-of-Government-Institution-for-Academic-Year-2023-24.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null
   },
   {
@@ -1011,7 +1011,7 @@
    "member": "living_atlas:objectid/4298",
    "source_url": "https://dmer.maharashtra.gov.in/english/wp-content/uploads/2024/07/CPS_Provisional-Contact-details-of-Government-Institution-for-Academic-Year-2023-24.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null
   },
   {
@@ -1019,7 +1019,7 @@
    "member": "osm:node/14173965274",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/SethVCGandhiMAVoraMunicipalGeneralHospital/RTI%20Manuals/SethVCGandhiMAVoraMunicipalGeneralHospital_RTI_E02.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -1027,7 +1027,7 @@
    "member": "osm:way/665481038",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -1035,7 +1035,7 @@
    "member": "living_atlas:objectid/67374",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -1043,7 +1043,7 @@
    "member": "living_atlas:objectid/4299",
    "source_url": "https://rgmctmc.edu.in/contact/",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": "ConnectError"
   },
   {
@@ -1051,7 +1051,7 @@
    "member": "osm:node/7225067201",
    "source_url": "https://rgmctmc.edu.in/contact/",
    "status": "not_reachable",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": "ConnectError"
   },
   {
@@ -1059,7 +1059,7 @@
    "member": "osm:way/411617420",
    "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Shatabdi%20Hospital%20Govandi/RTI%20Manuals/SHATABDI_RTI_E_01.pdf",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:50+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -1067,7 +1067,7 @@
    "member": "osm:way/113716576",
    "source_url": "https://www.hindujahospital.com/locate-us/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -1075,7 +1075,7 @@
    "member": "osm:way/31144296",
    "source_url": "https://www.lilavatihospital.com/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   },
   {
@@ -1083,7 +1083,7 @@
    "member": "osm:way/150491109",
    "source_url": "https://www.kokilabenhospital.com/contacts/mapsanddirection.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:18+00:00",
    "error": null
   },
   {
@@ -1091,7 +1091,7 @@
    "member": "osm:way/353408201",
    "source_url": "https://www.jupiterhospital.com/specialities/thane/cardiology-thane/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -1099,7 +1099,7 @@
    "member": "osm:way/150485811",
    "source_url": "https://www.jaslokhospital.net/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -1107,7 +1107,7 @@
    "member": "osm:way/207324961",
    "source_url": "https://www.bombayhospital.com/emergency",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -1115,7 +1115,7 @@
    "member": "osm:way/288446227",
    "source_url": "https://www.rfhospital.org/contact-us",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:23+00:00",
    "error": null
   },
   {
@@ -1123,7 +1123,7 @@
    "member": "osm:way/31213763",
    "source_url": "https://holyfamilyhospital.in/speciality/emergency-medicine",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null
   },
   {
@@ -1131,7 +1131,7 @@
    "member": "osm:way/353801910",
    "source_url": "https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null
   },
   {
@@ -1139,7 +1139,7 @@
    "member": "osm:node/7054096515",
    "source_url": "https://www.burns-india.com/our-address/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -1147,7 +1147,7 @@
    "member": "osm:way/1289063015",
    "source_url": "https://www.wockhardthospitals.com/mumbai/",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:23+00:00",
    "error": null
   },
   {
@@ -1155,7 +1155,7 @@
    "member": "osm:way/1289053364",
    "source_url": "https://www.masinahospital.com/contact-us",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   }
  ],
@@ -1165,7 +1165,7 @@
    "kind": "flooding",
    "source_url": "https://www.mid-day.com/mumbai/mumbai-news/article/mumbai-heavy-rain-floods-hindmata-gandhi-market-andheri-subway-again-23594220",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:52+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -1173,7 +1173,7 @@
    "kind": "flooding",
    "source_url": "https://www.freepressjournal.in/mumbai/mumbai-bmc-plans-to-set-up-lidar-based-flood-detection-system-at-citys-chronic-waterlogging-spots-like-hindmata-gandhi-market-andheri-subway",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -1181,7 +1181,7 @@
    "kind": "flooding",
    "source_url": "https://www.hindustantimes.com/mumbai-news/bmc-s-monsoon-preparedness-claim-goes-down-the-drain-as-malad-subway-floods/story-F1ES2nsN1hSIBobA3IWXOK.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -1189,7 +1189,7 @@
    "kind": "flooding",
    "source_url": "https://www.hindustantimes.com/mumbai-news/bmc-s-monsoon-preparedness-claim-goes-down-the-drain-as-malad-subway-floods/story-F1ES2nsN1hSIBobA3IWXOK.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -1197,7 +1197,7 @@
    "kind": "flooding",
    "source_url": "https://www.hindustantimes.com/mumbai/bmc-identifies-270-spots-prone-to-flooding/story-DYuwBTbfT3sL8vdUjdhXnN.html",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null
   },
   {
@@ -1205,7 +1205,7 @@
    "kind": "flooding",
    "source_url": "https://www.freepressjournal.in/mumbai/mumbai-monsoon-preparedness-bmc-proposes-110-crore-dewatering-pump-plan-to-tackle-flooding-at-key-waterlogging-hotspots",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -1213,7 +1213,7 @@
    "kind": "flooding",
    "source_url": "https://www.mid-day.com/mumbai/mumbai-news/article/mumbai-andheri-subway-shut-10-times-in-july-over-flooding-23586179",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:51+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -1221,7 +1221,7 @@
    "kind": "location",
    "source_url": "https://www.mid-day.com/mumbai/mumbai-news/article/mumbai-rains-andheri-subway-shut-twice-due-to-waterlogging-water-stock-in-lakes-rises-23295194",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:53+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null
   },
   {
@@ -1229,7 +1229,7 @@
    "kind": "flooding",
    "source_url": "https://www.freepressjournal.in/mumbai/mumbai-bmc-plans-to-set-up-lidar-based-flood-detection-system-at-citys-chronic-waterlogging-spots-like-hindmata-gandhi-market-andheri-subway",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -1237,7 +1237,7 @@
    "kind": "flooding",
    "source_url": "https://www.freepressjournal.in/mumbai/mumbai-monsoon-preparedness-bmc-proposes-110-crore-dewatering-pump-plan-to-tackle-flooding-at-key-waterlogging-hotspots",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null
   },
   {
@@ -1245,482 +1245,526 @@
    "kind": "flooding",
    "source_url": "https://www.freepressjournal.in/mumbai/mumbai-monsoon-preparedness-bmc-proposes-110-crore-dewatering-pump-plan-to-tackle-flooding-at-key-waterlogging-hotspots",
    "status": "verified",
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
+   "error": null
+  }
+ ],
+ "tunnel_reports": [
+  {
+   "tunnel_key": "coastal_road_southbound",
+   "kind": "no_signal_reported",
+   "source_url": "https://timesofindia.indiatimes.com/city/mumbai/why-no-mobile-connectivity-in-coastal-road-tunnel/articleshow/109549157.cms",
+   "status": "verified",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
+   "error": null
+  },
+  {
+   "tunnel_key": "coastal_road_southbound",
+   "kind": "no_signal_reported",
+   "source_url": "https://indianexpress.com/article/cities/mumbai/mumbai-coastal-road-first-accident-car-hitting-tunnel-wall-9251957/",
+   "status": "verified",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
+   "error": null
+  },
+  {
+   "tunnel_key": "coastal_road_both",
+   "kind": "antennas_planned",
+   "source_url": "https://www.lokmattimes.com/mumbai/mumbai-coastal-road-tunnel-to-offer-improved-internet-and-cellular-services-for-drivers-and-passengers-a514/",
+   "status": "verified",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null
   }
  ],
  "pages": {
   "https://bombayhospital.com/services/neurosurgery": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null,
    "text_sha256": "6428b6ff1888bd993bbb59c68fe9ea8ad9f649fb82e7446912b65d5619282625"
   },
   "https://dmer.maharashtra.gov.in/english/wp-content/uploads/2024/07/CPS_Provisional-Contact-details-of-Government-Institution-for-Academic-Year-2023-24.pdf": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null,
    "text_sha256": "8155afff8572576017519a98794cd3b79ad6ef23499d53739f968e8691c7db5f"
   },
   "https://gmcjjh.edu.in/contact-us/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null,
    "text_sha256": "fce3772f60c45368904616362d0d5f4f617b06a09e4d3a0ceea7d91ce7856192"
   },
   "https://gmcjjh.edu.in/jj-hospital-opd-information/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null,
    "text_sha256": "ff3198c649606ee68634f6c222a39e3e25066513b2323a9d5a3d2c14568108d0"
   },
   "https://hbtmc.edu.in/contact-us": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null,
    "text_sha256": "e92aecc5aa3ab329ddb684df5e98edb5cd719d5fe96cc39090cf312ab546dc3a"
   },
   "https://hbtmc.edu.in/hospital": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null,
    "text_sha256": "51cc8ab497777f6c0ca856267cc3862801917d107ee80d445d65359dad29b20e"
   },
   "https://holyfamilyhospital.in/blog/what-is-a-hybrid-cath-lab-and-why-is-it-safer-for-heart-patients": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null,
    "text_sha256": "846eec6fe0b523cb8805fa0bf7d82fafb8fb97af2716b6d0f192370a1fb9deb4"
   },
   "https://holyfamilyhospital.in/blog/where-do-you-go-in-times-of-a-medical-emergency": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:44+00:00",
+   "fetched_at": "2026-12-12T13:40:12+00:00",
    "error": null,
    "text_sha256": "b3847f16cb9ce883b604a833013f033bef304da18d48db3dad221cfe0c91be80"
   },
   "https://holyfamilyhospital.in/speciality/emergency-medicine": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null,
    "text_sha256": "d584fe97ea72c18fb0b8b228ed73916b485226ed891514e0236463cd14a10551"
   },
+  "https://indianexpress.com/article/cities/mumbai/mumbai-coastal-road-first-accident-car-hitting-tunnel-wall-9251957/": {
+   "http_status": 200,
+   "fetched_at": "2026-12-12T13:40:13+00:00",
+   "error": null,
+   "text_sha256": "13b1c669e83ad35523b30cbebdb61238a2ec0e3c9fba2b70f1ebda6e2e990c5f"
+  },
   "https://jaslokhospital.net/emergency-medicine": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null,
    "text_sha256": "d6e104da6553f8c8027f4a0a5ea875bb387740bc902de8898003410cb7a136e6"
   },
   "https://ltmgh.com/about-ltmgh/blood-bank/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null,
-   "text_sha256": "573d69341a36a94a1fed47724cc7659cb6f47fd716433c917b0200a4795cf833"
+   "text_sha256": "68a15e59ec7f50f9d15170610c9eb6cd03cca173dbbf7075d07c4f3b10e57926"
   },
   "https://ltmgh.com/citizen-charter/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null,
-   "text_sha256": "23b1c997e10b1b52da695199e5f8bd25b8b21c57ba6ffa6e616c00fa3d76a285"
+   "text_sha256": "f0530afe1eee1fcd69bb3778e1265f94cb8b977213787a5a1a497d832a590de9"
   },
   "https://ltmgh.com/contact-us/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null,
-   "text_sha256": "f6b9881639159f4d819052b16e8429be78819e52fd45f6d4dcfee6b7c1a8a38f"
+   "text_sha256": "0ab1b023e29c841fd8bc3ec6e62ddf08919f723415ee20912e40fa71243598e7"
   },
   "https://ltmgh.com/hospital-departments/cardiology/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null,
-   "text_sha256": "a0624bd0a4387ddede9a1282313e2edf5ccf328bcf9f6627a7030649e52d3b29"
+   "text_sha256": "15d80353cedee35efe678a94095c17be5c58e5dfdd6186dfe4eff25b226364b7"
   },
   "https://ltmgh.com/hospital-departments/neurosurgery/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null,
-   "text_sha256": "470e8ce1131cf30d3a2c5af7b156ee38e2d42bf3e71e53fff5df9e13115e0ec4"
+   "text_sha256": "9a6422cbe6e338ca6d9063b69b5e1b28a38201635f063d80d338c576da4d9011"
   },
   "https://ltmgh.com/hospital-departments/surgery/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null,
-   "text_sha256": "e97f8147d08156503c6d02c68684663ffb5bc1fcd3e58b4dcac9cf71cd03f855"
+   "text_sha256": "b1c0634c0475bd5e3ee72d3d37007f77cfc6bfd0f14fc1c2d034a770e451eeb9"
   },
   "https://rgmctmc.edu.in/about/other-services/blood-bank/": {
    "http_status": null,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": "ConnectError",
    "text_sha256": null
   },
   "https://rgmctmc.edu.in/contact/": {
    "http_status": null,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": "ConnectError",
    "text_sha256": null
   },
+  "https://timesofindia.indiatimes.com/city/mumbai/why-no-mobile-connectivity-in-coastal-road-tunnel/articleshow/109549157.cms": {
+   "http_status": 200,
+   "fetched_at": "2026-12-12T13:40:13+00:00",
+   "error": null,
+   "text_sha256": "c1b64eae3a0c53cb93e5fcb4181ba9a883dfadbf2d6467a547b53e2e579adf04"
+  },
   "https://tnmcnair.edu.in/blood-bank/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:13+00:00",
    "error": null,
-   "text_sha256": "5f42c073e30c32013a783f042219533569cff257020b6faf9a6fac899f422f0d"
+   "text_sha256": "aaa04aeefe330a9156887cf24bc8a1a899509d9eaed3a22dceee9cd99c142ea0"
   },
   "https://tnmcnair.edu.in/contact-us/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null,
-   "text_sha256": "38d26ac813558ae581c682cf7b7ad7bd24e22eda1513d98de4cee19d9e81bb6d"
+   "text_sha256": "d880268ab42ddf8c3c0dfa7ca18ce01064038a057c24536b91031aaaebc5b2d7"
   },
   "https://tnmcnair.edu.in/pgmsr/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null,
-   "text_sha256": "ca9eaa5db85e46ae2ceea5359d570b855592099c28a8ee6386b1463e749205bf"
+   "text_sha256": "72d698e9a4884a9f7ab959d86daf4c16c56e689d4e86641bbdad0780e28ec0ab"
   },
   "https://www.apollohospitals.com/apollo-in-the-news/apollo-hospitals-launches-a-state-of-the-art-world-class-contemporary": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null,
    "text_sha256": "08b16735180475a78b1210e490a7dc2a2681abc9da7d5b0ce211c7c9dd26fd55"
   },
   "https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:45+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null,
    "text_sha256": "45f9a79ba66ae6ec22c831d338dad58086f2fa5e4a78788f4da52da282ac90f3"
   },
   "https://www.apollohospitals.com/mumbai/clinical-excellence/neurosciences": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null,
    "text_sha256": "8a9a4cf03c544bad22c9201379710e8fe41e9d28e9279a03b170fd51e1c2a149"
   },
   "https://www.bombayhospital.com/emergency": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null,
    "text_sha256": "889150a52642f92b22a297a20e3472be7c0c809a3c495fc59daec349eaf93b88"
   },
   "https://www.bombayhospital.com/services/cardiology": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:14+00:00",
    "error": null,
    "text_sha256": "b65681792b888b610b9827cf2b1ecefa06e15a0cb6f2901f8b8149d50d56b0d2"
   },
   "https://www.bombayhospital.com/services/stroke-treatment-mumbai": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null,
    "text_sha256": "8f9e9acd6b66039910a6ea2157099bfe4a315868f33cf70c9554842d85992cd0"
   },
   "https://www.burns-india.com/abthsp.htm": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null,
    "text_sha256": "516255343844829b8400dd2cbe74c3e20d5ab3c8aebf6cfe6447237af3f4b30d"
   },
   "https://www.burns-india.com/our-address/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null,
    "text_sha256": "068feddabc3a1bb2da03119ac6724f492c3866ebc1393889eb26207ccd660de3"
   },
   "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai": {
    "http_status": 403,
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": "HTTP 403",
    "text_sha256": null
   },
   "https://www.freepressjournal.in/mumbai/mumbai-bmc-plans-to-set-up-lidar-based-flood-detection-system-at-citys-chronic-waterlogging-spots-like-hindmata-gandhi-market-andheri-subway": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null,
    "text_sha256": "33026087af737d181926c865e3305a833fbdd5ddd74d75878924add7e210b0f5"
   },
   "https://www.freepressjournal.in/mumbai/mumbai-monsoon-preparedness-bmc-proposes-110-crore-dewatering-pump-plan-to-tackle-flooding-at-key-waterlogging-hotspots": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null,
    "text_sha256": "7ae6ed6cf198fac7351cad5241f1656a319c0fd261902bb1f390d1e5c2092aca"
   },
   "https://www.freepressjournal.in/mumbai/mumbai-news-night-time-ct-scan-unavailability-raises-safety-concerns-at-jogeshwari-trauma-hospital-due-to-technician-shortage": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null,
    "text_sha256": "4463677fde93263d2044b96fdc0f2c4f0c64c518c80e2f7c9299f7f9b5cdf278"
   },
   "https://www.hindujahospital.com/locate-us/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null,
    "text_sha256": "a09cb0a8fe6ac12fcf0f149dfd645d105bafbaa8b12061764fa6b0c93cec1ac5"
   },
   "https://www.hindujahospital.com/speciality/centre-cardiac-care/cardiology/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:46+00:00",
+   "fetched_at": "2026-12-12T13:40:15+00:00",
    "error": null,
    "text_sha256": "8a1b3961daf87a7a7708612dd3b7272fa7b56fbe84351705d8f5a20f3bd27ba3"
   },
   "https://www.hindujahospital.com/speciality/emergency/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null,
    "text_sha256": "f8375b368c05f853992ae58a08b7d8be4b778b69d6d5d8b571f37f419edd2909"
   },
   "https://www.hindujahospital.com/speciality/interventional-radiology/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null,
    "text_sha256": "c7f5a5435cebfbad1e71d2cc9e03eabfb3ac150900d4e46c52434565209d66d4"
   },
   "https://www.hindustantimes.com/mumbai-news/bmc-s-monsoon-preparedness-claim-goes-down-the-drain-as-malad-subway-floods/story-F1ES2nsN1hSIBobA3IWXOK.html": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null,
    "text_sha256": "87b3f28cc68ce77a04f764e894e4ebaba211bac9cddd093eb082496a279b8bef"
   },
   "https://www.hindustantimes.com/mumbai/bmc-identifies-270-spots-prone-to-flooding/story-DYuwBTbfT3sL8vdUjdhXnN.html": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null,
    "text_sha256": "980a2299846945f04f3269878421902c017153dc84de208bd426139bd4472ea0"
   },
   "https://www.jaslokhospital.net/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null,
    "text_sha256": "075e8c60002e7d9c795489dace5d7a5a0ca37fd6bb24c3bf110a3f5d331dd9ac"
   },
   "https://www.jupiterhospital.com/specialities/thane/cardiology-thane/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null,
    "text_sha256": "a26f30bdf178da513d343a5a67d0d6df15f4b896f2e2acad25a7de8e9d7632a4"
   },
   "https://www.jupiterhospital.com/specialities/thane/neurology-thane/stroke-management/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:16+00:00",
    "error": null,
    "text_sha256": "412c657b56ad9f0c6d87b816ea96590745fa173f35b0bfab72de6425b626fa42"
   },
   "https://www.jupiterhospital.com/specialities/thane/paediatrics-thane/paediatric-emergency-care/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null,
    "text_sha256": "c10aa33d4fc13e77bb752a9d80bffd121357960d0ceacd58b4797682409ef1e1"
   },
   "https://www.kem.edu/cardiology": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null,
-   "text_sha256": "c33313a0cd975cf8992f58a78f100530e2f63034a63aa986a82a2caa6165b1dd"
+   "text_sha256": "e1410ef3863834f7c4c5220d7321fa561481675cd9a8c024b86cbb83b83319c0"
   },
   "https://www.kem.edu/neonatology": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null,
-   "text_sha256": "365db6174fe66e61d5e78a1b7915a758a50d4c376f81f05510cae39ce1b18efd"
+   "text_sha256": "3d1edb03e5c68c4c04fb06b462b58bb9fc4f73feffa904a230c0c9e4b41e0ab8"
   },
   "https://www.kem.edu/neurosurgery": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null,
-   "text_sha256": "f0626d43176099f237a9b1444f8f898b914ff82b9ec2d25ff865a53bfdf794d9"
+   "text_sha256": "d3ac0c346ccaf2799816be90c1e670e5f557b0545687c1094a76c700efb84221"
   },
   "https://www.kem.edu/opd-timings": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null,
-   "text_sha256": "8ff3697291e79221c358c8538d000492b2c429b289c2a80b9237011c30bc3c0a"
+   "text_sha256": "c41ccc32d94679a961388a6972c11d9aec2ee34f7e93554db757b6fe8ee60d44"
   },
   "https://www.kem.edu/plastic-surgery": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:47+00:00",
+   "fetched_at": "2026-12-12T13:40:17+00:00",
    "error": null,
-   "text_sha256": "e63181ba361009df1cef688fe58bd400197f83369f0f1a054dc96dd03e0eaa5e"
+   "text_sha256": "1f6d4d900edbf6f14a71a579adf4ea8eba871868a0c5770a4565e4092ac4351e"
   },
   "https://www.kokilabenhospital.com/contacts/mapsanddirection.html": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:18+00:00",
    "error": null,
    "text_sha256": "e0b14220f68f300b01f5604be5131eb7538426ed5da8702568d445981954bc88"
   },
   "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_accidentemergency.html": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:18+00:00",
    "error": null,
    "text_sha256": "4604f6532b60b55779009522ed0806a49b7cddcfa45c94e302f6bdf1a7fbae08"
   },
   "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_cardiacsciences.html": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:18+00:00",
    "error": null,
    "text_sha256": "0c0a05410b18d82a1b8f50b76296d38ce145e0fdaaa70094388fdba11702f3f8"
   },
   "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_criticalcare.html": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null,
    "text_sha256": "2b1ded9ca02575c34dbe2d8fc9091ff69c644a0be954dbf018cc166fb0ca88c7"
   },
   "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_neurosciences/stroke.html": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null,
    "text_sha256": "b9b63cb8b658f80afeea774cb39f98578dfc7d0b62122fee9864752e8aa1051c"
   },
   "https://www.lilavatihospital.com/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null,
    "text_sha256": "4cca8e00eb30a4f734b0944d0fee50b879684734dd7e28c320dacc3babdd51c2"
   },
   "https://www.lilavatihospital.com/patients-care/floor-directory": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:48+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null,
    "text_sha256": "60c24626125344d6ab78fc8827251b38e9089be4a8cd5611009003054c27696e"
   },
   "https://www.lilavatihospital.com/services/accident--emergency-department": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null,
    "text_sha256": "b26b959c3cb70218fd14d4f258fa4dd8a25b718131e7739c0bc9fb1d682ff36b"
   },
+  "https://www.lokmattimes.com/mumbai/mumbai-coastal-road-tunnel-to-offer-improved-internet-and-cellular-services-for-drivers-and-passengers-a514/": {
+   "http_status": 200,
+   "fetched_at": "2026-12-12T13:40:19+00:00",
+   "error": null,
+   "text_sha256": "48c65d8621bf808aa372f671fa6f636210b48136deb106911b476ed8558cb444"
+  },
   "https://www.masinahospital.com/contact-us": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null,
    "text_sha256": "ff6b7f36947ac9c4f2802a7712e35dfdde9ea128ffab650f4777dad5261e4036"
   },
   "https://www.masinahospital.com/department-pages/emergency-medical-services": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:19+00:00",
    "error": null,
    "text_sha256": "feb54ebb2e3f44db1008b0d0461f2b49ed96bf74792dee728c3d99ec5aa0586e"
   },
   "https://www.masinahospital.com/inpatient-care": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null,
    "text_sha256": "d32b4b8d988f00d56efc5799736f0f3503014cbcbdba1ecd4b36d35ac658fb69"
   },
   "https://www.masinahospital.com/masina-campus": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null,
    "text_sha256": "e4c3d3b51724b2578cec11450fba2b70a581e1e381f1a0684d9d9d522642fd92"
   },
   "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/B.Y.L.Nair%20Hospital/RTI%20Manuals/B.Y.L.Nair_Hosp_RTI_E02.pdf": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null,
    "text_sha256": "7754721eb2ca698ce3f61dda4ebed7848e7f5f5008870c8eca92b429c452504c"
   },
   "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Cooper%20Hospital/RTI%20Manuals/Cooper_RTI_E02.pdf": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null,
    "text_sha256": "7467cf2bcb82288e4aee8560bc701061e1a0605d52441ee34813358852fddddc"
   },
   "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null,
    "text_sha256": "3a27534e6d40e471925c6bcdf5180ae3c8aafc8c988428c107087e1e5629434c"
   },
   "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/SethVCGandhiMAVoraMunicipalGeneralHospital/RTI%20Manuals/SethVCGandhiMAVoraMunicipalGeneralHospital_RTI_E02.pdf": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:49+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null,
    "text_sha256": "d0526cf0817a788c177edbea4c0166557bafab64f977906328e566dc9e314e7c"
   },
   "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Shatabdi%20Hospital%20Govandi/RTI%20Manuals/SHATABDI_RTI_E_01.pdf": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:50+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null,
    "text_sha256": "1344a38d8b1fc13ff50db77bcb5344fff28ae56dc812e50764f64e13da343e37"
   },
   "https://www.mcgm.gov.in/irj/portal/anonymous/qlgskemhosp1?guest_user=english": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:51+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null,
    "text_sha256": "c278f90d128cf1f055dc17ad9daf0f9e01e2c46b9af14f6b5c3ba88e98faee55"
   },
   "https://www.mid-day.com/mumbai/mumbai-news/article/mumbai-andheri-subway-shut-10-times-in-july-over-flooding-23586179": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:51+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null,
    "text_sha256": "d0dcb3768d68653dd00531ca7b1763aeb9b8c72f9ced165328a7313152f1a65b"
   },
   "https://www.mid-day.com/mumbai/mumbai-news/article/mumbai-heavy-rain-floods-hindmata-gandhi-market-andheri-subway-again-23594220": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:52+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null,
    "text_sha256": "0dc2019d63cd03bf59a7db6341603d1a78cae0f477c3ceae346d9c548fddaf13"
   },
   "https://www.mid-day.com/mumbai/mumbai-news/article/mumbai-rains-andheri-subway-shut-twice-due-to-waterlogging-water-stock-in-lakes-rises-23295194": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:53+00:00",
+   "fetched_at": "2026-12-12T13:40:20+00:00",
    "error": null,
    "text_sha256": "93863f01dee957ff978af6bc42ab771f58ba404a76c6cc1e5f9f4b26e0f09986"
   },
   "https://www.nanavatimaxhospital.org/our-specialities/accident-and-emergency": {
    "http_status": 403,
-   "fetched_at": "2026-12-12T13:34:53+00:00",
+   "fetched_at": "2026-12-12T13:40:21+00:00",
    "error": "HTTP 403",
    "text_sha256": null
   },
   "https://www.nanavatimaxhospital.org/our-specialities/centre-for-neurosciences": {
    "http_status": 403,
-   "fetched_at": "2026-12-12T13:34:53+00:00",
+   "fetched_at": "2026-12-12T13:40:21+00:00",
    "error": "HTTP 403",
    "text_sha256": null
   },
   "https://www.nanavatimaxhospital.org/our-specialities/heart-institute": {
    "http_status": 403,
-   "fetched_at": "2026-12-12T13:34:53+00:00",
+   "fetched_at": "2026-12-12T13:40:21+00:00",
    "error": "HTTP 403",
    "text_sha256": null
   },
   "https://www.nanavatimaxhospital.org/our-specialities/stroke-unit": {
    "http_status": 403,
-   "fetched_at": "2026-12-12T13:34:54+00:00",
+   "fetched_at": "2026-12-12T13:40:22+00:00",
    "error": "HTTP 403",
    "text_sha256": null
   },
   "https://www.rfhospital.org/care-centres/cardiac-sciences/cardiology": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:54+00:00",
+   "fetched_at": "2026-12-12T13:40:22+00:00",
    "error": null,
    "text_sha256": "7adbd82b57dadccd052072e00363ed84319d17080a636787d4de3027e9aecd59"
   },
   "https://www.rfhospital.org/care-centres/critical-care-emergency-medicine/emergency-medical-services": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:22+00:00",
    "error": null,
    "text_sha256": "b2fe215ed3596f9ec40847729e515d05e94d1e98a19a8bb6aa0a4c01efec957b"
   },
   "https://www.rfhospital.org/care-centres/neuro-sciences/neurology": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:23+00:00",
    "error": null,
    "text_sha256": "c87f1ed2f09e0933740d15c25d8b666c97173fb377dfb51ead30bfbcffe858e1"
   },
   "https://www.rfhospital.org/care-centres/obstetrics-gynaecology": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:23+00:00",
    "error": null,
    "text_sha256": "87727dbe1613441aed59dbf98c3ac6eb08fb2088b9ce2b8fd6abef5a99ba1778"
   },
   "https://www.rfhospital.org/contact-us": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:23+00:00",
    "error": null,
    "text_sha256": "7eb80e15ad1b427f1595665d70deab23b675983f5abaceb36db483c5a23c3ed8"
   },
   "https://www.wockhardthospitals.com/mumbai/": {
    "http_status": 200,
-   "fetched_at": "2026-12-12T13:34:55+00:00",
+   "fetched_at": "2026-12-12T13:40:23+00:00",
    "error": null,
    "text_sha256": "9fc04d2c7834c6da1de74ff312bf6e7d1480addc02e4b4788a5284df77a62722"
   }

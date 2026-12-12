@@ -1,0 +1,6493 @@
+{
+ "type": "FeatureCollection",
+ "provenance": {
+  "id": "deadzones",
+  "name": "SANKET road tunnels (possible GPS / mobile-signal loss), from OpenStreetMap",
+  "kind": "computed",
+  "built_at": "2026-12-12T13:40:49+00:00",
+  "tool": "pyosmium 4.4.0; scripts/build_deadzones.py",
+  "inputs": {
+   "osm": {
+    "file": "routing/mmr.osm.pbf",
+    "licence": "ODbL 1.0 (OpenStreetMap contributors)",
+    "see": "data/sources/osm_extract.json"
+   },
+   "curated": {
+    "file": "data/curated/tunnel_reports.csv",
+    "kind": "real (dated reports with source URL and verbatim quote)",
+    "machine_checked_at": "2026-12-12T13:40:27+00:00",
+    "checks": "data/sources/curated_checks.json"
+   }
+  },
+  "rule": "highway in a road class (scripts/tunnels.py ROAD_HIGHWAYS) and tunnel=yes; ways sharing a node form one bore; tunnel=building_passage, footways and culverts are not included",
+  "signal_rule": "signal.current is always 'unknown'; dated reports are listed, never turned into a current claim",
+  "counts": {
+   "tunnel_bores": 140,
+   "osm_ways": 147,
+   "bores_over_100_m": 19,
+   "bores_with_reports": 2,
+   "skipped_tunnel_ways": {
+    "highway=construction": 13,
+    "highway=cycleway": 9,
+    "highway=footway": 93,
+    "highway=path": 2,
+    "highway=pedestrian": 13,
+    "highway=steps": 6,
+    "highway=track": 8,
+    "not a road (railway, waterway, ...)": 672,
+    "tunnel=building_passage": 410,
+    "tunnel=passage": 1
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "t:way/1078682564",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.79952,
+       18.9600605
+      ],
+      [
+       72.7996711,
+       18.959662
+      ],
+      [
+       72.7999891,
+       18.9590975
+      ],
+      [
+       72.8002792,
+       18.9588221
+      ],
+      [
+       72.8004929,
+       18.9586524
+      ],
+      [
+       72.8008575,
+       18.9584196
+      ],
+      [
+       72.8013894,
+       18.9581436
+      ],
+      [
+       72.8018309,
+       18.9579769
+      ],
+      [
+       72.8029092,
+       18.9576256
+      ],
+      [
+       72.806529,
+       18.9564464
+      ],
+      [
+       72.8094405,
+       18.9554538
+      ],
+      [
+       72.810296,
+       18.9551309
+      ],
+      [
+       72.8119379,
+       18.9544718
+      ],
+      [
+       72.8134206,
+       18.9538389
+      ],
+      [
+       72.8140998,
+       18.9535231
+      ],
+      [
+       72.8148937,
+       18.9530918
+      ],
+      [
+       72.815693,
+       18.9525946
+      ],
+      [
+       72.8164516,
+       18.9520689
+      ],
+      [
+       72.8173273,
+       18.9513878
+      ],
+      [
+       72.8176116,
+       18.9511674
+      ],
+      [
+       72.8188459,
+       18.949986
+      ],
+      [
+       72.8194942,
+       18.9492898
+      ],
+      [
+       72.8201585,
+       18.9484835
+      ],
+      [
+       72.820675,
+       18.9478187
+      ],
+      [
+       72.8220523,
+       18.9458749
+      ]
+     ],
+     [
+      [
+       72.7996315,
+       18.9627392
+      ],
+      [
+       72.7995412,
+       18.9623762
+      ],
+      [
+       72.7994413,
+       18.9619525
+      ],
+      [
+       72.7993409,
+       18.961364
+      ],
+      [
+       72.7993573,
+       18.9610522
+      ],
+      [
+       72.7994184,
+       18.9606339
+      ],
+      [
+       72.79952,
+       18.9600605
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Mumbai Coastal Road",
+    "length_m": 3243,
+    "highways": [
+     "motorway"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1078682564",
+      "url": "https://www.openstreetmap.org/way/1078682564",
+      "name": "Mumbai Coastal Road",
+      "highway": "motorway",
+      "oneway": "yes",
+      "length_m": 2941
+     },
+     {
+      "ref": "way/1266293268",
+      "url": "https://www.openstreetmap.org/way/1266293268",
+      "name": "Mumbai Coastal Road",
+      "highway": "motorway",
+      "oneway": "yes",
+      "length_m": 302
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": [
+      {
+       "finding": "no_signal_reported",
+       "reported_on": "2024-04-04",
+       "source_url": "https://indianexpress.com/article/cities/mumbai/mumbai-coastal-road-first-accident-car-hitting-tunnel-wall-9251957/",
+       "quote": "could not get mobile network inside the tunnel and the emergency communication system was not easily visible",
+       "checked_on": "2026-12-12",
+       "note": "Eyewitness at the first accident in the south-bound tunnel (PTI).",
+       "machine_check": "verified"
+      },
+      {
+       "finding": "no_signal_reported",
+       "reported_on": "2024-04-24",
+       "source_url": "https://timesofindia.indiatimes.com/city/mumbai/why-no-mobile-connectivity-in-coastal-road-tunnel/articleshow/109549157.cms",
+       "quote": "The newly opened south-bound coastal road tunnel does not support seamless mobile connectivity and motorists cannot even access emergency services during the 5-10 minute ride from Breach Candy to Marine Drive",
+       "checked_on": "2026-12-12",
+       "note": "DoT letter to BMC dated 2024-03-15. Southbound bore = the OSM ways running north-west to south-east (towards Marine Drive), oneway=yes.",
+       "machine_check": "verified"
+      },
+      {
+       "finding": "antennas_planned",
+       "reported_on": "2024-05-20",
+       "source_url": "https://www.lokmattimes.com/mumbai/mumbai-coastal-road-tunnel-to-offer-improved-internet-and-cellular-services-for-drivers-and-passengers-a514/",
+       "quote": "These communication services will soon be operational in both tunnels of the project to plug this loophole. The civic body is trying to make the service operational by May 20.",
+       "checked_on": "2026-12-12",
+       "note": "No later report confirming that coverage works was found (searched 2026-12-12), so current signal is unknown.",
+       "machine_check": "verified"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/625655130",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8209953,
+       18.9468531
+      ],
+      [
+       72.8206073,
+       18.9474236
+      ],
+      [
+       72.8195594,
+       18.948742
+      ],
+      [
+       72.8186923,
+       18.9497075
+      ],
+      [
+       72.8183763,
+       18.9500725
+      ],
+      [
+       72.8177476,
+       18.950692
+      ],
+      [
+       72.8168282,
+       18.9514249
+      ],
+      [
+       72.8163897,
+       18.9517454
+      ],
+      [
+       72.8160155,
+       18.9519558
+      ],
+      [
+       72.8146809,
+       18.9527223
+      ],
+      [
+       72.8138087,
+       18.9531734
+      ],
+      [
+       72.8132752,
+       18.9534117
+      ],
+      [
+       72.8097405,
+       18.9548207
+      ],
+      [
+       72.8016444,
+       18.9576009
+      ],
+      [
+       72.8011695,
+       18.9578287
+      ],
+      [
+       72.8006923,
+       18.9581103
+      ],
+      [
+       72.800103,
+       18.9585443
+      ],
+      [
+       72.7997096,
+       18.9589834
+      ],
+      [
+       72.7993906,
+       18.9595605
+      ],
+      [
+       72.7992211,
+       18.9599657
+      ],
+      [
+       72.7991028,
+       18.9605802
+      ],
+      [
+       72.7990713,
+       18.9610745
+      ],
+      [
+       72.7990897,
+       18.9613825
+      ],
+      [
+       72.7992058,
+       18.9618418
+      ],
+      [
+       72.7994335,
+       18.9627863
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Mumbai Coastal Road",
+    "length_m": 3116,
+    "highways": [
+     "motorway"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/625655130",
+      "url": "https://www.openstreetmap.org/way/625655130",
+      "name": "Mumbai Coastal Road",
+      "highway": "motorway",
+      "oneway": "yes",
+      "length_m": 3116
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": [
+      {
+       "finding": "antennas_planned",
+       "reported_on": "2024-05-20",
+       "source_url": "https://www.lokmattimes.com/mumbai/mumbai-coastal-road-tunnel-to-offer-improved-internet-and-cellular-services-for-drivers-and-passengers-a514/",
+       "quote": "These communication services will soon be operational in both tunnels of the project to plug this loophole. The civic body is trying to make the service operational by May 20.",
+       "checked_on": "2026-12-12",
+       "note": "No later report confirming that coverage works was found (searched 2026-12-12), so current signal is unknown.",
+       "machine_check": "verified"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/42678311",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1781345,
+       18.9137946
+      ],
+      [
+       73.1706371,
+       18.9207272
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Bhatan Tunnel",
+    "length_m": 1103,
+    "highways": [
+     "motorway"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/42678311",
+      "url": "https://www.openstreetmap.org/way/42678311",
+      "name": "Bhatan Tunnel",
+      "highway": "motorway",
+      "oneway": "yes",
+      "length_m": 1103
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/42678309",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1709864,
+       18.9209959
+      ],
+      [
+       73.1780717,
+       18.9142639
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Bhatan Tunnel",
+    "length_m": 1056,
+    "highways": [
+     "motorway"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/42678309",
+      "url": "https://www.openstreetmap.org/way/42678309",
+      "name": "Bhatan Tunnel",
+      "highway": "motorway",
+      "oneway": "yes",
+      "length_m": 1056
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/975137055",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8517201,
+       19.313796
+      ],
+      [
+       72.8517735,
+       19.3137779
+      ],
+      [
+       72.8518462,
+       19.3136793
+      ],
+      [
+       72.8518915,
+       19.3135568
+      ],
+      [
+       72.8519471,
+       19.3132979
+      ],
+      [
+       72.8519862,
+       19.3130957
+      ],
+      [
+       72.8520236,
+       19.3129147
+      ],
+      [
+       72.8520475,
+       19.3128595
+      ],
+      [
+       72.8520986,
+       19.3128151
+      ]
+     ],
+     [
+      [
+       72.8520986,
+       19.3128151
+      ],
+      [
+       72.8521829,
+       19.3127924
+      ],
+      [
+       72.8524269,
+       19.3127893
+      ],
+      [
+       72.8526294,
+       19.3128639
+      ],
+      [
+       72.8529206,
+       19.3130371
+      ],
+      [
+       72.8531057,
+       19.3131094
+      ],
+      [
+       72.8536442,
+       19.3132916
+      ],
+      [
+       72.8539704,
+       19.313399
+      ],
+      [
+       72.8541026,
+       19.3134455
+      ]
+     ],
+     [
+      [
+       72.8541332,
+       19.3134191
+      ],
+      [
+       72.8540872,
+       19.3134039
+      ],
+      [
+       72.8531549,
+       19.3130781
+      ],
+      [
+       72.8529187,
+       19.3129928
+      ],
+      [
+       72.8528433,
+       19.3129401
+      ],
+      [
+       72.8527002,
+       19.3128537
+      ],
+      [
+       72.852519,
+       19.3127734
+      ],
+      [
+       72.8523861,
+       19.3127463
+      ],
+      [
+       72.8523308,
+       19.3127412
+      ],
+      [
+       72.8522601,
+       19.3127418
+      ],
+      [
+       72.8521337,
+       19.3127614
+      ],
+      [
+       72.8520488,
+       19.3127957
+      ],
+      [
+       72.8520031,
+       19.3128513
+      ],
+      [
+       72.8519673,
+       19.3129674
+      ],
+      [
+       72.8518894,
+       19.3133515
+      ],
+      [
+       72.8518265,
+       19.3136095
+      ],
+      [
+       72.8517866,
+       19.313695
+      ],
+      [
+       72.8517353,
+       19.3137584
+      ],
+      [
+       72.8517201,
+       19.313796
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 699,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/975137055",
+      "url": "https://www.openstreetmap.org/way/975137055",
+      "name": null,
+      "highway": "residential",
+      "oneway": "yes",
+      "length_m": 120
+     },
+     {
+      "ref": "way/1369187678",
+      "url": "https://www.openstreetmap.org/way/1369187678",
+      "name": null,
+      "highway": "residential",
+      "oneway": "yes",
+      "length_m": 226
+     },
+     {
+      "ref": "way/1391582615",
+      "url": "https://www.openstreetmap.org/way/1391582615",
+      "name": null,
+      "highway": "residential",
+      "oneway": "yes",
+      "length_m": 353
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/293083577",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9090438,
+       19.0390272
+      ],
+      [
+       72.909138,
+       19.0381092
+      ],
+      [
+       72.9090993,
+       19.0377867
+      ],
+      [
+       72.9090316,
+       19.0375031
+      ],
+      [
+       72.9089372,
+       19.0372195
+      ],
+      [
+       72.9087654,
+       19.0369382
+      ],
+      [
+       72.9085695,
+       19.0366569
+      ],
+      [
+       72.9083348,
+       19.0363664
+      ],
+      [
+       72.9080057,
+       19.0360828
+      ],
+      [
+       72.9077034,
+       19.0358747
+      ],
+      [
+       72.9073539,
+       19.0357017
+      ],
+      [
+       72.9062355,
+       19.0351537
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Eastern Freeway",
+    "length_m": 578,
+    "highways": [
+     "motorway"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/293083577",
+      "url": "https://www.openstreetmap.org/way/293083577",
+      "name": "Eastern Freeway",
+      "highway": "motorway",
+      "oneway": "yes",
+      "length_m": 578
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/152432229",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9064679,
+       19.0355445
+      ],
+      [
+       72.907223,
+       19.0359462
+      ],
+      [
+       72.9075579,
+       19.036112
+      ],
+      [
+       72.9078577,
+       19.0362929
+      ],
+      [
+       72.9081272,
+       19.036525
+      ],
+      [
+       72.908352,
+       19.0367586
+      ],
+      [
+       72.9085433,
+       19.0370179
+      ],
+      [
+       72.908698,
+       19.0372757
+      ],
+      [
+       72.9088045,
+       19.0375562
+      ],
+      [
+       72.9088678,
+       19.0378049
+      ],
+      [
+       72.908888,
+       19.0380801
+      ],
+      [
+       72.9088164,
+       19.0389746
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Eastern Freeway",
+    "length_m": 502,
+    "highways": [
+     "motorway"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/152432229",
+      "url": "https://www.openstreetmap.org/way/152432229",
+      "name": "Eastern Freeway",
+      "highway": "motorway",
+      "oneway": "yes",
+      "length_m": 502
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1463406293",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0554046,
+       18.9899228
+      ],
+      [
+       73.0552754,
+       18.9895609
+      ],
+      [
+       73.0552227,
+       18.9894779
+      ],
+      [
+       73.0551364,
+       18.9893993
+      ],
+      [
+       73.0525872,
+       18.9890379
+      ],
+      [
+       73.0524622,
+       18.9891147
+      ],
+      [
+       73.0520101,
+       18.9895337
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 419,
+    "highways": [
+     "trunk_link"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1463406293",
+      "url": "https://www.openstreetmap.org/way/1463406293",
+      "name": null,
+      "highway": "trunk_link",
+      "oneway": "yes",
+      "length_m": 419
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/591505564",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0086415,
+       19.1143911
+      ],
+      [
+       73.0097113,
+       19.1109591
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Mahape Underpass",
+    "length_m": 398,
+    "highways": [
+     "primary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/591505564",
+      "url": "https://www.openstreetmap.org/way/591505564",
+      "name": "Mahape Underpass",
+      "highway": "primary",
+      "oneway": "yes",
+      "length_m": 398
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1411373960",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.816871,
+       19.0129084
+      ],
+      [
+       72.8167527,
+       19.0123871
+      ],
+      [
+       72.8166746,
+       19.0120899
+      ],
+      [
+       72.8165879,
+       19.0119141
+      ],
+      [
+       72.8159987,
+       19.0112809
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 209,
+    "highways": [
+     "motorway_link"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1411373960",
+      "url": "https://www.openstreetmap.org/way/1411373960",
+      "name": null,
+      "highway": "motorway_link",
+      "oneway": "yes",
+      "length_m": 209
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1317555562",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.079123,
+       19.1566581
+      ],
+      [
+       73.0802496,
+       19.1569748
+      ]
+     ],
+     [
+      [
+       73.0791713,
+       19.1564072
+      ],
+      [
+       73.079123,
+       19.1566581
+      ]
+     ],
+     [
+      [
+       73.0802496,
+       19.1569748
+      ],
+      [
+       73.0800868,
+       19.1574319
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 205,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1317555562",
+      "url": "https://www.openstreetmap.org/way/1317555562",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 123
+     },
+     {
+      "ref": "way/1317555565",
+      "url": "https://www.openstreetmap.org/way/1317555565",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 28
+     },
+     {
+      "ref": "way/1317555566",
+      "url": "https://www.openstreetmap.org/way/1317555566",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 54
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1069540596",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0028618,
+       19.1376067
+      ],
+      [
+       73.0028247,
+       19.1376532
+      ],
+      [
+       73.0027868,
+       19.1377332
+      ],
+      [
+       73.0027593,
+       19.1378261
+      ],
+      [
+       73.0027244,
+       19.1378926
+      ],
+      [
+       73.002668,
+       19.1379331
+      ],
+      [
+       73.0021537,
+       19.1378708
+      ],
+      [
+       73.0019819,
+       19.1377896
+      ],
+      [
+       73.001915,
+       19.1377263
+      ],
+      [
+       73.0018879,
+       19.1376174
+      ],
+      [
+       73.0018736,
+       19.1373803
+      ],
+      [
+       73.0018437,
+       19.1372251
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 184,
+    "highways": [
+     "tertiary_link"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1069540596",
+      "url": "https://www.openstreetmap.org/way/1069540596",
+      "name": null,
+      "highway": "tertiary_link",
+      "oneway": null,
+      "length_m": 184
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/574007922",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9879569,
+       19.0702139
+      ],
+      [
+       72.9879363,
+       19.0697768
+      ],
+      [
+       72.9879225,
+       19.0697338
+      ],
+      [
+       72.9879033,
+       19.0696991
+      ],
+      [
+       72.9875813,
+       19.0692847
+      ],
+      [
+       72.9875098,
+       19.0691632
+      ],
+      [
+       72.9874919,
+       19.0691152
+      ],
+      [
+       72.98749,
+       19.0690621
+      ],
+      [
+       72.9875012,
+       19.0690002
+      ],
+      [
+       72.9875258,
+       19.0689484
+      ],
+      [
+       72.9875614,
+       19.0688875
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Vashi Gaon Underpass",
+    "length_m": 163,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/574007922",
+      "url": "https://www.openstreetmap.org/way/574007922",
+      "name": "Vashi Gaon Underpass",
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 163
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/578334407",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0170668,
+       19.0227751
+      ],
+      [
+       73.0170979,
+       19.0227473
+      ],
+      [
+       73.0172367,
+       19.0226229
+      ],
+      [
+       73.0174769,
+       19.0224076
+      ],
+      [
+       73.0180231,
+       19.0219182
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Seawoods Station Subway",
+    "length_m": 139,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/578334407",
+      "url": "https://www.openstreetmap.org/way/578334407",
+      "name": "Seawoods Station Subway",
+      "highway": "service",
+      "oneway": null,
+      "length_m": 139
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1025433113",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0359019,
+       18.9636871
+      ],
+      [
+       73.0359274,
+       18.9633369
+      ],
+      [
+       73.035917,
+       18.9632532
+      ],
+      [
+       73.0358851,
+       18.963167
+      ],
+      [
+       73.0358374,
+       18.9630833
+      ],
+      [
+       73.0357508,
+       18.9629716
+      ],
+      [
+       73.0356661,
+       18.9628803
+      ],
+      [
+       73.0355959,
+       18.9627964
+      ],
+      [
+       73.0355329,
+       18.9627233
+      ],
+      [
+       73.035476,
+       18.9626376
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 132,
+    "highways": [
+     "trunk_link"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1025433113",
+      "url": "https://www.openstreetmap.org/way/1025433113",
+      "name": null,
+      "highway": "trunk_link",
+      "oneway": "yes",
+      "length_m": 132
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1413995797",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0430678,
+       18.9884835
+      ],
+      [
+       73.0429841,
+       18.9885491
+      ],
+      [
+       73.0429354,
+       18.9885991
+      ],
+      [
+       73.0428906,
+       18.9886663
+      ],
+      [
+       73.0428581,
+       18.988749
+      ],
+      [
+       73.0428154,
+       18.9888855
+      ],
+      [
+       73.0427951,
+       18.9889893
+      ],
+      [
+       73.0427931,
+       18.9890757
+      ],
+      [
+       73.0427992,
+       18.9891507
+      ],
+      [
+       73.0428134,
+       18.9892218
+      ],
+      [
+       73.0428337,
+       18.989291
+      ],
+      [
+       73.0428662,
+       18.9893718
+      ],
+      [
+       73.0428967,
+       18.9894333
+      ],
+      [
+       73.0429199,
+       18.9894709
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 121,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1413995797",
+      "url": "https://www.openstreetmap.org/way/1413995797",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 121
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1471538760",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8415283,
+       19.0751412
+      ],
+      [
+       72.8405608,
+       19.0752593
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 103,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1471538760",
+      "url": "https://www.openstreetmap.org/way/1471538760",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 103
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/125287945",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8405721,
+       19.0753145
+      ],
+      [
+       72.84153,
+       19.0751816
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Church Avenue",
+    "length_m": 102,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/125287945",
+      "url": "https://www.openstreetmap.org/way/125287945",
+      "name": "Church Avenue",
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 102
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1391778348",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0009629,
+       19.1693825
+      ],
+      [
+       73.0001591,
+       19.1698961
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 102,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1391778348",
+      "url": "https://www.openstreetmap.org/way/1391778348",
+      "name": null,
+      "highway": "service",
+      "oneway": "yes",
+      "length_m": 102
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/261526591",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8545723,
+       19.1007341
+      ],
+      [
+       72.8546342,
+       19.100949
+      ],
+      [
+       72.854712,
+       19.1011221
+      ],
+      [
+       72.854972,
+       19.1015346
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Sahar Road Underpass",
+    "length_m": 99,
+    "highways": [
+     "primary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/261526591",
+      "url": "https://www.openstreetmap.org/way/261526591",
+      "name": "Sahar Road Underpass",
+      "highway": "primary",
+      "oneway": "yes",
+      "length_m": 99
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/882677119",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.08939,
+       19.0748693
+      ],
+      [
+       73.0902744,
+       19.0751713
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Taloja Railway Underpass",
+    "length_m": 99,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/882677119",
+      "url": "https://www.openstreetmap.org/way/882677119",
+      "name": "Taloja Railway Underpass",
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 99
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/882677120",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0902995,
+       19.0751045
+      ],
+      [
+       73.0894098,
+       19.0748151
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Taloja Railway Underpass",
+    "length_m": 99,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/882677120",
+      "url": "https://www.openstreetmap.org/way/882677120",
+      "name": "Taloja Railway Underpass",
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 99
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/588969343",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9375641,
+       19.050304
+      ],
+      [
+       72.9370073,
+       19.0509476
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Maharashtra Nagar Road",
+    "length_m": 92,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/588969343",
+      "url": "https://www.openstreetmap.org/way/588969343",
+      "name": "Maharashtra Nagar Road",
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 92
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1311209845",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0183169,
+       19.0232242
+      ],
+      [
+       73.0189185,
+       19.0226731
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 88,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1311209845",
+      "url": "https://www.openstreetmap.org/way/1311209845",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 88
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1161317648",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0828062,
+       19.1426723
+      ],
+      [
+       73.0820149,
+       19.1428852
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 86,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1161317648",
+      "url": "https://www.openstreetmap.org/way/1161317648",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 86
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/556746248",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0283955,
+       19.015817
+      ],
+      [
+       73.0291592,
+       19.0155926
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 84,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/556746248",
+      "url": "https://www.openstreetmap.org/way/556746248",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 84
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/607051804",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0101817,
+       19.0657305
+      ],
+      [
+       73.0099776,
+       19.0664645
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Sanpada Underpass",
+    "length_m": 84,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/607051804",
+      "url": "https://www.openstreetmap.org/way/607051804",
+      "name": "Sanpada Underpass",
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 84
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1030610378",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0509481,
+       18.9658356
+      ],
+      [
+       73.0511455,
+       18.9651815
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 76,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1030610378",
+      "url": "https://www.openstreetmap.org/way/1030610378",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 76
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1030610379",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0510337,
+       18.9651514
+      ],
+      [
+       73.0508364,
+       18.9658055
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 76,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1030610379",
+      "url": "https://www.openstreetmap.org/way/1030610379",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 76
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1080263624",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8803666,
+       19.1320232
+      ],
+      [
+       72.8800521,
+       19.1314319
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Marol Maroshi Road",
+    "length_m": 74,
+    "highways": [
+     "secondary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1080263624",
+      "url": "https://www.openstreetmap.org/way/1080263624",
+      "name": "Marol Maroshi Road",
+      "highway": "secondary",
+      "oneway": "yes",
+      "length_m": 74
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/151768162",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0000484,
+       19.0687083
+      ],
+      [
+       72.9999956,
+       19.0680552
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Vashi Underpass",
+    "length_m": 73,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/151768162",
+      "url": "https://www.openstreetmap.org/way/151768162",
+      "name": "Vashi Underpass",
+      "highway": "residential",
+      "oneway": "yes",
+      "length_m": 73
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1080263623",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8799686,
+       19.1314396
+      ],
+      [
+       72.88028,
+       19.1320249
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Marol Maroshi Road",
+    "length_m": 73,
+    "highways": [
+     "secondary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1080263623",
+      "url": "https://www.openstreetmap.org/way/1080263623",
+      "name": "Marol Maroshi Road",
+      "highway": "secondary",
+      "oneway": "yes",
+      "length_m": 73
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1124337621",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9999279,
+       19.0680597
+      ],
+      [
+       72.9999792,
+       19.0687073
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Vashi Underpass",
+    "length_m": 72,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1124337621",
+      "url": "https://www.openstreetmap.org/way/1124337621",
+      "name": "Vashi Underpass",
+      "highway": "residential",
+      "oneway": "yes",
+      "length_m": 72
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/28725590",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1597131,
+       18.9675467
+      ],
+      [
+       73.1591131,
+       18.9678378
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 71,
+    "highways": [
+     "motorway_link"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/28725590",
+      "url": "https://www.openstreetmap.org/way/28725590",
+      "name": null,
+      "highway": "motorway_link",
+      "oneway": "yes",
+      "length_m": 71
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/784206488",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1392038,
+       18.9909202
+      ],
+      [
+       73.1388236,
+       18.990991
+      ],
+      [
+       73.1385673,
+       18.9910265
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 68,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/784206488",
+      "url": "https://www.openstreetmap.org/way/784206488",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 68
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1126374803",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0179557,
+       19.204617
+      ],
+      [
+       73.0183984,
+       19.2050617
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 68,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1126374803",
+      "url": "https://www.openstreetmap.org/way/1126374803",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 68
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/152205307",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9989513,
+       19.1598547
+      ],
+      [
+       72.9995697,
+       19.1598516
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Airoli Underpass",
+    "length_m": 65,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/152205307",
+      "url": "https://www.openstreetmap.org/way/152205307",
+      "name": "Airoli Underpass",
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 65
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/291808303",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0104423,
+       19.1045691
+      ],
+      [
+       73.0106634,
+       19.104629
+      ],
+      [
+       73.0110099,
+       19.1047229
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 62,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/291808303",
+      "url": "https://www.openstreetmap.org/way/291808303",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 62
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/782914867",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9852186,
+       19.0687859
+      ],
+      [
+       72.9856056,
+       19.0683657
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Vashi Gaon Underpass",
+    "length_m": 62,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/782914867",
+      "url": "https://www.openstreetmap.org/way/782914867",
+      "name": "Vashi Gaon Underpass",
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 62
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/628861198",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8862204,
+       19.1289752
+      ],
+      [
+       72.8867567,
+       19.1291516
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 60,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/628861198",
+      "url": "https://www.openstreetmap.org/way/628861198",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 60
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/220926634",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0412761,
+       19.0200953
+      ],
+      [
+       73.0408664,
+       19.0204524
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "CBD Underpass",
+    "length_m": 59,
+    "highways": [
+     "secondary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/220926634",
+      "url": "https://www.openstreetmap.org/way/220926634",
+      "name": "CBD Underpass",
+      "highway": "secondary",
+      "oneway": "yes",
+      "length_m": 59
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/220926636",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0409746,
+       19.0205049
+      ],
+      [
+       73.0413803,
+       19.0201513
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "CBD Underpass",
+    "length_m": 58,
+    "highways": [
+     "secondary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/220926636",
+      "url": "https://www.openstreetmap.org/way/220926636",
+      "name": "CBD Underpass",
+      "highway": "secondary",
+      "oneway": "yes",
+      "length_m": 58
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/975136984",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8541379,
+       19.2138237
+      ],
+      [
+       72.8535918,
+       19.2139222
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Gaondevi Road",
+    "length_m": 58,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/975136984",
+      "url": "https://www.openstreetmap.org/way/975136984",
+      "name": "Gaondevi Road",
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 58
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/622316818",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0198932,
+       19.0201729
+      ],
+      [
+       73.0195385,
+       19.0205408
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Seawoods Station Subway",
+    "length_m": 55,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/622316818",
+      "url": "https://www.openstreetmap.org/way/622316818",
+      "name": "Seawoods Station Subway",
+      "highway": "service",
+      "oneway": null,
+      "length_m": 55
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1462530141",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8630496,
+       19.1175645
+      ],
+      [
+       72.8631007,
+       19.1175308
+      ],
+      [
+       72.8634784,
+       19.117282
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 55,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1462530141",
+      "url": "https://www.openstreetmap.org/way/1462530141",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 55
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/779102237",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.154439,
+       18.9502843
+      ],
+      [
+       73.1549442,
+       18.9503089
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 53,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/779102237",
+      "url": "https://www.openstreetmap.org/way/779102237",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 53
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/777681316",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1862737,
+       18.9090391
+      ],
+      [
+       73.1860444,
+       18.9086366
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 51,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/777681316",
+      "url": "https://www.openstreetmap.org/way/777681316",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 51
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/779102238",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1548104,
+       18.9529497
+      ],
+      [
+       73.1552603,
+       18.9527984
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 50,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/779102238",
+      "url": "https://www.openstreetmap.org/way/779102238",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 50
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/177566552",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8800649,
+       19.1293126
+      ],
+      [
+       72.880119,
+       19.1297472
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Marol Maroshi Road Underpass",
+    "length_m": 49,
+    "highways": [
+     "secondary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/177566552",
+      "url": "https://www.openstreetmap.org/way/177566552",
+      "name": "Marol Maroshi Road Underpass",
+      "highway": "secondary",
+      "oneway": null,
+      "length_m": 49
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/807538923",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9591484,
+       18.9260007
+      ],
+      [
+       72.9591789,
+       18.926438
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 49,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/807538923",
+      "url": "https://www.openstreetmap.org/way/807538923",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 49
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1558208052",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1980294,
+       19.2786396
+      ],
+      [
+       73.1980013,
+       19.2782014
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Titwala - Ambivli Road",
+    "length_m": 49,
+    "highways": [
+     "primary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1558208052",
+      "url": "https://www.openstreetmap.org/way/1558208052",
+      "name": "Titwala - Ambivli Road",
+      "highway": "primary",
+      "oneway": null,
+      "length_m": 49
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1474315975",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0580935,
+       19.0265557
+      ],
+      [
+       73.0578252,
+       19.0269054
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 48,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1474315975",
+      "url": "https://www.openstreetmap.org/way/1474315975",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 48
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1558208043",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1805804,
+       19.2963926
+      ],
+      [
+       73.180899,
+       19.2967022
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 48,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1558208043",
+      "url": "https://www.openstreetmap.org/way/1558208043",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 48
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/39532540",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8426101,
+       19.0904782
+      ],
+      [
+       72.843056,
+       19.0904223
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Milan Subway",
+    "length_m": 47,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/39532540",
+      "url": "https://www.openstreetmap.org/way/39532540",
+      "name": "Milan Subway",
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 47
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/340141190",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.057876,
+       19.0269335
+      ],
+      [
+       73.0581361,
+       19.0265847
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Kharghar Underpass",
+    "length_m": 47,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/340141190",
+      "url": "https://www.openstreetmap.org/way/340141190",
+      "name": "Kharghar Underpass",
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 47
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/808802274",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1265459,
+       18.9865122
+      ],
+      [
+       73.1262589,
+       18.9861877
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Panvel Underpass",
+    "length_m": 47,
+    "highways": [
+     "secondary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/808802274",
+      "url": "https://www.openstreetmap.org/way/808802274",
+      "name": "Panvel Underpass",
+      "highway": "secondary",
+      "oneway": null,
+      "length_m": 47
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1065466143",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.856518,
+       19.1223706
+      ],
+      [
+       72.8560836,
+       19.1224578
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 47,
+    "highways": [
+     "tertiary_link"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1065466143",
+      "url": "https://www.openstreetmap.org/way/1065466143",
+      "name": null,
+      "highway": "tertiary_link",
+      "oneway": null,
+      "length_m": 47
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1558208045",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1853989,
+       19.2921604
+      ],
+      [
+       73.1850571,
+       19.2918928
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 47,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1558208045",
+      "url": "https://www.openstreetmap.org/way/1558208045",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 47
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/782895897",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1456476,
+       18.9831932
+      ],
+      [
+       73.1459776,
+       18.9834608
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 46,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/782895897",
+      "url": "https://www.openstreetmap.org/way/782895897",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 46
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/784685616",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1622197,
+       18.9299496
+      ],
+      [
+       73.1618831,
+       18.9296844
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 46,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/784685616",
+      "url": "https://www.openstreetmap.org/way/784685616",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 46
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1448374395",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8283735,
+       19.0023016
+      ],
+      [
+       72.8282044,
+       19.001922
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 46,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1448374395",
+      "url": "https://www.openstreetmap.org/way/1448374395",
+      "name": null,
+      "highway": "service",
+      "oneway": "yes",
+      "length_m": 46
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/780583167",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.165989,
+       18.9257276
+      ],
+      [
+       73.1656649,
+       18.9254584
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 45,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/780583167",
+      "url": "https://www.openstreetmap.org/way/780583167",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 45
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/820174851",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.02055,
+       19.0512643
+      ],
+      [
+       73.0206567,
+       19.051655
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Shiravne Underpass",
+    "length_m": 45,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/820174851",
+      "url": "https://www.openstreetmap.org/way/820174851",
+      "name": "Shiravne Underpass",
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 45
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/820174852",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0207293,
+       19.0515767
+      ],
+      [
+       73.0206177,
+       19.0511831
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Shiravne Underpass",
+    "length_m": 45,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/820174852",
+      "url": "https://www.openstreetmap.org/way/820174852",
+      "name": "Shiravne Underpass",
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 45
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1460408360",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0936508,
+       19.2755523
+      ],
+      [
+       73.0934199,
+       19.2758985
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 45,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1460408360",
+      "url": "https://www.openstreetmap.org/way/1460408360",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 45
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/784206480",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1337799,
+       18.9956662
+      ],
+      [
+       73.1334964,
+       18.995376
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 44,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/784206480",
+      "url": "https://www.openstreetmap.org/way/784206480",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 44
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1516919986",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9296405,
+       19.1248863
+      ],
+      [
+       72.9296497,
+       19.1252832
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 44,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1516919986",
+      "url": "https://www.openstreetmap.org/way/1516919986",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 44
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/775905205",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1314788,
+       18.9981589
+      ],
+      [
+       73.1311191,
+       18.9979712
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 43,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/775905205",
+      "url": "https://www.openstreetmap.org/way/775905205",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 43
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/777987472",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1567473,
+       18.9417924
+      ],
+      [
+       73.1571407,
+       18.9418829
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 43,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/777987472",
+      "url": "https://www.openstreetmap.org/way/777987472",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 43
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/785151700",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1129334,
+       18.9988537
+      ],
+      [
+       73.113236,
+       18.9991153
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 43,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/785151700",
+      "url": "https://www.openstreetmap.org/way/785151700",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 43
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/778007638",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1590868,
+       18.9340046
+      ],
+      [
+       73.1594583,
+       18.9341488
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 42,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/778007638",
+      "url": "https://www.openstreetmap.org/way/778007638",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 42
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1077964863",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0380055,
+       19.2719573
+      ],
+      [
+       73.037873,
+       19.2716043
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 42,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1077964863",
+      "url": "https://www.openstreetmap.org/way/1077964863",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 42
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/151913230",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8585558,
+       19.2560469
+      ],
+      [
+       72.8589386,
+       19.2559662
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Chatrapati Shivaji Road Underpass",
+    "length_m": 41,
+    "highways": [
+     "secondary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/151913230",
+      "url": "https://www.openstreetmap.org/way/151913230",
+      "name": "Chatrapati Shivaji Road Underpass",
+      "highway": "secondary",
+      "oneway": "yes",
+      "length_m": 41
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/570413438",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0370471,
+       19.0262554
+      ],
+      [
+       73.0373072,
+       19.0265279
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Nirmaladevi Marg Underpass",
+    "length_m": 41,
+    "highways": [
+     "secondary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/570413438",
+      "url": "https://www.openstreetmap.org/way/570413438",
+      "name": "Nirmaladevi Marg Underpass",
+      "highway": "secondary",
+      "oneway": "yes",
+      "length_m": 41
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/784206479",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1317016,
+       18.9970868
+      ],
+      [
+       73.1320885,
+       18.9971206
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Sukapur Road",
+    "length_m": 41,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/784206479",
+      "url": "https://www.openstreetmap.org/way/784206479",
+      "name": "Sukapur Road",
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 41
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1450659092",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9998062,
+       19.1492114
+      ],
+      [
+       72.999838,
+       19.1491967
+      ],
+      [
+       72.9998476,
+       19.1491705
+      ],
+      [
+       72.9998357,
+       19.1489873
+      ],
+      [
+       72.9998303,
+       19.1489722
+      ],
+      [
+       72.9998077,
+       19.1489676
+      ],
+      [
+       72.9997157,
+       19.1489655
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 41,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1450659092",
+      "url": "https://www.openstreetmap.org/way/1450659092",
+      "name": null,
+      "highway": "service",
+      "oneway": "yes",
+      "length_m": 41
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/235978547",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0186452,
+       19.0472951
+      ],
+      [
+       73.0190274,
+       19.0472865
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Chincholi Underpass",
+    "length_m": 40,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/235978547",
+      "url": "https://www.openstreetmap.org/way/235978547",
+      "name": "Chincholi Underpass",
+      "highway": "residential",
+      "oneway": "yes",
+      "length_m": 40
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/570413433",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0373656,
+       19.0264672
+      ],
+      [
+       73.0371083,
+       19.0261981
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Nirmaladevi Marg Underpass",
+    "length_m": 40,
+    "highways": [
+     "secondary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/570413433",
+      "url": "https://www.openstreetmap.org/way/570413433",
+      "name": "Nirmaladevi Marg Underpass",
+      "highway": "secondary",
+      "oneway": "yes",
+      "length_m": 40
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/778519479",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1871203,
+       18.9530163
+      ],
+      [
+       73.1872754,
+       18.9533493
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 40,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/778519479",
+      "url": "https://www.openstreetmap.org/way/778519479",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 40
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1169786913",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8589173,
+       19.2559052
+      ],
+      [
+       72.8585469,
+       19.2560066
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Chatrapati Shivaji Road Underpass",
+    "length_m": 40,
+    "highways": [
+     "secondary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1169786913",
+      "url": "https://www.openstreetmap.org/way/1169786913",
+      "name": "Chatrapati Shivaji Road Underpass",
+      "highway": "secondary",
+      "oneway": "yes",
+      "length_m": 40
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1528056701",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0190197,
+       19.0472479
+      ],
+      [
+       73.0186481,
+       19.0472592
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 39,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1528056701",
+      "url": "https://www.openstreetmap.org/way/1528056701",
+      "name": null,
+      "highway": "residential",
+      "oneway": "yes",
+      "length_m": 39
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/121715803",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8490375,
+       19.1893657
+      ],
+      [
+       72.8494015,
+       19.1893377
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Malad Underpass",
+    "length_m": 38,
+    "highways": [
+     "secondary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/121715803",
+      "url": "https://www.openstreetmap.org/way/121715803",
+      "name": "Malad Underpass",
+      "highway": "secondary",
+      "oneway": "yes",
+      "length_m": 38
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1192966332",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1258698,
+       18.976813
+      ],
+      [
+       73.1261218,
+       18.9765711
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 38,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1192966332",
+      "url": "https://www.openstreetmap.org/way/1192966332",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 38
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/785058822",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9822877,
+       19.2994699
+      ],
+      [
+       72.9822877,
+       19.299337
+      ],
+      [
+       72.9822649,
+       19.2992154
+      ],
+      [
+       72.9822247,
+       19.2991446
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 37,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/785058822",
+      "url": "https://www.openstreetmap.org/way/785058822",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 37
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1044660919",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8917897,
+       19.0388567
+      ],
+      [
+       72.8914777,
+       19.0387117
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 37,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1044660919",
+      "url": "https://www.openstreetmap.org/way/1044660919",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 37
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1449642052",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0357899,
+       18.9743746
+      ],
+      [
+       73.0361082,
+       18.9742283
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Vahal Road",
+    "length_m": 37,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1449642052",
+      "url": "https://www.openstreetmap.org/way/1449642052",
+      "name": "Vahal Road",
+      "highway": "residential",
+      "oneway": "no",
+      "length_m": 37
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1474163474",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0352923,
+       18.9719432
+      ],
+      [
+       73.0352377,
+       18.9719099
+      ],
+      [
+       73.0349487,
+       18.9719265
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Ulwe Main Road",
+    "length_m": 37,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1474163474",
+      "url": "https://www.openstreetmap.org/way/1474163474",
+      "name": "Ulwe Main Road",
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 37
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1492635355",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8914438,
+       19.0387577
+      ],
+      [
+       72.8917579,
+       19.0388983
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 37,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1492635355",
+      "url": "https://www.openstreetmap.org/way/1492635355",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 37
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1529977219",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0970434,
+       18.9780608
+      ],
+      [
+       73.0968448,
+       18.9777915
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 37,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1529977219",
+      "url": "https://www.openstreetmap.org/way/1529977219",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 37
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/894281532",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.901026,
+       19.1355525
+      ],
+      [
+       72.9009095,
+       19.1357192
+      ],
+      [
+       72.9008221,
+       19.1358167
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Pipeline Road",
+    "length_m": 36,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/894281532",
+      "url": "https://www.openstreetmap.org/way/894281532",
+      "name": "Pipeline Road",
+      "highway": "service",
+      "oneway": null,
+      "length_m": 36
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1474163473",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.034967,
+       18.9720457
+      ],
+      [
+       73.0352473,
+       18.9720227
+      ],
+      [
+       73.0352949,
+       18.9719848
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Ulwe Main Road",
+    "length_m": 36,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1474163473",
+      "url": "https://www.openstreetmap.org/way/1474163473",
+      "name": "Ulwe Main Road",
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 36
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/150350594",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8493485,
+       19.1892029
+      ],
+      [
+       72.8490123,
+       19.189232
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Malad Underpass",
+    "length_m": 35,
+    "highways": [
+     "secondary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/150350594",
+      "url": "https://www.openstreetmap.org/way/150350594",
+      "name": "Malad Underpass",
+      "highway": "secondary",
+      "oneway": "yes",
+      "length_m": 35
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/436221255",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9256441,
+       19.1026985
+      ],
+      [
+       72.9253604,
+       19.1028565
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Godrej Underpass",
+    "length_m": 35,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/436221255",
+      "url": "https://www.openstreetmap.org/way/436221255",
+      "name": "Godrej Underpass",
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 35
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/602887026",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0231802,
+       18.9730272
+      ],
+      [
+       73.0228937,
+       18.9731915
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 35,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/602887026",
+      "url": "https://www.openstreetmap.org/way/602887026",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 35
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1122256440",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8581077,
+       19.1021031
+      ],
+      [
+       72.858083,
+       19.1017908
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 35,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1122256440",
+      "url": "https://www.openstreetmap.org/way/1122256440",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 35
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/207568094",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9871483,
+       19.1497385
+      ],
+      [
+       72.987095,
+       19.1494364
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 34,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/207568094",
+      "url": "https://www.openstreetmap.org/way/207568094",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 34
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/220732457",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9869975,
+       19.1494541
+      ],
+      [
+       72.9870438,
+       19.1497571
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 34,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/220732457",
+      "url": "https://www.openstreetmap.org/way/220732457",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 34
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/786430132",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0695475,
+       19.2454114
+      ],
+      [
+       73.0698427,
+       19.2455158
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 33,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/786430132",
+      "url": "https://www.openstreetmap.org/way/786430132",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 33
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1179661362",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0816275,
+       19.2102502
+      ],
+      [
+       73.0815945,
+       19.2102246
+      ],
+      [
+       73.0813995,
+       19.2100455
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 33,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1179661362",
+      "url": "https://www.openstreetmap.org/way/1179661362",
+      "name": null,
+      "highway": "residential",
+      "oneway": "no",
+      "length_m": 33
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/778908093",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1517714,
+       18.9741704
+      ],
+      [
+       73.1517374,
+       18.9740292
+      ]
+     ],
+     [
+      [
+       73.1517175,
+       18.9739465
+      ],
+      [
+       73.1517029,
+       18.9738875
+      ]
+     ],
+     [
+      [
+       73.1517374,
+       18.9740292
+      ],
+      [
+       73.1517175,
+       18.9739465
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 32,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/778908093",
+      "url": "https://www.openstreetmap.org/way/778908093",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 16
+     },
+     {
+      "ref": "way/1390642226",
+      "url": "https://www.openstreetmap.org/way/1390642226",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 7
+     },
+     {
+      "ref": "way/1390642227",
+      "url": "https://www.openstreetmap.org/way/1390642227",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 9
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/608390653",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1408356,
+       18.9698145
+      ],
+      [
+       73.140584,
+       18.9696822
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 30,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/608390653",
+      "url": "https://www.openstreetmap.org/way/608390653",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 30
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1497748990",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0779552,
+       19.2137522
+      ],
+      [
+       73.0781784,
+       19.2139138
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Kopar Road",
+    "length_m": 30,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1497748990",
+      "url": "https://www.openstreetmap.org/way/1497748990",
+      "name": "Kopar Road",
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 30
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/236059660",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0782077,
+       19.2138761
+      ],
+      [
+       73.0779956,
+       19.2137097
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Kopar Road",
+    "length_m": 29,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/236059660",
+      "url": "https://www.openstreetmap.org/way/236059660",
+      "name": "Kopar Road",
+      "highway": "tertiary",
+      "oneway": "yes",
+      "length_m": 29
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/639968061",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0273145,
+       19.1610003
+      ],
+      [
+       73.0271744,
+       19.1607796
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 29,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/639968061",
+      "url": "https://www.openstreetmap.org/way/639968061",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 29
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1122832144",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9304525,
+       19.1606301
+      ],
+      [
+       72.9302306,
+       19.1607793
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Gaon Devi Road",
+    "length_m": 29,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1122832144",
+      "url": "https://www.openstreetmap.org/way/1122832144",
+      "name": "Gaon Devi Road",
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 29
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1222700615",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8662663,
+       19.0530772
+      ],
+      [
+       72.8662936,
+       19.053126
+      ],
+      [
+       72.866385,
+       19.0533108
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 29,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1222700615",
+      "url": "https://www.openstreetmap.org/way/1222700615",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 29
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/310280524",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0819147,
+       19.149805
+      ],
+      [
+       73.0821657,
+       19.1498804
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 28,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/310280524",
+      "url": "https://www.openstreetmap.org/way/310280524",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 28
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/787504448",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1457241,
+       19.2313013
+      ],
+      [
+       73.1455471,
+       19.231124
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 27,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/787504448",
+      "url": "https://www.openstreetmap.org/way/787504448",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 27
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1136400011",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0737782,
+       19.0374064
+      ],
+      [
+       73.0736198,
+       19.0375941
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 27,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1136400011",
+      "url": "https://www.openstreetmap.org/way/1136400011",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 27
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/214089952",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0215344,
+       19.1628924
+      ],
+      [
+       73.021618,
+       19.1631098
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 26,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/214089952",
+      "url": "https://www.openstreetmap.org/way/214089952",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 26
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/778519488",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1805295,
+       18.9578357
+      ],
+      [
+       73.1807037,
+       18.9579954
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 26,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/778519488",
+      "url": "https://www.openstreetmap.org/way/778519488",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 26
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/965138699",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9997134,
+       19.2085308
+      ],
+      [
+       72.9996616,
+       19.2083082
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 25,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/965138699",
+      "url": "https://www.openstreetmap.org/way/965138699",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 25
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1358944406",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0200384,
+       18.9364643
+      ],
+      [
+       73.0202286,
+       18.9365918
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 25,
+    "highways": [
+     "trunk"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1358944406",
+      "url": "https://www.openstreetmap.org/way/1358944406",
+      "name": null,
+      "highway": "trunk",
+      "oneway": "yes",
+      "length_m": 25
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1467513034",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8366292,
+       19.1076558
+      ],
+      [
+       72.8365271,
+       19.1074568
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 25,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1467513034",
+      "url": "https://www.openstreetmap.org/way/1467513034",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 25
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/777917953",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0140207,
+       19.2914512
+      ],
+      [
+       73.0140112,
+       19.2912399
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 24,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/777917953",
+      "url": "https://www.openstreetmap.org/way/777917953",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 24
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1286238137",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8977965,
+       19.3188099
+      ],
+      [
+       72.8979679,
+       19.3189513
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 24,
+    "highways": [
+     "tertiary_link"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1286238137",
+      "url": "https://www.openstreetmap.org/way/1286238137",
+      "name": null,
+      "highway": "tertiary_link",
+      "oneway": null,
+      "length_m": 24
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1153419094",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0196459,
+       19.1709491
+      ],
+      [
+       73.0196569,
+       19.170747
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 23,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1153419094",
+      "url": "https://www.openstreetmap.org/way/1153419094",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 23
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1358944404",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0205262,
+       18.9363241
+      ],
+      [
+       73.0203494,
+       18.9362093
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 23,
+    "highways": [
+     "trunk"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1358944404",
+      "url": "https://www.openstreetmap.org/way/1358944404",
+      "name": null,
+      "highway": "trunk",
+      "oneway": "yes",
+      "length_m": 23
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1480561493",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9408496,
+       19.1807485
+      ],
+      [
+       72.9406947,
+       19.1806017
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 23,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1480561493",
+      "url": "https://www.openstreetmap.org/way/1480561493",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 23
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/778810689",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0756334,
+       18.9783444
+      ],
+      [
+       73.0755295,
+       18.9785167
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 22,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/778810689",
+      "url": "https://www.openstreetmap.org/way/778810689",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 22
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1200916196",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.1516987,
+       18.8910405
+      ],
+      [
+       73.1519052,
+       18.8910341
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 22,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1200916196",
+      "url": "https://www.openstreetmap.org/way/1200916196",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 22
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/778284859",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0607522,
+       18.9658416
+      ],
+      [
+       73.0608928,
+       18.9657124
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 21,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/778284859",
+      "url": "https://www.openstreetmap.org/way/778284859",
+      "name": null,
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 21
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/779575745",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9613712,
+       19.0581586
+      ],
+      [
+       72.9613144,
+       19.0583427
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 21,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/779575745",
+      "url": "https://www.openstreetmap.org/way/779575745",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 21
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1055994982",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0240933,
+       19.0159315
+      ],
+      [
+       73.0242726,
+       19.0160043
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 21,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1055994982",
+      "url": "https://www.openstreetmap.org/way/1055994982",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 21
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1459695432",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8225677,
+       19.1153227
+      ],
+      [
+       72.8226488,
+       19.1151543
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 21,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1459695432",
+      "url": "https://www.openstreetmap.org/way/1459695432",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 21
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/777692704",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9557976,
+       19.0568715
+      ],
+      [
+       72.955846,
+       19.0567238
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 17,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/777692704",
+      "url": "https://www.openstreetmap.org/way/777692704",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 17
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/777917957",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0265871,
+       19.2855948
+      ],
+      [
+       73.0267098,
+       19.2856885
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 17,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/777917957",
+      "url": "https://www.openstreetmap.org/way/777917957",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 17
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1198902517",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9421108,
+       19.3176906
+      ],
+      [
+       72.9420016,
+       19.3175878
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 16,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1198902517",
+      "url": "https://www.openstreetmap.org/way/1198902517",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 16
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/785016702",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9273411,
+       19.3321756
+      ],
+      [
+       72.927281,
+       19.3320499
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 15,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/785016702",
+      "url": "https://www.openstreetmap.org/way/785016702",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 15
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1150788096",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9743028,
+       19.1885491
+      ],
+      [
+       72.9742334,
+       19.1886684
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Gaondevi Maidan Parking Ramp",
+    "length_m": 15,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1150788096",
+      "url": "https://www.openstreetmap.org/way/1150788096",
+      "name": "Gaondevi Maidan Parking Ramp",
+      "highway": "service",
+      "oneway": null,
+      "length_m": 15
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1580244336",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8536612,
+       19.2602278
+      ],
+      [
+       72.8536739,
+       19.2600945
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 15,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1580244336",
+      "url": "https://www.openstreetmap.org/way/1580244336",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 15
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1315634661",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0222142,
+       19.1998332
+      ],
+      [
+       73.0223262,
+       19.1999034
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 14,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1315634661",
+      "url": "https://www.openstreetmap.org/way/1315634661",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 14
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1039764434",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9963852,
+       19.0637856
+      ],
+      [
+       72.9964659,
+       19.0638555
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 12,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1039764434",
+      "url": "https://www.openstreetmap.org/way/1039764434",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 12
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1188900916",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.092339,
+       19.0362757
+      ],
+      [
+       73.0923146,
+       19.0362758
+      ],
+      [
+       73.0922216,
+       19.0362762
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 12,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1188900916",
+      "url": "https://www.openstreetmap.org/way/1188900916",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 12
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1039764433",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9963741,
+       19.0637945
+      ],
+      [
+       72.9964561,
+       19.0638629
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 11,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1039764433",
+      "url": "https://www.openstreetmap.org/way/1039764433",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 11
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/789306548",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.9975463,
+       19.1909881
+      ],
+      [
+       72.997536,
+       19.1910688
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "Road To Shivaji Nagar",
+    "length_m": 9,
+    "highways": [
+     "tertiary"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/789306548",
+      "url": "https://www.openstreetmap.org/way/789306548",
+      "name": "Road To Shivaji Nagar",
+      "highway": "tertiary",
+      "oneway": null,
+      "length_m": 9
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1187195356",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.863326,
+       19.0628084
+      ],
+      [
+       72.8633541,
+       19.062826
+      ],
+      [
+       72.8633776,
+       19.0628396
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 6,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1187195356",
+      "url": "https://www.openstreetmap.org/way/1187195356",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 6
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1471871370",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       72.8360418,
+       19.0672841
+      ],
+      [
+       72.8360077,
+       19.0672447
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 6,
+    "highways": [
+     "residential"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1471871370",
+      "url": "https://www.openstreetmap.org/way/1471871370",
+      "name": null,
+      "highway": "residential",
+      "oneway": null,
+      "length_m": 6
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1279437136",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0540627,
+       19.0232193
+      ],
+      [
+       73.0540481,
+       19.0232635
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 5,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1279437136",
+      "url": "https://www.openstreetmap.org/way/1279437136",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 5
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "t:way/1279437138",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       73.0504041,
+       19.0191886
+      ],
+      [
+       73.0503919,
+       19.019141
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": null,
+    "length_m": 5,
+    "highways": [
+     "service"
+    ],
+    "osm_ways": [
+     {
+      "ref": "way/1279437138",
+      "url": "https://www.openstreetmap.org/way/1279437138",
+      "name": null,
+      "highway": "service",
+      "oneway": null,
+      "length_m": 5
+     }
+    ],
+    "signal": {
+     "current": "unknown",
+     "reports": []
+    }
+   }
+  }
+ ]
+}

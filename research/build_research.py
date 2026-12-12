@@ -111,9 +111,12 @@ O = [
  ["Mid-day (PTI): Andheri subway shut twice due to waterlogging","Mid-day / PTI","2023-06-30","https://www.mid-day.com/mumbai/mumbai-news/article/mumbai-rains-andheri-subway-shut-twice-due-to-waterlogging-water-stock-in-lakes-rises-23295194","News (wire)","Subway 'between Andheri and Jogeshwari railway stations'","Locating Andheri Subway on OSM (quote machine-verified)","S1.6","Medium"],
  ["HT: BMC identifies 270 spots prone to flooding","Hindustan Times","2016-05-31","https://www.hindustantimes.com/mumbai/bmc-identifies-270-spots-prone-to-flooding/story-DYuwBTbfT3sL8vdUjdhXnN.html","News","BMC list of 66 chronic spots incl. Hindmata, Road No. 24 Sion, Milan/Khar/Dahisar subways","Flood spot list (quote machine-verified)","S1.6","Medium (old: 2016)"],
  ["HT: Malad subway floods; waterlogging complaints at Dadar TT circle, King's Circle","Hindustan Times","2018-06-06","https://www.hindustantimes.com/mumbai-news/bmc-s-monsoon-preparedness-claim-goes-down-the-drain-as-malad-subway-floods/story-F1ES2nsN1hSIBobA3IWXOK.html","News","BMC waterlogging complaints: Dharavi, Dadar TT circle, King's Circle","Flood spot list (quote machine-verified)","S1.6","Medium (old: 2018)"],
+ ["TOI: Why no mobile connectivity in Mumbai coastal road tunnel?","Times of India","2024-04-24","https://timesofindia.indiatimes.com/city/mumbai/why-no-mobile-connectivity-in-coastal-road-tunnel/articleshow/109549157.cms","News","DoT letter: south-bound Coastal Road tunnel has no seamless mobile connectivity; antennas due by May 15","Tunnel signal report (quote machine-verified)","S1.7; S5.4","Medium (news citing DoT)"],
+ ["Indian Express (PTI): Coastal Road first accident","Indian Express / PTI","2024-04-04","https://indianexpress.com/article/cities/mumbai/mumbai-coastal-road-first-accident-car-hitting-tunnel-wall-9251957/","News (wire)","Eyewitness could not get mobile network inside the south-bound tunnel","Tunnel signal report (quote machine-verified)","S1.7; S5.4","Medium"],
+ ["Lokmat Times: Coastal Road tunnel to offer cellular services","Lokmat Times","2024-05-20","https://www.lokmattimes.com/mumbai/mumbai-coastal-road-tunnel-to-offer-improved-internet-and-cellular-services-for-drivers-and-passengers-a514/","News","Services to be made operational in both tunnels by May 20 (planned, not confirmed)","Tunnel signal report (quote machine-verified)","S1.7; S5.4","Medium"],
 ]
 GEN = "Exact article URL not recorded in research log; site homepage given. Find exact link before citing on a slide."
-O_NOTES = {"Lokmat Times / Knocksense": GEN, "Google India blog": GEN,
+O_NOTES = {"Lokmat Times / Knocksense": "Superseded: exact dated reports are OS35-OS37 (S1.7). Antennas were planned May 2024; current signal unknown.", "Google India blog": GEN,
            "ResearchGate": "DOI of the review not recorded"}
 O = [[f"OS{i:02d}"] + r + [ACC, next((v for k, v in O_NOTES.items() if r[0].startswith(k)), "")]
      for i, r in enumerate(O, 1)]
@@ -135,6 +138,7 @@ D = [
  ["Hospital readiness / replies","Hospital screen users","n/a","n/a","No","Accept / decline / ready status","S4.2","Live human input","To build","Only readiness source in MVP"],
  ["ABDM Health Facility Registry","NHA","https://abdm.gov.in","Integrator onboarding","Yes","Not used in MVP (no live bed API)","Deck","n/a","Directory only","Future: HFR IDs"],
  ["e-RaktKosh","MoHFW","https://eraktkosh.mohfw.gov.in","Public portal","n/a","Not used in MVP (API terms unchecked)","Deck","n/a","Future",""],
+ ["Road tunnels (OSM) + dated tunnel-signal reports","OSM contributors; news (OS35-OS37)","data/derived/deadzones.geojson; data/curated/tunnel_reports.csv","ODbL 1.0; public reports","No","Tunnel layer and tunnel-ahead warning","S1.7; S2.3; S5.4","Real (OSM; reports dated)","Built: 140 bores incl. Coastal Road and Eastern Freeway; 3/3 report quotes machine-verified 2026-12-12","Signal inside is always shown as unknown; Coastal Road no-signal reports are from Apr 2024 and antennas were planned May 2024"],
 ]
 D = [[f"DS{i:02d}"] + r for i, r in enumerate(D, 1)]
 
