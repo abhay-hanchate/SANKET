@@ -17,6 +17,11 @@ and counted: a hospital nobody can name cannot be shown to a dispatcher.
 Living Atlas selection: facility types that are hospitals; health posts,
 dispensaries, PHCs, sub-centres and maternity homes are left out and counted.
 Merge rule: scripts/hospital_merge.py (same name within 150 m).
+S1.5: then the reviewed same-as list (data/curated/curated_hospitals.csv) joins records of
+one hospital that the rule left split (big campuses), and curated capabilities
+(data/curated/hospital_capabilities.csv, one source URL + quote each) are attached.
+A capability that is not listed is absent from the output, which means "unknown".
+Machine-check status comes from data/sources/curated_checks.json (scripts/verify_curated.py).
 """
 import json
 import sys
@@ -27,12 +32,14 @@ from pathlib import Path
 
 import osmium
 
-from hospital_merge import MERGE_RADIUS_M, cluster
+import curated
+from hospital_merge import MERGE_RADIUS_M, cluster, distance_m
 
 ROOT = Path(__file__).resolve().parent.parent
 PBF = ROOT / "routing" / "mmr.osm.pbf"
 LA = ROOT / "data" / "sources" / "living_atlas_hospitals.geojson"
 OUT = ROOT / "data" / "derived" / "hospitals.geojson"
+CHECKS = ROOT / "data" / "sources" / "curated_checks.json"
 
 LA_HOSPITAL_TYPES = {
     "District Hospital", "Sub-District Hospital", "Civil Hospital/General Hospital", "Medical Colleges Hospital",
@@ -104,26 +111,66 @@ def la_records():
     return recs, skipped, data["provenance"]
 
 
+def curated_properties(key, cur_hosp, cur_caps, checks):
+    """Properties added to a curated hospital: official name, same-as evidence, confirmed capabilities."""
+    rows = [h for h in cur_hosp if h["key"] == key]
+    caps = {}
+    for c in (c for c in cur_caps if c["key"] == key):
+        chk = checks.get((key, c["capability"]), {})
+        caps[c["capability"]] = {
+            "source_url": c["source_url"], "evidence_quote": c["evidence_quote"],
+            "checked_on": c["checked_on"], "note": c["note"] or None,
+            "machine_check": chk.get("status", "not_run"), "machine_checked_at": chk.get("fetched_at"),
+        }
+    return {
+        "curated_key": key,
+        "name": rows[0]["official_name"],
+        "same_as": [{"member": f"{r['member_source']}:{r['member_ref']}",
+                     "address_source_url": r["address_source_url"] or None,
+                     "address_quote": r["address_quote"] or None, "note": r["note"] or None} for r in rows],
+        "capabilities": caps,
+    }
+
+
 def main():
     osm, unnamed = osm_records()
     la, la_skipped, la_prov = la_records()
     recs = osm + la
     groups, near = cluster(recs)
+    rule_groups = len(groups)
 
-    features = []
+    cur_hosp, cur_caps = curated.load()
+    errors = curated.validate(cur_hosp, cur_caps)
+    groups, key_of_group, link_errors = curated.apply_same_as(groups, recs, cur_hosp)
+    if errors + link_errors:
+        print("BUILD FAILED: curated data:\n  " + "\n  ".join(errors + link_errors))
+        sys.exit(1)
+    checks, checked_at = {}, None
+    if CHECKS.exists():
+        cj = json.loads(CHECKS.read_text(encoding="utf-8"))
+        checked_at = cj["checked_at"]
+        checks = {(r["key"], r["capability"]): r for r in cj["capabilities"]}
+
+    features, spreads = [], {}
     for g in groups:
         members = sorted((recs[i] for i in g), key=lambda r: (RANK[r["kind"]], r["source"]["ref"]))
         best = members[0]
+        props = {
+            "name": best["name"],
+            "location_from": best["source"]["url"],
+            "names_seen": sorted({m["name"] for m in members}),
+            "sources": [m["source"] for m in members],
+        }
+        key = key_of_group.get(tuple(sorted(g)))
+        if key:
+            props.update(curated_properties(key, cur_hosp, cur_caps, checks))
+            spreads[key] = (len(members), max(distance_m(a["lon"], a["lat"], b["lon"], b["lat"])
+                                             for a in members for b in members))
         features.append({
             "type": "Feature",
             "id": f"h:{best['source']['source']}:{best['source']['ref']}",
             "geometry": {"type": "Point", "coordinates": [round(best["lon"], 6), round(best["lat"], 6)]},
-            "properties": {
-                "name": best["name"],
-                "location_from": best["source"]["url"],
-                "names_seen": sorted({m["name"] for m in members}),
-                "sources": [m["source"] for m in members],
-            },
+            "properties": props,
         })
     features.sort(key=lambda f: f["id"])
     id_of = {}
@@ -148,14 +195,21 @@ def main():
             "osm": {"file": "routing/mmr.osm.pbf", "licence": "ODbL 1.0 (OpenStreetMap contributors)",
                     "see": "data/sources/osm_extract.json"},
             "living_atlas": {"url": la_prov["url"], "fetched_at": la_prov["fetched_at"], "licence": None},
+            "curated": {"files": ["data/curated/curated_hospitals.csv", "data/curated/hospital_capabilities.csv"],
+                        "kind": "real (hand-curated; every value has a source URL and quote)",
+                        "machine_checked_at": checked_at, "checks": "data/sources/curated_checks.json"},
         },
-        "merge_rule": f"same name (scripts/hospital_merge.py) and within {MERGE_RADIUS_M:.0f} m or inside the other's OSM outline",
+        "merge_rule": f"same name (scripts/hospital_merge.py) and within {MERGE_RADIUS_M:.0f} m or inside the other's OSM outline; "
+                      "then the reviewed same-as list in data/curated/curated_hospitals.csv",
+        "capability_rule": "a capability is listed only with a source URL and verbatim quote; anything not listed is unknown",
         "counts": {
             "osm_records": len(osm), "osm_unnamed_skipped": unnamed,
             "living_atlas_hospital_records": len(la), "living_atlas_non_hospital_skipped": dict(la_skipped),
             "hospitals": len(features), "in_both_sources": both, "living_atlas_only": la_only,
             "osm_only": len(features) - both - la_only,
             "merged_groups": sum(1 for g in groups if len(g) > 1),
+            "groups_before_same_as": rule_groups, "joined_by_same_as": rule_groups - len(groups),
+            "curated_hospitals": len(key_of_group), "curated_capabilities": len(cur_caps),
         },
         "near_different_name": [{"a": a, "b": b, "metres": d} for a, b, d in near_list],
     }
@@ -171,6 +225,11 @@ def main():
         print(f"  probe '{pr}': {len(hits)} ->",
               "; ".join(f"{h['properties']['name']} [{'+'.join(sorted({s['source'] for s in h['properties']['sources']}))}]"
                         for h in hits[:3]))
+    print(f"curated hospitals ({len(spreads)}): records joined / max distance between them")
+    for key, (n, spread) in sorted(spreads.items()):
+        f = next(f for f in features if f["properties"].get("curated_key") == key)
+        caps = f["properties"]["capabilities"]
+        print(f"  {key:<26} {n} rec, {spread:6.0f} m, {len(caps):2d} capabilities: {', '.join(sorted(caps)) or '-'}")
     print("Wrote", OUT.relative_to(ROOT))
 
     missing_src = [f for f in features if not all(s.get("url") for s in f["properties"]["sources"])]

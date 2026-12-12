@@ -4,7 +4,7 @@
   "id": "hospitals",
   "name": "SANKET hospital list (OSM + India Hospital Directory, merged)",
   "kind": "computed",
-  "built_at": "2026-12-12T13:03:19+00:00",
+  "built_at": "2026-12-12T13:21:39+00:00",
   "tool": "pyosmium 4.4.0; scripts/build_hospitals.py",
   "inputs": {
    "osm": {
@@ -16,9 +16,19 @@
     "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0",
     "fetched_at": "2026-12-12T12:59:15+00:00",
     "licence": null
+   },
+   "curated": {
+    "files": [
+     "data/curated/curated_hospitals.csv",
+     "data/curated/hospital_capabilities.csv"
+    ],
+    "kind": "real (hand-curated; every value has a source URL and quote)",
+    "machine_checked_at": "2026-12-12T13:20:43+00:00",
+    "checks": "data/sources/curated_checks.json"
    }
   },
-  "merge_rule": "same name (scripts/hospital_merge.py) and within 150 m or inside the other's OSM outline",
+  "merge_rule": "same name (scripts/hospital_merge.py) and within 150 m or inside the other's OSM outline; then the reviewed same-as list in data/curated/curated_hospitals.csv",
+  "capability_rule": "a capability is listed only with a source URL and verbatim quote; anything not listed is unknown",
   "counts": {
    "osm_records": 1615,
    "osm_unnamed_skipped": 35,
@@ -32,11 +42,15 @@
     "Urban Health Centre": 31,
     "Others": 2
    },
-   "hospitals": 1581,
-   "in_both_sources": 7,
-   "living_atlas_only": 41,
-   "osm_only": 1533,
-   "merged_groups": 76
+   "hospitals": 1570,
+   "in_both_sources": 14,
+   "living_atlas_only": 33,
+   "osm_only": 1523,
+   "merged_groups": 82,
+   "groups_before_same_as": 1581,
+   "joined_by_same_as": 11,
+   "curated_hospitals": 24,
+   "curated_capabilities": 111
   },
   "near_different_name": [
    {
@@ -723,11 +737,6 @@
     "a": "Balthakra Sahara Jogeshwari Hospital",
     "b": "matoshri umabai RANE hospital",
     "metres": 36
-   },
-   {
-    "a": "Bandra Bhabha",
-    "b": "K B Bhabha Municipal General Hospital",
-    "metres": 20
    },
    {
     "a": "Bellevue Multispeciality Hospital",
@@ -2996,11 +3005,6 @@
    },
    {
     "a": "L.T.Muncipal Medical College and Sion Hospital",
-    "b": "Lokmanya Tilak Hospital",
-    "metres": 102
-   },
-   {
-    "a": "L.T.Muncipal Medical College and Sion Hospital",
     "b": "Smt S R Mehta & Sir K P Cardiac Institute",
     "metres": 144
    },
@@ -3093,11 +3097,6 @@
     "a": "Likhite Orthopaedic & Paediatric Super Speciality Clinic& Nicu",
     "b": "Sukham Hospital",
     "metres": 96
-   },
-   {
-    "a": "Lokmanya Tilak Hospital",
-    "b": "Sion Hospital",
-    "metres": 105
    },
    {
     "a": "M G M Hospital",
@@ -4384,66 +4383,6 @@
   },
   {
    "type": "Feature",
-   "id": "h:living_atlas:objectid/4298",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     72.8645,
-     19.139
-    ]
-   },
-   "properties": {
-    "name": "Hindu Hruday Samrat Balasaheb Thackarey Trauma Car",
-    "location_from": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D4298&outFields=*&f=json",
-    "names_seen": [
-     "Hindu Hruday Samrat Balasaheb Thackarey Trauma Car"
-    ],
-    "sources": [
-     {
-      "source": "living_atlas",
-      "ref": "objectid/4298",
-      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D4298&outFields=*&f=json",
-      "name": "Hindu Hruday Samrat Balasaheb Thackarey Trauma Car",
-      "facility_type": "100-500 Bedded Hospital",
-      "address": "Hindu Hruday Samrat Balasaheb Thackarey Trauma Care",
-      "locality": "Jogeshwari (E)",
-      "landline_number": "28224088"
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "h:living_atlas:objectid/4299",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     72.99671,
-     19.195317
-    ]
-   },
-   "properties": {
-    "name": "Rajiv Gandhi Medical College Thane",
-    "location_from": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D4299&outFields=*&f=json",
-    "names_seen": [
-     "Rajiv Gandhi Medical College Thane"
-    ],
-    "sources": [
-     {
-      "source": "living_atlas",
-      "ref": "objectid/4299",
-      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D4299&outFields=*&f=json",
-      "name": "Rajiv Gandhi Medical College Thane",
-      "facility_type": "Medical Colleges Hospital",
-      "address": "CSMH Hospital, Kalwa Naka, Kalwa (W)",
-      "locality": "43/kalwa/Thane",
-      "landline_number": "022-25348587"
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
    "id": "h:living_atlas:objectid/4301",
    "geometry": {
     "type": "Point",
@@ -4534,36 +4473,6 @@
   },
   {
    "type": "Feature",
-   "id": "h:living_atlas:objectid/4336",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     72.8319,
-     18.9631
-    ]
-   },
-   "properties": {
-    "name": "GRANT GOVERNMENT MEDICAL COLLEGE & SIR JJ GROUP OF HOSPITALS",
-    "location_from": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D4336&outFields=*&f=json",
-    "names_seen": [
-     "GRANT GOVERNMENT MEDICAL COLLEGE & SIR JJ GROUP OF HOSPITALS"
-    ],
-    "sources": [
-     {
-      "source": "living_atlas",
-      "ref": "objectid/4336",
-      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D4336&outFields=*&f=json",
-      "name": "GRANT GOVERNMENT MEDICAL COLLEGE & SIR JJ GROUP OF HOSPITALS",
-      "facility_type": "Medical Colleges Hospital",
-      "address": "GRANT GOVERNMENT MEDICAL COLLEGE",
-      "locality": "BYCULLA MUMBAI",
-      "landline_number": "23743066"
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
    "id": "h:living_atlas:objectid/4337",
    "geometry": {
     "type": "Point",
@@ -4618,36 +4527,6 @@
       "address": "Centenary Municipal General Hospital,",
       "locality": "Govandi.(E)",
       "landline_number": null
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "h:living_atlas:objectid/4351",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     72.8286,
-     18.9671
-    ]
-   },
-   "properties": {
-    "name": "Grant Medical College and J.J. Hospital,Byculla",
-    "location_from": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D4351&outFields=*&f=json",
-    "names_seen": [
-     "Grant Medical College and J.J. Hospital,Byculla"
-    ],
-    "sources": [
-     {
-      "source": "living_atlas",
-      "ref": "objectid/4351",
-      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D4351&outFields=*&f=json",
-      "name": "Grant Medical College and J.J. Hospital,Byculla",
-      "facility_type": "District Hospital",
-      "address": "GRANT GOVERNMENT  MEDICAL COLLEGE",
-      "locality": "BYCULLA MUMBAI",
-      "landline_number": "23743066"
      }
     ]
    }
@@ -4954,36 +4833,6 @@
   },
   {
    "type": "Feature",
-   "id": "h:living_atlas:objectid/58307",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     72.8603,
-     19.0334
-    ]
-   },
-   "properties": {
-    "name": "L.T.Muncipal Medical College and Sion Hospital",
-    "location_from": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D58307&outFields=*&f=json",
-    "names_seen": [
-     "L.T.Muncipal Medical College and Sion Hospital"
-    ],
-    "sources": [
-     {
-      "source": "living_atlas",
-      "ref": "objectid/58307",
-      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D58307&outFields=*&f=json",
-      "name": "L.T.Muncipal Medical College and Sion Hospital",
-      "facility_type": "Medical Colleges Hospital",
-      "address": "DR BABASAHEB AMBEDKAR ROAD, SION",
-      "locality": "MUMBAI 22",
-      "landline_number": "24076381/24063000/24092020/24082504"
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
    "id": "h:living_atlas:objectid/6648",
    "geometry": {
     "type": "Point",
@@ -5068,36 +4917,6 @@
       "address": "SETH ATTMASINGH JESSASINGH BANKEBEHARI",
       "locality": "FORT MUMBAI",
       "landline_number": "222042526"
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "h:living_atlas:objectid/67374",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     72.833621,
-     19.057457
-    ]
-   },
-   "properties": {
-    "name": "Bandra Bhabha",
-    "location_from": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D67374&outFields=*&f=json",
-    "names_seen": [
-     "Bandra Bhabha"
-    ],
-    "sources": [
-     {
-      "source": "living_atlas",
-      "ref": "objectid/67374",
-      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D67374&outFields=*&f=json",
-      "name": "Bandra Bhabha",
-      "facility_type": "100-500 Bedded Hospital",
-      "address": "K.B.Bhabha Municipal General Hospital,",
-      "locality": "Bandra (W), Mumbai",
-      "landline_number": "26504515"
      }
     ]
    }
@@ -5284,36 +5103,6 @@
   },
   {
    "type": "Feature",
-   "id": "h:living_atlas:objectid/68068",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     72.8462,
-     19.0005
-    ]
-   },
-   "properties": {
-    "name": "KEM HOSPITAL",
-    "location_from": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D68068&outFields=*&f=json",
-    "names_seen": [
-     "KEM HOSPITAL"
-    ],
-    "sources": [
-     {
-      "source": "living_atlas",
-      "ref": "objectid/68068",
-      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D68068&outFields=*&f=json",
-      "name": "KEM HOSPITAL",
-      "facility_type": "District Hospital",
-      "address": "SETH G.S.MEDICAL COLLEGE & KEM HOSPITAL",
-      "locality": "PAREL, MUMBAI",
-      "landline_number": "022-24107000"
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
    "id": "h:living_atlas:objectid/68095",
    "geometry": {
     "type": "Point",
@@ -5398,36 +5187,6 @@
       "address": "K. Khadye Marg,",
       "locality": null,
       "landline_number": "2223544341"
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "h:living_atlas:objectid/68102",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     72.8152,
-     18.9812
-    ]
-   },
-   "properties": {
-    "name": "BYL Nair hospital",
-    "location_from": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D68102&outFields=*&f=json",
-    "names_seen": [
-     "BYL Nair hospital"
-    ],
-    "sources": [
-     {
-      "source": "living_atlas",
-      "ref": "objectid/68102",
-      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D68102&outFields=*&f=json",
-      "name": "BYL Nair hospital",
-      "facility_type": "Medical Colleges Hospital",
-      "address": "Dr .Nair Road Mumbai central",
-      "locality": "Mumbai central Mumbai",
-      "landline_number": "23081491 /23027000"
      }
     ]
    }
@@ -8102,7 +7861,7 @@
     ]
    },
    "properties": {
-    "name": "Rajawadi Hospital",
+    "name": "Seth V C Gandhi & M A Vora Municipal General Hospital (Rajawadi)",
     "location_from": "https://www.openstreetmap.org/node/14173965274",
     "names_seen": [
      "Rajawadi Hospital"
@@ -8132,7 +7891,17 @@
       "locality": "Ghatkopar (E) , Mumbai 400075",
       "landline_number": null
      }
-    ]
+    ],
+    "curated_key": "rajawadi",
+    "same_as": [
+     {
+      "member": "osm:node/14173965274",
+      "address_source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/SethVCGandhiMAVoraMunicipalGeneralHospital/RTI%20Manuals/SethVCGandhiMAVoraMunicipalGeneralHospital_RTI_E02.pdf",
+      "address_quote": "Rajawadi, Ghatkopar (E), Mumbai - 77",
+      "note": "Already merged with Living Atlas objectid/57622"
+     }
+    ],
+    "capabilities": {}
    }
   },
   {
@@ -9744,7 +9513,7 @@
     ]
    },
    "properties": {
-    "name": "Nanavati Hospital, Mumbai",
+    "name": "Nanavati Max Super Speciality Hospital",
     "location_from": "https://www.openstreetmap.org/node/3951526714",
     "names_seen": [
      "Nanavati Hospital, Mumbai"
@@ -9765,7 +9534,66 @@
        "addr:postcode": "400056"
       }
      }
-    ]
+    ],
+    "curated_key": "nanavati",
+    "same_as": [
+     {
+      "member": "osm:node/3951526714",
+      "address_source_url": null,
+      "address_quote": null,
+      "note": "Official site refuses scripted requests (HTTP 403); single record so no address link needed"
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://www.nanavatimaxhospital.org/our-specialities/accident-and-emergency",
+      "evidence_quote": "The Accident & Emergency operates around the clock",
+      "checked_on": "2026-12-12",
+      "note": "Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch",
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:36+00:00"
+     },
+     "cath_lab": {
+      "source_url": "https://www.nanavatimaxhospital.org/our-specialities/heart-institute",
+      "evidence_quote": "24x7 operational cath lab for cardiac emergencies",
+      "checked_on": "2026-12-12",
+      "note": "Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch",
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:37+00:00"
+     },
+     "cath_lab_24x7": {
+      "source_url": "https://www.nanavatimaxhospital.org/our-specialities/heart-institute",
+      "evidence_quote": "24x7 operational cath lab for cardiac emergencies",
+      "checked_on": "2026-12-12",
+      "note": "Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch",
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:37+00:00"
+     },
+     "stroke_thrombolysis": {
+      "source_url": "https://www.nanavatimaxhospital.org/our-specialities/stroke-unit",
+      "evidence_quote": "CCU for Thrombolysis",
+      "checked_on": "2026-12-12",
+      "note": "Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch",
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:37+00:00"
+     },
+     "stroke_thrombectomy": {
+      "source_url": "https://www.nanavatimaxhospital.org/our-specialities/stroke-unit",
+      "evidence_quote": "CCU / Cath lab for Mechanical Thrombectomy",
+      "checked_on": "2026-12-12",
+      "note": "Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch",
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:37+00:00"
+     },
+     "neurosurgery": {
+      "source_url": "https://www.nanavatimaxhospital.org/our-specialities/centre-for-neurosciences",
+      "evidence_quote": "Patients who need critical care after neurosurgery",
+      "checked_on": "2026-12-12",
+      "note": "Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch",
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:37+00:00"
+     }
+    }
    }
   },
   {
@@ -23977,7 +23805,7 @@
     ]
    },
    "properties": {
-    "name": "National Burns Center",
+    "name": "National Burns Centre (Airoli)",
     "location_from": "https://www.openstreetmap.org/node/7054096515",
     "names_seen": [
      "National Burns Center"
@@ -23994,7 +23822,26 @@
        "addr:postcode": "400708"
       }
      }
-    ]
+    ],
+    "curated_key": "national_burns_centre",
+    "same_as": [
+     {
+      "member": "osm:node/7054096515",
+      "address_source_url": "https://www.burns-india.com/our-address/",
+      "address_quote": "Plot No. 1, Samarth Ramdas Swami Marg, Airoli, Navi Mumbai",
+      "note": null
+     }
+    ],
+    "capabilities": {
+     "burns": {
+      "source_url": "https://www.burns-india.com/abthsp.htm",
+      "evidence_quote": "8 bedded state-of-the-art Intensive Burns Care Unit",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     }
+    }
    }
   },
   {
@@ -36675,7 +36522,7 @@
     ]
    },
    "properties": {
-    "name": "Rajiv Gandhi Medical College Thane",
+    "name": "Chhatrapati Shivaji Maharaj Hospital & Rajiv Gandhi Medical College (Kalwa)",
     "location_from": "https://www.openstreetmap.org/node/7225067201",
     "names_seen": [
      "Rajiv Gandhi Medical College Thane"
@@ -36691,8 +36538,43 @@
        "addr:full": "CSMH Hospital, Kalwa Naka, Kalwa (W), kalwa TMT bus depo agar",
        "addr:postcode": "400605"
       }
+     },
+     {
+      "source": "living_atlas",
+      "ref": "objectid/4299",
+      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D4299&outFields=*&f=json",
+      "name": "Rajiv Gandhi Medical College Thane",
+      "facility_type": "Medical Colleges Hospital",
+      "address": "CSMH Hospital, Kalwa Naka, Kalwa (W)",
+      "locality": "43/kalwa/Thane",
+      "landline_number": "022-25348587"
      }
-    ]
+    ],
+    "curated_key": "csmh_kalwa",
+    "same_as": [
+     {
+      "member": "living_atlas:objectid/4299",
+      "address_source_url": "https://rgmctmc.edu.in/contact/",
+      "address_quote": "Thane - Belapur Rd, Kalwa West, Budhaji Nagar, Kalwa, Thane, Maharashtra 400605",
+      "note": "Directory address field: CSMH Hospital, Kalwa Naka, Kalwa (W)"
+     },
+     {
+      "member": "osm:node/7225067201",
+      "address_source_url": "https://rgmctmc.edu.in/contact/",
+      "address_quote": "Thane - Belapur Rd, Kalwa West, Budhaji Nagar, Kalwa, Thane, Maharashtra 400605",
+      "note": "OSM addr:full: CSMH Hospital, Kalwa Naka, Kalwa (W)"
+     }
+    ],
+    "capabilities": {
+     "blood_bank": {
+      "source_url": "https://rgmctmc.edu.in/about/other-services/blood-bank/",
+      "evidence_quote": "full fledged blood bank with a blood component separation unit",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     }
+    }
    }
   },
   {
@@ -36916,38 +36798,6 @@
   },
   {
    "type": "Feature",
-   "id": "h:osm:node/7225067271",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     72.858205,
-     19.036919
-    ]
-   },
-   "properties": {
-    "name": "L.T.Muncipal Medical College and Sion Hospital",
-    "location_from": "https://www.openstreetmap.org/node/7225067271",
-    "names_seen": [
-     "L.T.Muncipal Medical College and Sion Hospital"
-    ],
-    "sources": [
-     {
-      "source": "osm",
-      "ref": "node/7225067271",
-      "url": "https://www.openstreetmap.org/node/7225067271",
-      "name": "L.T.Muncipal Medical College and Sion Hospital",
-      "tags": {
-       "amenity": "hospital",
-       "healthcare": "hospital",
-       "addr:full": "Dr Babasaheb Ambedkar Road, Sion West, Sion",
-       "addr:postcode": "400022"
-      }
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
    "id": "h:osm:node/7225067275",
    "geometry": {
     "type": "Point",
@@ -37030,7 +36880,7 @@
     ]
    },
    "properties": {
-    "name": "BYL Nair hospital",
+    "name": "B Y L Nair Charitable Hospital & Topiwala National Medical College",
     "location_from": "https://www.openstreetmap.org/node/7225067284",
     "names_seen": [
      "BYL Nair hospital",
@@ -37060,8 +36910,83 @@
        "addr:full": "43-A/43B, Dr Anandrao Nair Marg, RTO Colony, Mumbai Central, Mumbai",
        "addr:postcode": "400008"
       }
+     },
+     {
+      "source": "living_atlas",
+      "ref": "objectid/68102",
+      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D68102&outFields=*&f=json",
+      "name": "BYL Nair hospital",
+      "facility_type": "Medical Colleges Hospital",
+      "address": "Dr .Nair Road Mumbai central",
+      "locality": "Mumbai central Mumbai",
+      "landline_number": "23081491 /23027000"
      }
-    ]
+    ],
+    "curated_key": "nair",
+    "same_as": [
+     {
+      "member": "osm:node/7225067284",
+      "address_source_url": "https://tnmcnair.edu.in/contact-us/",
+      "address_quote": "Dr. A. L. Nair Road, Mumbai - 400008",
+      "note": "OSM name: BYL Nair hospital (already merged with node/7664032237)"
+     },
+     {
+      "member": "living_atlas:objectid/68102",
+      "address_source_url": "https://tnmcnair.edu.in/contact-us/",
+      "address_quote": "Dr. A. L. Nair Road, Mumbai - 400008",
+      "note": "Directory address field: Dr .Nair Road Mumbai central; directory point is about 1 km off (same coordinates as the separate Nair Dental College record, which is NOT linked)"
+     }
+    ],
+    "capabilities": {
+     "blood_bank": {
+      "source_url": "https://tnmcnair.edu.in/blood-bank/",
+      "evidence_quote": "The blood bank operates 24×7",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "cath_lab": {
+      "source_url": "https://tnmcnair.edu.in/pgmsr/",
+      "evidence_quote": "Angiography, Angioplasty, Temporary and Permanent pacemakers",
+      "checked_on": "2026-12-12",
+      "note": "Listed under the facility 'Cardiac Cath Lab'",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "nicu": {
+      "source_url": "https://tnmcnair.edu.in/pgmsr/",
+      "evidence_quote": "Total number of beds in NICU 25",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "picu": {
+      "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/B.Y.L.Nair%20Hospital/RTI%20Manuals/B.Y.L.Nair_Hosp_RTI_E02.pdf",
+      "evidence_quote": "Pediatric Intensive Care Unit (PICU)",
+      "checked_on": "2026-12-12",
+      "note": "BMC RTI manual",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/B.Y.L.Nair%20Hospital/RTI%20Manuals/B.Y.L.Nair_Hosp_RTI_E02.pdf",
+      "evidence_quote": "A whole body C.T. Scanner",
+      "checked_on": "2026-12-12",
+      "note": "BMC RTI manual",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "neurosurgery": {
+      "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/B.Y.L.Nair%20Hospital/RTI%20Manuals/B.Y.L.Nair_Hosp_RTI_E02.pdf",
+      "evidence_quote": "Surgeries for brain trauma.",
+      "checked_on": "2026-12-12",
+      "note": "BMC RTI manual (Department of Neurosurgery)",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     }
+    }
    }
   },
   {
@@ -45771,38 +45696,6 @@
   },
   {
    "type": "Feature",
-   "id": "h:osm:node/7664032232",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     72.859866,
-     19.036381
-    ]
-   },
-   "properties": {
-    "name": "Sion Hospital",
-    "location_from": "https://www.openstreetmap.org/node/7664032232",
-    "names_seen": [
-     "Sion Hospital"
-    ],
-    "sources": [
-     {
-      "source": "osm",
-      "ref": "node/7664032232",
-      "url": "https://www.openstreetmap.org/node/7664032232",
-      "name": "Sion Hospital",
-      "tags": {
-       "amenity": "hospital",
-       "healthcare": "hospital",
-       "addr:full": "RB2 Central Railway Quarters, Jain Society, Sion, Mumbai",
-       "addr:postcode": "400022"
-      }
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
    "id": "h:osm:node/7664032233",
    "geometry": {
     "type": "Point",
@@ -48177,7 +48070,7 @@
     ]
    },
    "properties": {
-    "name": "Dr. Cooper Hospital",
+    "name": "Dr R N Cooper Municipal General Hospital (HBT Medical College)",
     "location_from": "https://www.openstreetmap.org/way/1126013369",
     "names_seen": [
      "Dr. Cooper Hospital",
@@ -48217,7 +48110,34 @@
        "addr:postcode": "400056"
       }
      }
-    ]
+    ],
+    "curated_key": "cooper",
+    "same_as": [
+     {
+      "member": "osm:way/1126013369",
+      "address_source_url": "https://hbtmc.edu.in/contact-us",
+      "address_quote": "Bhaktivedanta Swami Marg, Juhu, Mumbai 400056",
+      "note": "Already one merged record (3 OSM objects)"
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://hbtmc.edu.in/hospital",
+      "evidence_quote": "Emergency & Casualty services — open 24×7",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "blood_bank": {
+      "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Cooper%20Hospital/RTI%20Manuals/Cooper_RTI_E02.pdf",
+      "evidence_quote": "Blood Bank",
+      "checked_on": "2026-12-12",
+      "note": "Listed under SERVICES PROVIDED in the BMC RTI manual",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:36+00:00"
+     }
+    }
    }
   },
   {
@@ -48402,9 +48322,10 @@
     ]
    },
    "properties": {
-    "name": "King Edward Memorial Hospital",
+    "name": "Seth G S Medical College & King Edward Memorial (KEM) Hospital",
     "location_from": "https://www.openstreetmap.org/way/113570526",
     "names_seen": [
+     "KEM HOSPITAL",
      "King Edward Memorial Hospital"
     ],
     "sources": [
@@ -48416,8 +48337,83 @@
       "tags": {
        "building": "hospital"
       }
+     },
+     {
+      "source": "living_atlas",
+      "ref": "objectid/68068",
+      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D68068&outFields=*&f=json",
+      "name": "KEM HOSPITAL",
+      "facility_type": "District Hospital",
+      "address": "SETH G.S.MEDICAL COLLEGE & KEM HOSPITAL",
+      "locality": "PAREL, MUMBAI",
+      "landline_number": "022-24107000"
      }
-    ]
+    ],
+    "curated_key": "kem",
+    "same_as": [
+     {
+      "member": "osm:way/113570526",
+      "address_source_url": "https://www.kem.edu/opd-timings",
+      "address_quote": "K.E.M.HOSPITAL DR.E.MOSES ROAD, PAREL, MUMBAI – 400012",
+      "note": "OSM building outline (tagged building=hospital only)"
+     },
+     {
+      "member": "living_atlas:objectid/68068",
+      "address_source_url": "https://www.kem.edu/opd-timings",
+      "address_quote": "K.E.M.HOSPITAL DR.E.MOSES ROAD, PAREL, MUMBAI – 400012",
+      "note": "Directory address field: SETH G.S.MEDICAL COLLEGE & KEM HOSPITAL; point is 479 m from the OSM outline"
+     }
+    ],
+    "capabilities": {
+     "cath_lab": {
+      "source_url": "https://www.kem.edu/cardiology",
+      "evidence_quote": "The department features two cardiac catheterization labs",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "cath_lab_24x7": {
+      "source_url": "https://www.kem.edu/cardiology",
+      "evidence_quote": "The lab is open from 7 AM to 8 PM, with emergency services available round-the-clock.",
+      "checked_on": "2026-12-12",
+      "note": "Primary PCI (PAMI) for patients presenting to EMS is described on the same page",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "neurosurgery": {
+      "source_url": "https://www.kem.edu/neurosurgery",
+      "evidence_quote": "All subspecialities of neurosurgery are managed in this department.",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:34+00:00"
+     },
+     "burns": {
+      "source_url": "https://www.kem.edu/plastic-surgery",
+      "evidence_quote": "12 Female & Pediatric Burns",
+      "checked_on": "2026-12-12",
+      "note": "Burns beds are for female and paediatric patients only; the same page lists the Burns ICU ward as under renovation",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:34+00:00"
+     },
+     "nicu": {
+      "source_url": "https://www.kem.edu/neonatology",
+      "evidence_quote": "Level III Neonatal Intensive Care Unit",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:34+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://www.mcgm.gov.in/irj/portal/anonymous/qlgskemhosp1?guest_user=english",
+      "evidence_quote": "160 slice CT machines have been installed at KEM Hospital",
+      "checked_on": "2026-12-12",
+      "note": "BMC page last updated 05/03/2017",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:36+00:00"
+     }
+    }
    }
   },
   {
@@ -48500,7 +48496,7 @@
     ]
    },
    "properties": {
-    "name": "Hinduja Clinic",
+    "name": "P D Hinduja Hospital & Medical Research Centre (Mahim)",
     "location_from": "https://www.openstreetmap.org/way/113716576",
     "names_seen": [
      "Hinduja Clinic",
@@ -48527,7 +48523,82 @@
        "healthcare": "hospital"
       }
      }
-    ]
+    ],
+    "curated_key": "hinduja_mahim",
+    "same_as": [
+     {
+      "member": "osm:way/113716576",
+      "address_source_url": "https://www.hindujahospital.com/locate-us/",
+      "address_quote": "SVS Rd, Mahim West, Shivaji Park, Mumbai, Maharashtra 400016",
+      "note": "OSM name is 'Hinduja Clinic'; outline is on SVS Road, Mahim. The OSM way named 'PD Hinduja Hospital' (way/357472305) is in Khar and is NOT linked"
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://www.hindujahospital.com/speciality/emergency/",
+      "evidence_quote": "This is a round-the-clock service with 24x7 accesses to modern operation theatres",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "trauma_centre": {
+      "source_url": "https://www.hindujahospital.com/speciality/emergency/",
+      "evidence_quote": "serves as Level – 3 trauma centre",
+      "checked_on": "2026-12-12",
+      "note": "Level 3 (not Level 1)",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://www.hindujahospital.com/speciality/emergency/",
+      "evidence_quote": "64 Slice VCT",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "blood_bank": {
+      "source_url": "https://www.hindujahospital.com/speciality/emergency/",
+      "evidence_quote": "blood bank, stat laboratory and pharmacy",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "cath_lab": {
+      "source_url": "https://www.hindujahospital.com/speciality/centre-cardiac-care/cardiology/",
+      "evidence_quote": "fully integrated catheterization lab",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "stroke_thrombolysis": {
+      "source_url": "https://www.hindujahospital.com/speciality/interventional-radiology/",
+      "evidence_quote": "Intra-arterial thrombolysis in cases of acute stroke",
+      "checked_on": "2026-12-12",
+      "note": "Intra-arterial (endovascular) thrombolysis; IV thrombolysis is not stated",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "nicu": {
+      "source_url": "https://www.hindujahospital.com/locate-us/",
+      "evidence_quote": "PICU & NICU",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "picu": {
+      "source_url": "https://www.hindujahospital.com/locate-us/",
+      "evidence_quote": "PICU & NICU",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     }
+    }
    }
   },
   {
@@ -48836,7 +48907,7 @@
     ]
    },
    "properties": {
-    "name": "Masina Hospital",
+    "name": "Masina Hospital (Byculla)",
     "location_from": "https://www.openstreetmap.org/way/1289053364",
     "names_seen": [
      "Masina Cancer Center",
@@ -48869,7 +48940,66 @@
        "healthcare:speciality": "oncology"
       }
      }
-    ]
+    ],
+    "curated_key": "masina",
+    "same_as": [
+     {
+      "member": "osm:way/1289053364",
+      "address_source_url": "https://www.masinahospital.com/contact-us",
+      "address_quote": "Sant Savta Mali Marg, Near Gloria School, Near Byculla Railway Station (East), Mumbai- 400027",
+      "note": "Already one merged record (2 OSM objects)"
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://www.masinahospital.com/department-pages/emergency-medical-services",
+      "evidence_quote": "provides round-the-clock assessment and immediate treatment",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://www.masinahospital.com/department-pages/emergency-medical-services",
+      "evidence_quote": "ECG, blood analysis, ultrasound, X-ray or CT",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "burns": {
+      "source_url": "https://www.masinahospital.com/inpatient-care",
+      "evidence_quote": "Burns Ward, with its own dedicated Operation Theatre and Intensive Care Units",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "nicu": {
+      "source_url": "https://www.masinahospital.com/inpatient-care",
+      "evidence_quote": "(NICU and PICU)",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "picu": {
+      "source_url": "https://www.masinahospital.com/inpatient-care",
+      "evidence_quote": "(NICU and PICU)",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "blood_bank": {
+      "source_url": "https://www.masinahospital.com/masina-campus",
+      "evidence_quote": "Blood Bank (24 X 7)",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     }
+    }
    }
   },
   {
@@ -48883,7 +49013,7 @@
     ]
    },
    "properties": {
-    "name": "Wockhardt Hospitals, South Mumbai",
+    "name": "Wockhardt Hospitals Mumbai Central",
     "location_from": "https://www.openstreetmap.org/way/1289063015",
     "names_seen": [
      "Wockhardt Hospitals, South Mumbai"
@@ -48901,7 +49031,26 @@
        "addr:postcode": "400011"
       }
      }
-    ]
+    ],
+    "curated_key": "wockhardt_mumbai_central",
+    "same_as": [
+     {
+      "member": "osm:way/1289063015",
+      "address_source_url": "https://www.wockhardthospitals.com/mumbai/",
+      "address_quote": "1877, Dr.Anand Rao Nair Road, Near Agripada Police Station, Mumbai Central (E)",
+      "note": null
+     }
+    ],
+    "capabilities": {
+     "cath_lab": {
+      "source_url": "https://www.wockhardthospitals.com/mumbai/",
+      "evidence_quote": "Two highly advanced cath labs",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:40+00:00"
+     }
+    }
    }
   },
   {
@@ -49312,9 +49461,11 @@
     ]
    },
    "properties": {
-    "name": "Sion Hospital",
+    "name": "Lokmanya Tilak Municipal General Hospital (Sion Hospital)",
     "location_from": "https://www.openstreetmap.org/way/1413471846",
     "names_seen": [
+     "L.T.Muncipal Medical College and Sion Hospital",
+     "Lokmanya Tilak Hospital",
      "Sion Hospital"
     ],
     "sources": [
@@ -49327,8 +49478,170 @@
        "amenity": "hospital",
        "healthcare": "hospital"
       }
+     },
+     {
+      "source": "osm",
+      "ref": "way/49681498",
+      "url": "https://www.openstreetmap.org/way/49681498",
+      "name": "Lokmanya Tilak Hospital",
+      "tags": {
+       "amenity": "hospital",
+       "healthcare": "hospital",
+       "emergency": "yes",
+       "addr:street": "Laxmibai Kelkar Marg",
+       "addr:postcode": "400022"
+      }
+     },
+     {
+      "source": "osm",
+      "ref": "node/7225067271",
+      "url": "https://www.openstreetmap.org/node/7225067271",
+      "name": "L.T.Muncipal Medical College and Sion Hospital",
+      "tags": {
+       "amenity": "hospital",
+       "healthcare": "hospital",
+       "addr:full": "Dr Babasaheb Ambedkar Road, Sion West, Sion",
+       "addr:postcode": "400022"
+      }
+     },
+     {
+      "source": "osm",
+      "ref": "node/7664032232",
+      "url": "https://www.openstreetmap.org/node/7664032232",
+      "name": "Sion Hospital",
+      "tags": {
+       "amenity": "hospital",
+       "healthcare": "hospital",
+       "addr:full": "RB2 Central Railway Quarters, Jain Society, Sion, Mumbai",
+       "addr:postcode": "400022"
+      }
+     },
+     {
+      "source": "living_atlas",
+      "ref": "objectid/58307",
+      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D58307&outFields=*&f=json",
+      "name": "L.T.Muncipal Medical College and Sion Hospital",
+      "facility_type": "Medical Colleges Hospital",
+      "address": "DR BABASAHEB AMBEDKAR ROAD, SION",
+      "locality": "MUMBAI 22",
+      "landline_number": "24076381/24063000/24092020/24082504"
      }
-    ]
+    ],
+    "curated_key": "sion_ltmgh",
+    "same_as": [
+     {
+      "member": "osm:way/1413471846",
+      "address_source_url": "https://ltmgh.com/contact-us/",
+      "address_quote": "Dr. Babasaheb Ambedkar Road, Sion (West), Mumbai - 400022",
+      "note": "OSM name: Sion Hospital"
+     },
+     {
+      "member": "osm:way/49681498",
+      "address_source_url": "https://ltmgh.com/contact-us/",
+      "address_quote": "Dr. Babasaheb Ambedkar Road, Sion (West), Mumbai - 400022",
+      "note": "OSM name: Lokmanya Tilak Hospital (postcode 400022)"
+     },
+     {
+      "member": "osm:node/7664032232",
+      "address_source_url": "https://ltmgh.com/contact-us/",
+      "address_quote": "Dr. Babasaheb Ambedkar Road, Sion (West), Mumbai - 400022",
+      "note": "OSM name: Sion Hospital"
+     },
+     {
+      "member": "osm:node/7225067271",
+      "address_source_url": "https://ltmgh.com/contact-us/",
+      "address_quote": "Dr. Babasaheb Ambedkar Road, Sion (West), Mumbai - 400022",
+      "note": "OSM name: L.T.Muncipal Medical College and Sion Hospital"
+     },
+     {
+      "member": "living_atlas:objectid/58307",
+      "address_source_url": "https://ltmgh.com/contact-us/",
+      "address_quote": "Dr. Babasaheb Ambedkar Road, Sion (West), Mumbai - 400022",
+      "note": "Directory address field: DR BABASAHEB AMBEDKAR ROAD, SION"
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://ltmgh.com/citizen-charter/",
+      "evidence_quote": "Casualty : Timings 24 hours, all days.",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "obstetrics_emergency": {
+      "source_url": "https://ltmgh.com/citizen-charter/",
+      "evidence_quote": "Gynaec Emergency : Timings 24 hours, all days.",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://ltmgh.com/citizen-charter/",
+      "evidence_quote": "CT SCAN MRI EEG ECG",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "nicu": {
+      "source_url": "https://ltmgh.com/citizen-charter/",
+      "evidence_quote": "ICU,ICCU,NICU,PICU and Trauma Care Centre",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "picu": {
+      "source_url": "https://ltmgh.com/citizen-charter/",
+      "evidence_quote": "ICU,ICCU,NICU,PICU and Trauma Care Centre",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "trauma_centre": {
+      "source_url": "https://ltmgh.com/hospital-departments/neurosurgery/",
+      "evidence_quote": "flagship Level 1 trauma center for the MCGM",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "neurosurgery": {
+      "source_url": "https://ltmgh.com/hospital-departments/neurosurgery/",
+      "evidence_quote": "They perform an average of 700-800 emergency brain and spine surgeries annually.",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "burns": {
+      "source_url": "https://ltmgh.com/hospital-departments/surgery/",
+      "evidence_quote": "14 Burns Ward Beds",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "blood_bank": {
+      "source_url": "https://ltmgh.com/about-ltmgh/blood-bank/",
+      "evidence_quote": "The Blood Bank crossmatches and issues blood and components continuously, all the twenty-four hours",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "cath_lab": {
+      "source_url": "https://ltmgh.com/hospital-departments/cardiology/",
+      "evidence_quote": "Department acquired the state of art Digital flat panel Cath lab",
+      "checked_on": "2026-12-12",
+      "note": "Not 24x7: https://ltmgh.com/pgmsr/ says the lab is functional from 8 AM to 5 PM most days",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     }
+    }
    }
   },
   {
@@ -49522,7 +49835,7 @@
     ]
    },
    "properties": {
-    "name": "Jaslok Hospital and Research Centre",
+    "name": "Jaslok Hospital & Research Centre",
     "location_from": "https://www.openstreetmap.org/way/150485811",
     "names_seen": [
      "Jaslok Hospital and Research Centre"
@@ -49542,7 +49855,34 @@
        "addr:postcode": "400026"
       }
      }
-    ]
+    ],
+    "curated_key": "jaslok",
+    "same_as": [
+     {
+      "member": "osm:way/150485811",
+      "address_source_url": "https://www.jaslokhospital.net/",
+      "address_quote": "15, Dr. G. Deshmukh Marg, Mumbai - 400026",
+      "note": "OSM node/5193467221 also named Jaslok Hospital lies 3 km away and is NOT linked"
+     }
+    ],
+    "capabilities": {
+     "cath_lab": {
+      "source_url": "https://jaslokhospital.net/emergency-medicine",
+      "evidence_quote": "Door to Balloon time in MI patients",
+      "checked_on": "2026-12-12",
+      "note": "Reports a measured door-to-balloon time (87 min in 2023) for heart-attack angioplasty",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://jaslokhospital.net/emergency-medicine",
+      "evidence_quote": "Door to CT/MRI time in ER for suspected stroke patients",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     }
+    }
    }
   },
   {
@@ -49602,7 +49942,90 @@
        "healthcare": "hospital"
       }
      }
-    ]
+    ],
+    "curated_key": "kokilaben",
+    "same_as": [
+     {
+      "member": "osm:way/150491109",
+      "address_source_url": "https://www.kokilabenhospital.com/contacts/mapsanddirection.html",
+      "address_quote": "Rao Saheb Achutrao Patwardhan Marg, Four Bunglows, Andheri (W) Mumbai - 400053",
+      "note": "Already one merged record (3 OSM objects)"
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_accidentemergency.html",
+      "evidence_quote": "The unit is supported by trained doctors around the clock",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:34+00:00"
+     },
+     "trauma_centre": {
+      "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_accidentemergency.html",
+      "evidence_quote": "Level-1 Comprehensive Trauma Centre",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:34+00:00"
+     },
+     "cath_lab": {
+      "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_cardiacsciences.html",
+      "evidence_quote": "equipped with advanced cardiac cath labs",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:34+00:00"
+     },
+     "cath_lab_24x7": {
+      "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_cardiacsciences.html",
+      "evidence_quote": "24x7 emergency cardiac services and intervention",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:34+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_cardiacsciences.html",
+      "evidence_quote": "64 Slice Dual Source CT scan",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:34+00:00"
+     },
+     "stroke_thrombolysis": {
+      "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_neurosciences/stroke.html",
+      "evidence_quote": "intravenous stroke thrombolysis for patients presenting in 4.5 hours of onset",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "stroke_thrombectomy": {
+      "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_neurosciences/stroke.html",
+      "evidence_quote": "mechanical clot withdrawal (Penumbra Device)",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "neurosurgery": {
+      "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_neurosciences/stroke.html",
+      "evidence_quote": "neuro-intervention services, neurosurgical services and a dedicated stroke unit",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "nicu": {
+      "source_url": "https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_criticalcare.html",
+      "evidence_quote": "ECMO support in NICU and PCICU",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     }
+    }
    }
   },
   {
@@ -50078,7 +50501,7 @@
     ]
    },
    "properties": {
-    "name": "Bombay Hospital and Medical Research Center",
+    "name": "Bombay Hospital & Medical Research Centre",
     "location_from": "https://www.openstreetmap.org/way/207324961",
     "names_seen": [
      "Bombay Hospital",
@@ -50110,7 +50533,74 @@
        "healthcare": "hospital"
       }
      }
-    ]
+    ],
+    "curated_key": "bombay_hospital",
+    "same_as": [
+     {
+      "member": "osm:way/207324961",
+      "address_source_url": "https://www.bombayhospital.com/emergency",
+      "address_quote": "12, Vitthaldas Thackersey Marg, near Liberty cinema, New Marine Lines",
+      "note": "Already one merged record (2 OSM objects)"
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://www.bombayhospital.com/emergency",
+      "evidence_quote": "24/7 Emergency Services at Bombay Hospital Mumbai",
+      "checked_on": "2026-12-12",
+      "note": "Page title",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "cath_lab": {
+      "source_url": "https://www.bombayhospital.com/services/cardiology",
+      "evidence_quote": "Our cath lab is always ready",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "cath_lab_24x7": {
+      "source_url": "https://www.bombayhospital.com/services/cardiology",
+      "evidence_quote": "Immediate angioplasty for heart attacks is available round the clock",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://www.bombayhospital.com/services/cardiology",
+      "evidence_quote": "128-Slice CT Scanner",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "stroke_thrombolysis": {
+      "source_url": "https://www.bombayhospital.com/services/stroke-treatment-mumbai",
+      "evidence_quote": "Thrombolysis (Clot-Busting Treatment)",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "stroke_thrombectomy": {
+      "source_url": "https://www.bombayhospital.com/services/stroke-treatment-mumbai",
+      "evidence_quote": "Mechanical Thrombectomy: A procedure to physically remove the clot",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "neurosurgery": {
+      "source_url": "https://bombayhospital.com/services/neurosurgery",
+      "evidence_quote": "The whole range of neurosurgical and spinal procedures are performed at the Bombay Hospital.",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     }
+    }
    }
   },
   {
@@ -50395,7 +50885,7 @@
     ]
    },
    "properties": {
-    "name": "Sir H. N. Hospital & Research Centre;Sir H.N Reliance foundation hospital",
+    "name": "Sir H N Reliance Foundation Hospital",
     "location_from": "https://www.openstreetmap.org/way/288446227",
     "names_seen": [
      "Sir H. N. Hospital & Research Centre;Sir H.N Reliance foundation hospital"
@@ -50415,7 +50905,82 @@
        "addr:postcode": "400004"
       }
      }
-    ]
+    ],
+    "curated_key": "hn_reliance",
+    "same_as": [
+     {
+      "member": "osm:way/288446227",
+      "address_source_url": "https://www.rfhospital.org/contact-us",
+      "address_quote": "Raja Rammohan Roy Road, Prarthana Samaj, Girgaon, Mumbai - 400004",
+      "note": null
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://www.rfhospital.org/care-centres/critical-care-emergency-medicine/emergency-medical-services",
+      "evidence_quote": "Timings: 24/7, All days",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:38+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://www.rfhospital.org/care-centres/critical-care-emergency-medicine/emergency-medical-services",
+      "evidence_quote": "CT scan and X-ray facilities for quick diagnosis",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:38+00:00"
+     },
+     "stroke_thrombolysis": {
+      "source_url": "https://www.rfhospital.org/care-centres/neuro-sciences/neurology",
+      "evidence_quote": "door-to-needle time (20 to 60 minutes)",
+      "checked_on": "2026-12-12",
+      "note": "Door-to-needle time measures IV thrombolysis",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:39+00:00"
+     },
+     "stroke_thrombectomy": {
+      "source_url": "https://www.rfhospital.org/care-centres/neuro-sciences/neurology",
+      "evidence_quote": "clot removal (thrombectomy)",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:39+00:00"
+     },
+     "cath_lab": {
+      "source_url": "https://www.rfhospital.org/care-centres/cardiac-sciences/cardiology",
+      "evidence_quote": "fully integrated, state-of-the-art catheterisation lab (cath lab)",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:37+00:00"
+     },
+     "cath_lab_24x7": {
+      "source_url": "https://www.rfhospital.org/care-centres/cardiac-sciences/cardiology",
+      "evidence_quote": "24/7 cardiac emergency interventional team",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:37+00:00"
+     },
+     "nicu": {
+      "source_url": "https://www.rfhospital.org/care-centres/obstetrics-gynaecology",
+      "evidence_quote": "9-bed NICU",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:39+00:00"
+     },
+     "obstetrics_emergency": {
+      "source_url": "https://www.rfhospital.org/care-centres/obstetrics-gynaecology",
+      "evidence_quote": "24×7 emergency department with maternal and neonatal emergency services",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:39+00:00"
+     }
+    }
    }
   },
   {
@@ -50458,7 +51023,7 @@
     ]
    },
    "properties": {
-    "name": "Lilavati Hospital and Research Centre",
+    "name": "Lilavati Hospital & Research Centre",
     "location_from": "https://www.openstreetmap.org/way/31144296",
     "names_seen": [
      "Lilavati Hospital and Research Centre"
@@ -50482,7 +51047,74 @@
        "addr:postcode": "400050"
       }
      }
-    ]
+    ],
+    "curated_key": "lilavati",
+    "same_as": [
+     {
+      "member": "osm:way/31144296",
+      "address_source_url": "https://www.lilavatihospital.com/",
+      "address_quote": "A-791, Bandra Reclamation, Bandra (W), Mumbai - 400050",
+      "note": null
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://www.lilavatihospital.com/services/accident--emergency-department",
+      "evidence_quote": "We are here 24 hours a day, 7 days a week, including all holidays.",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "trauma_centre": {
+      "source_url": "https://www.lilavatihospital.com/services/accident--emergency-department",
+      "evidence_quote": "Designated as a specialised cardiac and trauma center",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://www.lilavatihospital.com/services/accident--emergency-department",
+      "evidence_quote": "Round-the-clock access to CT, MRI, ultrasound",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "cath_lab": {
+      "source_url": "https://www.lilavatihospital.com/patients-care/floor-directory",
+      "evidence_quote": "ICCU, SICU, Cath Lab",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "nicu": {
+      "source_url": "https://www.lilavatihospital.com/patients-care/floor-directory",
+      "evidence_quote": "PICU & NICU",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "picu": {
+      "source_url": "https://www.lilavatihospital.com/patients-care/floor-directory",
+      "evidence_quote": "PICU & NICU",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     },
+     "blood_bank": {
+      "source_url": "https://www.lilavatihospital.com/patients-care/floor-directory",
+      "evidence_quote": "Pathology, Blood Bank",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:35+00:00"
+     }
+    }
    }
   },
   {
@@ -50496,7 +51128,7 @@
     ]
    },
    "properties": {
-    "name": "Holy Family Hospital, Mumbai",
+    "name": "Holy Family Hospital (Bandra)",
     "location_from": "https://www.openstreetmap.org/way/31213763",
     "names_seen": [
      "Holy Family Hospital, Mumbai"
@@ -50515,7 +51147,58 @@
        "addr:postcode": "400050"
       }
      }
-    ]
+    ],
+    "curated_key": "holy_family",
+    "same_as": [
+     {
+      "member": "osm:way/31213763",
+      "address_source_url": "https://holyfamilyhospital.in/speciality/emergency-medicine",
+      "address_quote": "St Andrew’s Road, Bandra (West), Mumbai – 400 050",
+      "note": null
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://holyfamilyhospital.in/speciality/emergency-medicine",
+      "evidence_quote": "We have a 24X7 dedicated team of trained specialists in Emergency Medicine",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "stroke_thrombolysis": {
+      "source_url": "https://holyfamilyhospital.in/speciality/emergency-medicine",
+      "evidence_quote": "Thrombolysis for Stroke & Heart Attack",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "cath_lab": {
+      "source_url": "https://holyfamilyhospital.in/blog/where-do-you-go-in-times-of-a-medical-emergency",
+      "evidence_quote": "a dedicated cardiac catheterisation laboratory for angioplasty in cardiac emergencies",
+      "checked_on": "2026-12-12",
+      "note": "Hospital's own blog (17 Jul 2026)",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "blood_bank": {
+      "source_url": "https://holyfamilyhospital.in/blog/where-do-you-go-in-times-of-a-medical-emergency",
+      "evidence_quote": "a 24/7 blood bank and pharmacy",
+      "checked_on": "2026-12-12",
+      "note": "Hospital's own blog (17 Jul 2026)",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "cath_lab_24x7": {
+      "source_url": "https://holyfamilyhospital.in/blog/what-is-a-hybrid-cath-lab-and-why-is-it-safer-for-heart-patients",
+      "evidence_quote": "Emergency Primary PCI: Our 24/7",
+      "checked_on": "2026-12-12",
+      "note": "Hospital's own blog (27 May 2026)",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     }
+    }
    }
   },
   {
@@ -51341,7 +52024,7 @@
     ]
    },
    "properties": {
-    "name": "Jupiter",
+    "name": "Jupiter Hospital Thane",
     "location_from": "https://www.openstreetmap.org/way/353408201",
     "names_seen": [
      "Jupiter",
@@ -51373,7 +52056,50 @@
        "addr:postcode": "400602"
       }
      }
-    ]
+    ],
+    "curated_key": "jupiter_thane",
+    "same_as": [
+     {
+      "member": "osm:way/353408201",
+      "address_source_url": "https://www.jupiterhospital.com/specialities/thane/cardiology-thane/",
+      "address_quote": "Eastern Express Highway, Service Rd, Next To Viviana Mall, Thane, Maharashtra - 400601",
+      "note": "Already one merged record (2 OSM objects)"
+     }
+    ],
+    "capabilities": {
+     "cath_lab": {
+      "source_url": "https://www.jupiterhospital.com/specialities/thane/cardiology-thane/",
+      "evidence_quote": "Cardiac Cath Lab",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "stroke_thrombectomy": {
+      "source_url": "https://www.jupiterhospital.com/specialities/thane/neurology-thane/stroke-management/",
+      "evidence_quote": "Our treatment options include mechanical thrombectomy",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://www.jupiterhospital.com/specialities/thane/neurology-thane/stroke-management/",
+      "evidence_quote": "MRI, CT scan",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "emergency_24x7": {
+      "source_url": "https://www.jupiterhospital.com/specialities/thane/paediatrics-thane/paediatric-emergency-care/",
+      "evidence_quote": "our 24-hour emergency care unit",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     }
+    }
    }
   },
   {
@@ -51804,7 +52530,7 @@
     ]
    },
    "properties": {
-    "name": "Apollo Hospitals - Navi Mumbai",
+    "name": "Apollo Hospitals Navi Mumbai (CBD Belapur)",
     "location_from": "https://www.openstreetmap.org/way/353801910",
     "names_seen": [
      "Apollo Hospitals - Navi Mumbai"
@@ -51832,7 +52558,74 @@
        "operator:type": "private"
       }
      }
-    ]
+    ],
+    "curated_key": "apollo_navi_mumbai",
+    "same_as": [
+     {
+      "member": "osm:way/353801910",
+      "address_source_url": "https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai",
+      "address_quote": "Plot no 13, Parsik Hill Rd, off Uran Road, Sector 23, CBD Belapur, Navi Mumbai",
+      "note": "Already one merged record (2 OSM objects)"
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai",
+      "evidence_quote": "Emergency, trauma, and intensive care services operate 24 hours daily",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "stroke_thrombolysis": {
+      "source_url": "https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai",
+      "evidence_quote": "Stroke Assessment and Thrombolysis",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "nicu": {
+      "source_url": "https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai",
+      "evidence_quote": "Newborn Intensive Care (NICU)",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "picu": {
+      "source_url": "https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai",
+      "evidence_quote": "Paediatric Intensive Care (PICU)",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     },
+     "stroke_thrombectomy": {
+      "source_url": "https://www.apollohospitals.com/mumbai/clinical-excellence/neurosciences",
+      "evidence_quote": "mechanical thrombectomy and thrombolysis for acute ischemic stroke",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "neurosurgery": {
+      "source_url": "https://www.apollohospitals.com/mumbai/clinical-excellence/neurosciences",
+      "evidence_quote": "highly complex neurosurgical procedures",
+      "checked_on": "2026-12-12",
+      "note": null,
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "cath_lab": {
+      "source_url": "https://www.apollohospitals.com/apollo-in-the-news/apollo-hospitals-launches-a-state-of-the-art-world-class-contemporary",
+      "evidence_quote": "3 Cath Labs",
+      "checked_on": "2026-12-12",
+      "note": "Hospital launch press release on apollohospitals.com",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     }
+    }
    }
   },
   {
@@ -52902,7 +53695,7 @@
     ]
    },
    "properties": {
-    "name": "Shatabdi Hospital",
+    "name": "Pt Madanmohan Malaviya Shatabdi Hospital (Govandi)",
     "location_from": "https://www.openstreetmap.org/way/411617420",
     "names_seen": [
      "Shatabdi Hospital"
@@ -52922,7 +53715,26 @@
        "addr:postcode": "400088"
       }
      }
-    ]
+    ],
+    "curated_key": "shatabdi_govandi",
+    "same_as": [
+     {
+      "member": "osm:way/411617420",
+      "address_source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Shatabdi%20Hospital%20Govandi/RTI%20Manuals/SHATABDI_RTI_E_01.pdf",
+      "address_quote": "W.T. Patil Marg, Near Dukes Factory, Govandi, Mumbai – 400 088",
+      "note": "Not the Shatabdi Hospital in Kandivali (OSM way/910561949)"
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Shatabdi%20Hospital%20Govandi/RTI%20Manuals/SHATABDI_RTI_E_01.pdf",
+      "evidence_quote": "Casualty is open round the clock in all shifts",
+      "checked_on": "2026-12-12",
+      "note": "BMC RTI manual",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:36+00:00"
+     }
+    }
    }
   },
   {
@@ -53130,39 +53942,6 @@
   },
   {
    "type": "Feature",
-   "id": "h:osm:way/49681498",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     72.858873,
-     19.036252
-    ]
-   },
-   "properties": {
-    "name": "Lokmanya Tilak Hospital",
-    "location_from": "https://www.openstreetmap.org/way/49681498",
-    "names_seen": [
-     "Lokmanya Tilak Hospital"
-    ],
-    "sources": [
-     {
-      "source": "osm",
-      "ref": "way/49681498",
-      "url": "https://www.openstreetmap.org/way/49681498",
-      "name": "Lokmanya Tilak Hospital",
-      "tags": {
-       "amenity": "hospital",
-       "healthcare": "hospital",
-       "emergency": "yes",
-       "addr:street": "Laxmibai Kelkar Marg",
-       "addr:postcode": "400022"
-      }
-     }
-    ]
-   }
-  },
-  {
-   "type": "Feature",
    "id": "h:osm:way/549692990",
    "geometry": {
     "type": "Point",
@@ -53207,9 +53986,10 @@
     ]
    },
    "properties": {
-    "name": "Hindu Hruday Samrat Balasaheb Thackerey Trauma Care Municipal Hospital",
+    "name": "Hinduhridaysamrat Balasaheb Thackeray Trauma Care Municipal Hospital",
     "location_from": "https://www.openstreetmap.org/way/554967613",
     "names_seen": [
+     "Hindu Hruday Samrat Balasaheb Thackarey Trauma Car",
      "Hindu Hruday Samrat Balasaheb Thackerey Trauma Care Municipal Hospital"
     ],
     "sources": [
@@ -53226,8 +54006,51 @@
        "addr:street": "Western Express Highway",
        "addr:postcode": "400060"
       }
+     },
+     {
+      "source": "living_atlas",
+      "ref": "objectid/4298",
+      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D4298&outFields=*&f=json",
+      "name": "Hindu Hruday Samrat Balasaheb Thackarey Trauma Car",
+      "facility_type": "100-500 Bedded Hospital",
+      "address": "Hindu Hruday Samrat Balasaheb Thackarey Trauma Care",
+      "locality": "Jogeshwari (E)",
+      "landline_number": "28224088"
      }
-    ]
+    ],
+    "curated_key": "hbt_trauma_jogeshwari",
+    "same_as": [
+     {
+      "member": "osm:way/554967613",
+      "address_source_url": "https://dmer.maharashtra.gov.in/english/wp-content/uploads/2024/07/CPS_Provisional-Contact-details-of-Government-Institution-for-Academic-Year-2023-24.pdf",
+      "address_quote": "Aajgaonkar Plot, Off. Western Express Highway, Jogeshwari (East), Mumbai-400 060",
+      "note": "OSM addr: Western Express Highway 400060"
+     },
+     {
+      "member": "living_atlas:objectid/4298",
+      "address_source_url": "https://dmer.maharashtra.gov.in/english/wp-content/uploads/2024/07/CPS_Provisional-Contact-details-of-Government-Institution-for-Academic-Year-2023-24.pdf",
+      "address_quote": "Aajgaonkar Plot, Off. Western Express Highway, Jogeshwari (East), Mumbai-400 060",
+      "note": "Directory name truncated: ...Trauma Car"
+     }
+    ],
+    "capabilities": {
+     "trauma_centre": {
+      "source_url": "https://www.freepressjournal.in/mumbai/mumbai-news-night-time-ct-scan-unavailability-raises-safety-concerns-at-jogeshwari-trauma-hospital-due-to-technician-shortage",
+      "evidence_quote": "officially known as the HBT Trauma Care Centre, is a BMC-run facility",
+      "checked_on": "2026-12-12",
+      "note": "News report (FPJ 19 Dec 2025): 'primarily dedicated to emergency and trauma care'",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://www.freepressjournal.in/mumbai/mumbai-news-night-time-ct-scan-unavailability-raises-safety-concerns-at-jogeshwari-trauma-hospital-due-to-technician-shortage",
+      "evidence_quote": "three CT scan technicians working in three shifts to ensure round-the-clock services",
+      "checked_on": "2026-12-12",
+      "note": "Same report: CT unavailable for an 8-hour shift about once a week; patients then referred to Cooper Hospital",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     }
+    }
    }
   },
   {
@@ -53740,7 +54563,7 @@
     ]
    },
    "properties": {
-    "name": "Fortis Hospitals",
+    "name": "Fortis Hospital Mulund",
     "location_from": "https://www.openstreetmap.org/way/627628780",
     "names_seen": [
      "Fortis Hospitals"
@@ -53760,7 +54583,66 @@
        "addr:postcode": "400078"
       }
      }
-    ]
+    ],
+    "curated_key": "fortis_mulund",
+    "same_as": [
+     {
+      "member": "osm:way/627628780",
+      "address_source_url": null,
+      "address_quote": null,
+      "note": "Official site refuses scripted requests (HTTP 403); OSM addr: Mulund Goregaon Link Road 400078"
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai",
+      "evidence_quote": "24/7 state-of-the-art ambulance service, emergency care units and ICUs",
+      "checked_on": "2026-12-12",
+      "note": "Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch",
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "trauma_centre": {
+      "source_url": "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai",
+      "evidence_quote": "Level 1 Trauma centre",
+      "checked_on": "2026-12-12",
+      "note": "Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch",
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "cath_lab": {
+      "source_url": "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai",
+      "evidence_quote": "2 Catheterization Laboratories",
+      "checked_on": "2026-12-12",
+      "note": "Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch",
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "nicu": {
+      "source_url": "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai",
+      "evidence_quote": "PICU, NICU and Super ICU",
+      "checked_on": "2026-12-12",
+      "note": "Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch",
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "picu": {
+      "source_url": "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai",
+      "evidence_quote": "PICU, NICU and Super ICU",
+      "checked_on": "2026-12-12",
+      "note": "Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch",
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     },
+     "blood_bank": {
+      "source_url": "https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai",
+      "evidence_quote": "Blood bank is operational 24x7",
+      "checked_on": "2026-12-12",
+      "note": "Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch",
+      "machine_check": "not_reachable",
+      "machine_checked_at": "2026-12-12T13:20:33+00:00"
+     }
+    }
    }
   },
   {
@@ -53973,9 +54855,10 @@
     ]
    },
    "properties": {
-    "name": "K B Bhabha Municipal General Hospital",
+    "name": "K B Bhabha Municipal General Hospital (Bandra)",
     "location_from": "https://www.openstreetmap.org/way/665481038",
     "names_seen": [
+     "Bandra Bhabha",
      "K B Bhabha Municipal General Hospital"
     ],
     "sources": [
@@ -53991,8 +54874,75 @@
        "addr:full": "K.B.Bhabha Municipal General Hospital, Waterfield Road, Bandra (W)",
        "addr:postcode": "400050"
       }
+     },
+     {
+      "source": "living_atlas",
+      "ref": "objectid/67374",
+      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D67374&outFields=*&f=json",
+      "name": "Bandra Bhabha",
+      "facility_type": "100-500 Bedded Hospital",
+      "address": "K.B.Bhabha Municipal General Hospital,",
+      "locality": "Bandra (W), Mumbai",
+      "landline_number": "26504515"
      }
-    ]
+    ],
+    "curated_key": "kb_bhabha_bandra",
+    "same_as": [
+     {
+      "member": "osm:way/665481038",
+      "address_source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
+      "address_quote": "R.K. Patkar Marg, Bandra (West) Mumbai - 400 050",
+      "note": "Not the K B Bhabha hospital in Kurla (OSM node/10172914423 is NOT linked)"
+     },
+     {
+      "member": "living_atlas:objectid/67374",
+      "address_source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
+      "address_quote": "R.K. Patkar Marg, Bandra (West) Mumbai - 400 050",
+      "note": "Directory name: Bandra Bhabha; address field: K.B.Bhabha Municipal General Hospital,"
+     }
+    ],
+    "capabilities": {
+     "emergency_24x7": {
+      "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
+      "evidence_quote": "Emergency medical Services round the clock medical care for critically ill/injured patient",
+      "checked_on": "2026-12-12",
+      "note": "BMC RTI manual",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:36+00:00"
+     },
+     "ct_scan": {
+      "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
+      "evidence_quote": "C.T. Scan, ICU, Paed IPCU, NICU",
+      "checked_on": "2026-12-12",
+      "note": "BMC RTI manual",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:36+00:00"
+     },
+     "nicu": {
+      "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
+      "evidence_quote": "C.T. Scan, ICU, Paed IPCU, NICU",
+      "checked_on": "2026-12-12",
+      "note": "BMC RTI manual",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:36+00:00"
+     },
+     "picu": {
+      "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
+      "evidence_quote": "C.T. Scan, ICU, Paed IPCU, NICU",
+      "checked_on": "2026-12-12",
+      "note": "BMC RTI manual; Paed IPCU = paediatric intensive care unit",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:36+00:00"
+     },
+     "blood_bank": {
+      "source_url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf",
+      "evidence_quote": "Pathology with blood Bank",
+      "checked_on": "2026-12-12",
+      "note": "BMC RTI manual",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:36+00:00"
+     }
+    }
    }
   },
   {
@@ -54362,9 +55312,11 @@
     ]
    },
    "properties": {
-    "name": "J. J. Hospital",
+    "name": "Sir J J Group of Hospitals (Grant Government Medical College)",
     "location_from": "https://www.openstreetmap.org/way/803325198",
     "names_seen": [
+     "GRANT GOVERNMENT MEDICAL COLLEGE & SIR JJ GROUP OF HOSPITALS",
+     "Grant Medical College and J.J. Hospital,Byculla",
      "J. J. Hospital"
     ],
     "sources": [
@@ -54380,8 +55332,59 @@
        "website": "https://ggmcjjh.com/",
        "addr:postcode": "400008"
       }
+     },
+     {
+      "source": "living_atlas",
+      "ref": "objectid/4336",
+      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D4336&outFields=*&f=json",
+      "name": "GRANT GOVERNMENT MEDICAL COLLEGE & SIR JJ GROUP OF HOSPITALS",
+      "facility_type": "Medical Colleges Hospital",
+      "address": "GRANT GOVERNMENT MEDICAL COLLEGE",
+      "locality": "BYCULLA MUMBAI",
+      "landline_number": "23743066"
+     },
+     {
+      "source": "living_atlas",
+      "ref": "objectid/4351",
+      "url": "https://livingatlas.esri.in/server/rest/services/LivingAtlas/IND_Hospital_Directory/MapServer/0/query?where=objectid%3D4351&outFields=*&f=json",
+      "name": "Grant Medical College and J.J. Hospital,Byculla",
+      "facility_type": "District Hospital",
+      "address": "GRANT GOVERNMENT  MEDICAL COLLEGE",
+      "locality": "BYCULLA MUMBAI",
+      "landline_number": "23743066"
      }
-    ]
+    ],
+    "curated_key": "jj",
+    "same_as": [
+     {
+      "member": "osm:way/803325198",
+      "address_source_url": "https://gmcjjh.edu.in/contact-us/",
+      "address_quote": "J.J. Marg, Nagpada, Mumbai, Maharashtra 400008",
+      "note": "OSM name: J. J. Hospital"
+     },
+     {
+      "member": "living_atlas:objectid/4336",
+      "address_source_url": "https://gmcjjh.edu.in/contact-us/",
+      "address_quote": "J.J. Marg, Nagpada, Mumbai, Maharashtra 400008",
+      "note": "Directory name: GRANT GOVERNMENT MEDICAL COLLEGE & SIR JJ GROUP OF HOSPITALS"
+     },
+     {
+      "member": "living_atlas:objectid/4351",
+      "address_source_url": "https://gmcjjh.edu.in/contact-us/",
+      "address_quote": "J.J. Marg, Nagpada, Mumbai, Maharashtra 400008",
+      "note": "Directory name: Grant Medical College and J.J. Hospital,Byculla"
+     }
+    ],
+    "capabilities": {
+     "neurosurgery": {
+      "source_url": "https://gmcjjh.edu.in/jj-hospital-opd-information/",
+      "evidence_quote": "NEUROSURGERY (मज्जातंतू शल्यचिकित्सा)",
+      "checked_on": "2026-12-12",
+      "note": "Neurosurgery OPD listed at JJ Hospital; department pages are script-rendered and could not be checked",
+      "machine_check": "verified",
+      "machine_checked_at": "2026-12-12T13:20:32+00:00"
+     }
+    }
    }
   },
   {

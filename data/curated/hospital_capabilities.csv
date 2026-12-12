@@ -1,0 +1,112 @@
+key,capability,source_url,evidence_quote,checked_on,note
+kem,cath_lab,https://www.kem.edu/cardiology,The department features two cardiac catheterization labs,2026-12-12,
+kem,cath_lab_24x7,https://www.kem.edu/cardiology,"The lab is open from 7 AM to 8 PM, with emergency services available round-the-clock.",2026-12-12,Primary PCI (PAMI) for patients presenting to EMS is described on the same page
+kem,neurosurgery,https://www.kem.edu/neurosurgery,All subspecialities of neurosurgery are managed in this department.,2026-12-12,
+kem,burns,https://www.kem.edu/plastic-surgery,12 Female & Pediatric Burns,2026-12-12,Burns beds are for female and paediatric patients only; the same page lists the Burns ICU ward as under renovation
+kem,nicu,https://www.kem.edu/neonatology,Level III Neonatal Intensive Care Unit,2026-12-12,
+kem,ct_scan,https://www.mcgm.gov.in/irj/portal/anonymous/qlgskemhosp1?guest_user=english,160 slice CT machines have been installed at KEM Hospital,2026-12-12,BMC page last updated 05/03/2017
+sion_ltmgh,emergency_24x7,https://ltmgh.com/citizen-charter/,"Casualty : Timings 24 hours, all days.",2026-12-12,
+sion_ltmgh,obstetrics_emergency,https://ltmgh.com/citizen-charter/,"Gynaec Emergency : Timings 24 hours, all days.",2026-12-12,
+sion_ltmgh,ct_scan,https://ltmgh.com/citizen-charter/,CT SCAN MRI EEG ECG,2026-12-12,
+sion_ltmgh,nicu,https://ltmgh.com/citizen-charter/,"ICU,ICCU,NICU,PICU and Trauma Care Centre",2026-12-12,
+sion_ltmgh,picu,https://ltmgh.com/citizen-charter/,"ICU,ICCU,NICU,PICU and Trauma Care Centre",2026-12-12,
+sion_ltmgh,trauma_centre,https://ltmgh.com/hospital-departments/neurosurgery/,flagship Level 1 trauma center for the MCGM,2026-12-12,
+sion_ltmgh,neurosurgery,https://ltmgh.com/hospital-departments/neurosurgery/,They perform an average of 700-800 emergency brain and spine surgeries annually.,2026-12-12,
+sion_ltmgh,burns,https://ltmgh.com/hospital-departments/surgery/,14 Burns Ward Beds,2026-12-12,
+sion_ltmgh,blood_bank,https://ltmgh.com/about-ltmgh/blood-bank/,"The Blood Bank crossmatches and issues blood and components continuously, all the twenty-four hours",2026-12-12,
+sion_ltmgh,cath_lab,https://ltmgh.com/hospital-departments/cardiology/,Department acquired the state of art Digital flat panel Cath lab,2026-12-12,"Not 24x7: https://ltmgh.com/pgmsr/ says the lab is functional from 8 AM to 5 PM most days"
+nair,blood_bank,https://tnmcnair.edu.in/blood-bank/,The blood bank operates 24×7,2026-12-12,
+nair,cath_lab,https://tnmcnair.edu.in/pgmsr/,"Angiography, Angioplasty, Temporary and Permanent pacemakers",2026-12-12,Listed under the facility 'Cardiac Cath Lab'
+nair,nicu,https://tnmcnair.edu.in/pgmsr/,Total number of beds in NICU 25,2026-12-12,
+nair,picu,https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/B.Y.L.Nair%20Hospital/RTI%20Manuals/B.Y.L.Nair_Hosp_RTI_E02.pdf,Pediatric Intensive Care Unit (PICU),2026-12-12,BMC RTI manual
+nair,ct_scan,https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/B.Y.L.Nair%20Hospital/RTI%20Manuals/B.Y.L.Nair_Hosp_RTI_E02.pdf,A whole body C.T. Scanner,2026-12-12,BMC RTI manual
+nair,neurosurgery,https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/B.Y.L.Nair%20Hospital/RTI%20Manuals/B.Y.L.Nair_Hosp_RTI_E02.pdf,Surgeries for brain trauma.,2026-12-12,BMC RTI manual (Department of Neurosurgery)
+jj,neurosurgery,https://gmcjjh.edu.in/jj-hospital-opd-information/,NEUROSURGERY (मज्जातंतू शल्यचिकित्सा),2026-12-12,Neurosurgery OPD listed at JJ Hospital; department pages are script-rendered and could not be checked
+cooper,emergency_24x7,https://hbtmc.edu.in/hospital,Emergency & Casualty services — open 24×7,2026-12-12,
+cooper,blood_bank,https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Cooper%20Hospital/RTI%20Manuals/Cooper_RTI_E02.pdf,Blood Bank,2026-12-12,Listed under SERVICES PROVIDED in the BMC RTI manual
+hbt_trauma_jogeshwari,trauma_centre,https://www.freepressjournal.in/mumbai/mumbai-news-night-time-ct-scan-unavailability-raises-safety-concerns-at-jogeshwari-trauma-hospital-due-to-technician-shortage,"officially known as the HBT Trauma Care Centre, is a BMC-run facility",2026-12-12,News report (FPJ 19 Dec 2025): 'primarily dedicated to emergency and trauma care'
+hbt_trauma_jogeshwari,ct_scan,https://www.freepressjournal.in/mumbai/mumbai-news-night-time-ct-scan-unavailability-raises-safety-concerns-at-jogeshwari-trauma-hospital-due-to-technician-shortage,three CT scan technicians working in three shifts to ensure round-the-clock services,2026-12-12,"Same report: CT unavailable for an 8-hour shift about once a week; patients then referred to Cooper Hospital"
+kb_bhabha_bandra,emergency_24x7,https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf,Emergency medical Services round the clock medical care for critically ill/injured patient,2026-12-12,BMC RTI manual
+kb_bhabha_bandra,ct_scan,https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf,"C.T. Scan, ICU, Paed IPCU, NICU",2026-12-12,BMC RTI manual
+kb_bhabha_bandra,nicu,https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf,"C.T. Scan, ICU, Paed IPCU, NICU",2026-12-12,BMC RTI manual
+kb_bhabha_bandra,picu,https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf,"C.T. Scan, ICU, Paed IPCU, NICU",2026-12-12,BMC RTI manual; Paed IPCU = paediatric intensive care unit
+kb_bhabha_bandra,blood_bank,https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/K.%20B.%20Bhabha%20Municipal%20General%20Hospital%20(Bandra)/RTI%20Manuals/KB_Bhabha_RTI_E01.pdf,Pathology with blood Bank,2026-12-12,BMC RTI manual
+csmh_kalwa,blood_bank,https://rgmctmc.edu.in/about/other-services/blood-bank/,full fledged blood bank with a blood component separation unit,2026-12-12,
+shatabdi_govandi,emergency_24x7,https://www.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Shatabdi%20Hospital%20Govandi/RTI%20Manuals/SHATABDI_RTI_E_01.pdf,Casualty is open round the clock in all shifts,2026-12-12,BMC RTI manual
+hinduja_mahim,emergency_24x7,https://www.hindujahospital.com/speciality/emergency/,This is a round-the-clock service with 24x7 accesses to modern operation theatres,2026-12-12,
+hinduja_mahim,trauma_centre,https://www.hindujahospital.com/speciality/emergency/,serves as Level – 3 trauma centre,2026-12-12,Level 3 (not Level 1)
+hinduja_mahim,ct_scan,https://www.hindujahospital.com/speciality/emergency/,64 Slice VCT,2026-12-12,
+hinduja_mahim,blood_bank,https://www.hindujahospital.com/speciality/emergency/,"blood bank, stat laboratory and pharmacy",2026-12-12,
+hinduja_mahim,cath_lab,https://www.hindujahospital.com/speciality/centre-cardiac-care/cardiology/,fully integrated catheterization lab,2026-12-12,
+hinduja_mahim,stroke_thrombolysis,https://www.hindujahospital.com/speciality/interventional-radiology/,Intra-arterial thrombolysis in cases of acute stroke,2026-12-12,Intra-arterial (endovascular) thrombolysis; IV thrombolysis is not stated
+hinduja_mahim,nicu,https://www.hindujahospital.com/locate-us/,"PICU & NICU",2026-12-12,
+hinduja_mahim,picu,https://www.hindujahospital.com/locate-us/,"PICU & NICU",2026-12-12,
+lilavati,emergency_24x7,https://www.lilavatihospital.com/services/accident--emergency-department,"We are here 24 hours a day, 7 days a week, including all holidays.",2026-12-12,
+lilavati,trauma_centre,https://www.lilavatihospital.com/services/accident--emergency-department,Designated as a specialised cardiac and trauma center,2026-12-12,
+lilavati,ct_scan,https://www.lilavatihospital.com/services/accident--emergency-department,"Round-the-clock access to CT, MRI, ultrasound",2026-12-12,
+lilavati,cath_lab,https://www.lilavatihospital.com/patients-care/floor-directory,"ICCU, SICU, Cath Lab",2026-12-12,
+lilavati,nicu,https://www.lilavatihospital.com/patients-care/floor-directory,"PICU & NICU",2026-12-12,
+lilavati,picu,https://www.lilavatihospital.com/patients-care/floor-directory,"PICU & NICU",2026-12-12,
+lilavati,blood_bank,https://www.lilavatihospital.com/patients-care/floor-directory,"Pathology, Blood Bank",2026-12-12,
+kokilaben,emergency_24x7,https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_accidentemergency.html,"The unit is supported by trained doctors around the clock",2026-12-12,
+kokilaben,trauma_centre,https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_accidentemergency.html,Level-1 Comprehensive Trauma Centre,2026-12-12,
+kokilaben,cath_lab,https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_cardiacsciences.html,equipped with advanced cardiac cath labs,2026-12-12,
+kokilaben,cath_lab_24x7,https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_cardiacsciences.html,24x7 emergency cardiac services and intervention,2026-12-12,
+kokilaben,ct_scan,https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_cardiacsciences.html,64 Slice Dual Source CT scan,2026-12-12,
+kokilaben,stroke_thrombolysis,https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_neurosciences/stroke.html,intravenous stroke thrombolysis for patients presenting in 4.5 hours of onset,2026-12-12,
+kokilaben,stroke_thrombectomy,https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_neurosciences/stroke.html,mechanical clot withdrawal (Penumbra Device),2026-12-12,
+kokilaben,neurosurgery,https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_neurosciences/stroke.html,"neuro-intervention services, neurosurgical services and a dedicated stroke unit",2026-12-12,
+kokilaben,nicu,https://www.kokilabenhospital.com/departments/centresofexcellence/centrefor_criticalcare.html,ECMO support in NICU and PCICU,2026-12-12,
+nanavati,emergency_24x7,https://www.nanavatimaxhospital.org/our-specialities/accident-and-emergency,The Accident & Emergency operates around the clock,2026-12-12,Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch
+nanavati,cath_lab,https://www.nanavatimaxhospital.org/our-specialities/heart-institute,24x7 operational cath lab for cardiac emergencies,2026-12-12,Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch
+nanavati,cath_lab_24x7,https://www.nanavatimaxhospital.org/our-specialities/heart-institute,24x7 operational cath lab for cardiac emergencies,2026-12-12,Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch
+nanavati,stroke_thrombolysis,https://www.nanavatimaxhospital.org/our-specialities/stroke-unit,CCU for Thrombolysis,2026-12-12,Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch
+nanavati,stroke_thrombectomy,https://www.nanavatimaxhospital.org/our-specialities/stroke-unit,CCU / Cath lab for Mechanical Thrombectomy,2026-12-12,Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch
+nanavati,neurosurgery,https://www.nanavatimaxhospital.org/our-specialities/centre-for-neurosciences,Patients who need critical care after neurosurgery,2026-12-12,Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch
+fortis_mulund,emergency_24x7,https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai,"24/7 state-of-the-art ambulance service, emergency care units and ICUs",2026-12-12,Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch
+fortis_mulund,trauma_centre,https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai,Level 1 Trauma centre,2026-12-12,Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch
+fortis_mulund,cath_lab,https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai,2 Catheterization Laboratories,2026-12-12,Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch
+fortis_mulund,nicu,https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai,"PICU, NICU and Super ICU",2026-12-12,Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch
+fortis_mulund,picu,https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai,"PICU, NICU and Super ICU",2026-12-12,Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch
+fortis_mulund,blood_bank,https://www.fortishealthcare.com/location/fortis-hospital-mulund-mumbai,Blood bank is operational 24x7,2026-12-12,Site refuses scripted requests (HTTP 403); quote read on 2026-12-12 via a browser-rendering fetch
+jupiter_thane,cath_lab,https://www.jupiterhospital.com/specialities/thane/cardiology-thane/,Cardiac Cath Lab,2026-12-12,
+jupiter_thane,stroke_thrombectomy,https://www.jupiterhospital.com/specialities/thane/neurology-thane/stroke-management/,Our treatment options include mechanical thrombectomy,2026-12-12,
+jupiter_thane,ct_scan,https://www.jupiterhospital.com/specialities/thane/neurology-thane/stroke-management/,"MRI, CT scan",2026-12-12,
+jupiter_thane,emergency_24x7,https://www.jupiterhospital.com/specialities/thane/paediatrics-thane/paediatric-emergency-care/,our 24-hour emergency care unit,2026-12-12,
+jaslok,cath_lab,https://jaslokhospital.net/emergency-medicine,Door to Balloon time in MI patients,2026-12-12,Reports a measured door-to-balloon time (87 min in 2023) for heart-attack angioplasty
+jaslok,ct_scan,https://jaslokhospital.net/emergency-medicine,Door to CT/MRI time in ER for suspected stroke patients,2026-12-12,
+bombay_hospital,emergency_24x7,https://www.bombayhospital.com/emergency,24/7 Emergency Services at Bombay Hospital Mumbai,2026-12-12,Page title
+bombay_hospital,cath_lab,https://www.bombayhospital.com/services/cardiology,Our cath lab is always ready,2026-12-12,
+bombay_hospital,cath_lab_24x7,https://www.bombayhospital.com/services/cardiology,Immediate angioplasty for heart attacks is available round the clock,2026-12-12,
+bombay_hospital,ct_scan,https://www.bombayhospital.com/services/cardiology,128-Slice CT Scanner,2026-12-12,
+bombay_hospital,stroke_thrombolysis,https://www.bombayhospital.com/services/stroke-treatment-mumbai,Thrombolysis (Clot-Busting Treatment),2026-12-12,
+bombay_hospital,stroke_thrombectomy,https://www.bombayhospital.com/services/stroke-treatment-mumbai,Mechanical Thrombectomy: A procedure to physically remove the clot,2026-12-12,
+bombay_hospital,neurosurgery,https://bombayhospital.com/services/neurosurgery,The whole range of neurosurgical and spinal procedures are performed at the Bombay Hospital.,2026-12-12,
+hn_reliance,emergency_24x7,https://www.rfhospital.org/care-centres/critical-care-emergency-medicine/emergency-medical-services,"Timings: 24/7, All days",2026-12-12,
+hn_reliance,ct_scan,https://www.rfhospital.org/care-centres/critical-care-emergency-medicine/emergency-medical-services,CT scan and X-ray facilities for quick diagnosis,2026-12-12,
+hn_reliance,stroke_thrombolysis,https://www.rfhospital.org/care-centres/neuro-sciences/neurology,door-to-needle time (20 to 60 minutes),2026-12-12,Door-to-needle time measures IV thrombolysis
+hn_reliance,stroke_thrombectomy,https://www.rfhospital.org/care-centres/neuro-sciences/neurology,clot removal (thrombectomy),2026-12-12,
+hn_reliance,cath_lab,https://www.rfhospital.org/care-centres/cardiac-sciences/cardiology,"fully integrated, state-of-the-art catheterisation lab (cath lab)",2026-12-12,
+hn_reliance,cath_lab_24x7,https://www.rfhospital.org/care-centres/cardiac-sciences/cardiology,24/7 cardiac emergency interventional team,2026-12-12,
+hn_reliance,nicu,https://www.rfhospital.org/care-centres/obstetrics-gynaecology,9-bed NICU,2026-12-12,
+hn_reliance,obstetrics_emergency,https://www.rfhospital.org/care-centres/obstetrics-gynaecology,24×7 emergency department with maternal and neonatal emergency services,2026-12-12,
+holy_family,emergency_24x7,https://holyfamilyhospital.in/speciality/emergency-medicine,We have a 24X7 dedicated team of trained specialists in Emergency Medicine,2026-12-12,
+holy_family,stroke_thrombolysis,https://holyfamilyhospital.in/speciality/emergency-medicine,Thrombolysis for Stroke & Heart Attack,2026-12-12,
+holy_family,cath_lab,https://holyfamilyhospital.in/blog/where-do-you-go-in-times-of-a-medical-emergency,a dedicated cardiac catheterisation laboratory for angioplasty in cardiac emergencies,2026-12-12,Hospital's own blog (17 Jul 2026)
+holy_family,blood_bank,https://holyfamilyhospital.in/blog/where-do-you-go-in-times-of-a-medical-emergency,a 24/7 blood bank and pharmacy,2026-12-12,Hospital's own blog (17 Jul 2026)
+holy_family,cath_lab_24x7,https://holyfamilyhospital.in/blog/what-is-a-hybrid-cath-lab-and-why-is-it-safer-for-heart-patients,Emergency Primary PCI: Our 24/7,2026-12-12,Hospital's own blog (27 May 2026)
+apollo_navi_mumbai,emergency_24x7,https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai,"Emergency, trauma, and intensive care services operate 24 hours daily",2026-12-12,
+apollo_navi_mumbai,stroke_thrombolysis,https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai,Stroke Assessment and Thrombolysis,2026-12-12,
+apollo_navi_mumbai,nicu,https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai,Newborn Intensive Care (NICU),2026-12-12,
+apollo_navi_mumbai,picu,https://www.apollohospitals.com/hospitals/apollo-hospitals-mumbai,Paediatric Intensive Care (PICU),2026-12-12,
+apollo_navi_mumbai,stroke_thrombectomy,https://www.apollohospitals.com/mumbai/clinical-excellence/neurosciences,mechanical thrombectomy and thrombolysis for acute ischemic stroke,2026-12-12,
+apollo_navi_mumbai,neurosurgery,https://www.apollohospitals.com/mumbai/clinical-excellence/neurosciences,highly complex neurosurgical procedures,2026-12-12,
+apollo_navi_mumbai,cath_lab,https://www.apollohospitals.com/apollo-in-the-news/apollo-hospitals-launches-a-state-of-the-art-world-class-contemporary,3 Cath Labs,2026-12-12,Hospital launch press release on apollohospitals.com
+national_burns_centre,burns,https://www.burns-india.com/abthsp.htm,8 bedded state-of-the-art Intensive Burns Care Unit,2026-12-12,
+wockhardt_mumbai_central,cath_lab,https://www.wockhardthospitals.com/mumbai/,Two highly advanced cath labs,2026-12-12,
+masina,emergency_24x7,https://www.masinahospital.com/department-pages/emergency-medical-services,provides round-the-clock assessment and immediate treatment,2026-12-12,
+masina,ct_scan,https://www.masinahospital.com/department-pages/emergency-medical-services,"ECG, blood analysis, ultrasound, X-ray or CT",2026-12-12,
+masina,burns,https://www.masinahospital.com/inpatient-care,"Burns Ward, with its own dedicated Operation Theatre and Intensive Care Units",2026-12-12,
+masina,nicu,https://www.masinahospital.com/inpatient-care,(NICU and PICU),2026-12-12,
+masina,picu,https://www.masinahospital.com/inpatient-care,(NICU and PICU),2026-12-12,
+masina,blood_bank,https://www.masinahospital.com/masina-campus,Blood Bank (24 X 7),2026-12-12,

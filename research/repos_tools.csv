@@ -23,17 +23,19 @@ RT21,httpx2,https://github.com/pydantic/httpx2,BSD-3,Dev tool,Test client transp
 RT22,pytest,https://github.com/pytest-dev/pytest,MIT,Dev tool,Backend tests,All,v9.2.0
 RT23,pyosmium,https://github.com/osmcode/pyosmium,BSD-2,Building block,Crop OSM extract to MMR (FileProcessor + BackReferenceWriter),S1.1,v4.4.0; docs checked via Context7. osmium.apply() with Python handler hangs at exit on Windows; FileProcessor used instead
 RT24,shapely,https://github.com/shapely/shapely,BSD-3,Building block,"Geometry (dedupe, tunnels on route)",S1.4; S5.4,
-RT25,sfbrigade/bats-server (Routed),https://github.com/sfbrigade/bats-server,AGPL-3.0,Reference,Real ringdown/pre-notification precedent,S4.2,"Design reference only, no code copied"
-RT26,AshutoshGitMirror/readyroute,https://github.com/AshutoshGitMirror/readyroute,see repo,Competitor (same PS),E[TTC] baseline to beat,Deck,Reference only
-RT27,LifeRoute,https://github.com/Nitinmurali5/LifeRoute,see repo,Reference,Constrained multi-objective selection pattern,S3.5,Weights not reused
-RT28,BedLink,https://github.com/Shreyas-84524/BedLink,see repo,Reference,Acceptance check before commit,S3.5; S4.1,Weights not reused
-RT29,Ambulance-Dispatcher,https://github.com/ShreyaKorde/Ambulance-Dispatcher,see repo,Reference,Atomic bed reservation idea,S4.1,Weights not reused
-RT30,T20-BedLink,https://github.com/harshthakur61/T20-BedLink,see repo,Reference,Staleness of readiness data,S3.5,
-RT31,hospital-bed-routing-system,https://github.com/SrijanMallick/hospital-bed-routing-system,see repo,Reference,Top-1 + 2 fallbacks pattern,S3.5,
-RT32,LithkeshBalajiB/goldenroute,https://github.com/LithkeshBalajiB,see repo,Anti-pattern,Asks for Aadhaar (privacy red flag),Deck,Shows what not to do; author profile URL (repo URL not recorded)
-RT33,Vitest,https://github.com/vitest-dev/vitest,MIT,Dev tool,Frontend component tests,S0.4,v5.1.2; jsdom env; docs checked via Context7
-RT34,"Testing Library (react, jest-dom, user-event)",https://github.com/testing-library/react-testing-library,MIT,Dev tool,Accessible-role based component tests,S0.4,"react 16.3.3, jest-dom 8.0.0, user-event 14.6.15"
-RT35,jsdom,https://github.com/jsdom/jsdom,MIT,Dev tool,DOM for Vitest,S0.4,v31.2.0
-RT36,Playwright MCP,https://github.com/microsoft/playwright-mcp,Apache-2.0,Dev tool,"Viewport tests, screenshots",S10.1,
-RT37,Chrome DevTools MCP,https://github.com/ChromeDevTools/chrome-devtools-mcp,Apache-2.0,Dev tool,Lighthouse accessibility audits,S10.2,
-RT38,Context7,https://github.com/upstash/context7,MIT,Dev tool,Current library docs,All,
+RT25,pypdf,https://github.com/py-pdf/pypdf,BSD-3,Building block,Read BMC/DMER RTI-manual PDFs to check curated quotes,S1.5,v7.3.1; docs checked via Context7 (PdfReader(BytesIO) + page.extract_text)
+RT26,httpx,https://github.com/encode/httpx,BSD-3,Building block,Fetch source pages for quote checks; later TomTom/Open-Meteo services,S1.5; S1.9; S1.10,"v0.29.0; docs checked via Context7 (Client follow_redirects, timeout)"
+RT27,sfbrigade/bats-server (Routed),https://github.com/sfbrigade/bats-server,AGPL-3.0,Reference,Real ringdown/pre-notification precedent,S4.2,"Design reference only, no code copied"
+RT28,AshutoshGitMirror/readyroute,https://github.com/AshutoshGitMirror/readyroute,see repo,Competitor (same PS),E[TTC] baseline to beat,Deck,Reference only
+RT29,LifeRoute,https://github.com/Nitinmurali5/LifeRoute,see repo,Reference,Constrained multi-objective selection pattern,S3.5,Weights not reused
+RT30,BedLink,https://github.com/Shreyas-84524/BedLink,see repo,Reference,Acceptance check before commit,S3.5; S4.1,Weights not reused
+RT31,Ambulance-Dispatcher,https://github.com/ShreyaKorde/Ambulance-Dispatcher,see repo,Reference,Atomic bed reservation idea,S4.1,Weights not reused
+RT32,T20-BedLink,https://github.com/harshthakur61/T20-BedLink,see repo,Reference,Staleness of readiness data,S3.5,
+RT33,hospital-bed-routing-system,https://github.com/SrijanMallick/hospital-bed-routing-system,see repo,Reference,Top-1 + 2 fallbacks pattern,S3.5,
+RT34,LithkeshBalajiB/goldenroute,https://github.com/LithkeshBalajiB,see repo,Anti-pattern,Asks for Aadhaar (privacy red flag),Deck,Shows what not to do; author profile URL (repo URL not recorded)
+RT35,Vitest,https://github.com/vitest-dev/vitest,MIT,Dev tool,Frontend component tests,S0.4,v5.1.2; jsdom env; docs checked via Context7
+RT36,"Testing Library (react, jest-dom, user-event)",https://github.com/testing-library/react-testing-library,MIT,Dev tool,Accessible-role based component tests,S0.4,"react 16.3.3, jest-dom 8.0.0, user-event 14.6.15"
+RT37,jsdom,https://github.com/jsdom/jsdom,MIT,Dev tool,DOM for Vitest,S0.4,v31.2.0
+RT38,Playwright MCP,https://github.com/microsoft/playwright-mcp,Apache-2.0,Dev tool,"Viewport tests, screenshots",S10.1,
+RT39,Chrome DevTools MCP,https://github.com/ChromeDevTools/chrome-devtools-mcp,Apache-2.0,Dev tool,Lighthouse accessibility audits,S10.2,
+RT40,Context7,https://github.com/upstash/context7,MIT,Dev tool,Current library docs,All,
