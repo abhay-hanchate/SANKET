@@ -4,6 +4,7 @@ from functools import lru_cache
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
+import cases
 import deadzones
 import hospitals
 import traffic
@@ -80,3 +81,14 @@ def hospital_detail(hospital_id: str, svc: hospitals.HospitalService = Depends(g
 def tunnels() -> dict:
     """Road tunnels from OSM with any dated signal reports (S1.7 data, S2.3 map layer)."""
     return deadzones.load()
+
+
+@lru_cache
+def get_case_service() -> cases.CaseService:
+    return cases.CaseService()
+
+
+@app.get("/api/cases/active")
+def active_cases(svc: cases.CaseService = Depends(get_case_service)) -> dict:
+    """Open cases, newest first; empty until cases are created (S3). No patient names exist (S2.4)."""
+    return svc.active()

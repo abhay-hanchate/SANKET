@@ -105,3 +105,20 @@ describe('layer switches', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/Routing still avoids flooded spots/)
   })
 })
+
+describe('CasesPanel', () => {
+  it('shows the empty state when the case log has no open cases', async () => {
+    const { CasesPanel } = await import('@/components/CasesPanel')
+    render(<CasesPanel cases={[]} failed={false} />)
+    expect(screen.getByRole('heading', { name: /Active cases/ })).toHaveTextContent('(0)')
+    expect(screen.getByText('No active cases')).toBeInTheDocument()
+  })
+
+  it('lists a case by token with unknown fields shown as unknown', async () => {
+    const { CasesPanel } = await import('@/components/CasesPanel')
+    render(<CasesPanel failed={false} cases={[{ case_token: 'T2', created_at: '2026-12-12T11:00:00+00:00', updated_at: null, status: 'open',
+      condition: null, age_band: null, sex: null, destination_hospital_id: null, destination_name: null, standby_hospital_id: null, standby_name: null }]} />)
+    expect(screen.getByText('T2')).toBeInTheDocument()
+    expect(screen.getAllByText('unknown')).toHaveLength(2)
+  })
+})

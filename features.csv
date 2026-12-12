@@ -20,7 +20,7 @@ S1.11,TITCO facts,titco_facts.json with citation,P1,Completed,#4,"feat/s1-data; 
 S2.1,Base map,MapLibre + OpenFreeMap,P0,Completed,"maplibre-gl 6.22.0 + OpenFreeMap positron; Mumbai bounds view; checked at 1280/1024/768/390; source in Data sources panel",feat/s2-dispatcher-map
 S2.2,Hospitals layer,"Icon+colour+label, details with sources",P0,Completed,"GET /api/hospitals(+/{id}) from SQLite; 1570 hospitals, 23 with quoted capabilities (blue H), rest grey = capabilities unknown; tap opens panel with each capability quote + URL and every source record; checked at 4 viewports",feat/s2-dispatcher-map
 S2.3,Flood + tunnel layers,Colour by live rain (25/50 mm/h),P0,Completed,"10 flood spots always shown, colour+≈+word by live Open-Meteo level (refresh 5 min), label name + mm/h; 140 OSM tunnel bores as dashed brown lines, GET /api/tunnels; tap panels with rain times, rule, quoted sources, signal reports; checked live 2026-12-12 (all spots 0.0 mm/h = low) at 4 viewports",feat/s2-dispatcher-map
-S2.4,Active cases panel,Empty state,P1,Planned,,feat/s2-dispatcher-map
+S2.4,Active cases panel,Empty state,P1,Completed,"GET /api/cases/active reads open cases from SQLite (empty until S3); panel beside the map from 1024 px, below it on smaller screens; shows No active cases (0); refreshes every 15 s",feat/s2-dispatcher-map
 S3.1,Case form,"Condition, age band, sex, vitals; no name",P0,Planned,,feat/s3-recommendation
 S3.2,Candidate filter,"Stabilise-first, capability gate, 60-min",P0,Planned,,feat/s3-recommendation
 S3.3,Route + traffic range,GraphHopper × sampled TomTom,P0,Planned,,feat/s3-recommendation

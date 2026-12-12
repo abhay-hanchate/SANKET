@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Map as MlMap } from 'maplibre-gl'
+import { CasesPanel } from '@/components/CasesPanel'
 import { FloodSpotPanel, TunnelPanel } from '@/components/HazardPanels'
 import { HospitalPanel } from '@/components/HospitalPanel'
 import { MapLegend } from '@/components/MapLegend'
@@ -9,6 +10,7 @@ import { MumbaiMap } from '@/components/MumbaiMap'
 import { addFloodLayer, addTunnelLayer } from '@/components/hazardLayers'
 import { addHospitalLayer } from '@/components/hospitalLayer'
 import { BASEMAP_SOURCES } from '@/lib/basemap'
+import { CASES_REFRESH_MS, fetchActiveCases, type ActiveCases } from '@/lib/cases'
 import { useScreenSources } from '@/lib/data-sources-context'
 import { fetchRain, fetchTunnels, RAIN_REFRESH_MS, type FloodSpotRain, type RainResponse, type TunnelCollection } from '@/lib/hazards'
 import { fetchHospitals, type HospitalCollection } from '@/lib/hospitals'
@@ -21,6 +23,7 @@ const USED_FOR: Record<string, string> = {
   open_meteo: 'dataSources.usedFor.rain',
   osm_tunnels: 'dataSources.usedFor.tunnels',
   tunnel_reports: 'dataSources.usedFor.tunnelReports',
+  sanket_cases: 'dataSources.usedFor.cases',
 }
 const withUse = (p: Provenance): ScreenSource => ({
   id: p.id, name: p.name, kind: p.kind, url: p.url, fetched_at: p.fetched_at, licence: p.licence,
@@ -55,6 +58,7 @@ export default function Dispatcher() {
   const hospitals = useLoad<HospitalCollection>(fetchHospitals)
   const rain = useLoad<RainResponse>(fetchRain, RAIN_REFRESH_MS)
   const tunnels = useLoad<TunnelCollection>(fetchTunnels)
+  const activeCases = useLoad<ActiveCases>(fetchActiveCases, CASES_REFRESH_MS)
 
   const select = useCallback((kind: 'hospital' | 'flood' | 'tunnel') => (id: string) => setSelected({ kind, id }), [])
 
@@ -82,7 +86,8 @@ export default function Dispatcher() {
     ...(hospitals.data?.provenance.inputs ?? []).map(withUse),
     ...(rain.data ? [withUse(rain.data.provenance)] : []),
     ...(tunnels.data?.provenance.inputs ?? []).map(withUse),
-  ], [hospitals.data, rain.data, tunnels.data])
+    ...(activeCases.data ? [withUse(activeCases.data.provenance)] : []),
+  ], [hospitals.data, rain.data, tunnels.data, activeCases.data])
   useScreenSources(sources)
 
   const counts = hospitals.data
@@ -106,15 +111,21 @@ export default function Dispatcher() {
       {errors.map((e) => (
         <p key={e} role="alert" className="mx-3 mb-2 rounded-md border border-amber-700 bg-amber-50 p-2 text-base text-amber-950">{e}</p>
       ))}
-      <div className="relative min-h-[60svh] flex-1">
-        {/* wrapper: maplibre-gl.css sets the map container to position:relative */}
-        <div className="absolute inset-0">
-          <MumbaiMap className="h-full w-full" onLoad={setMap} />
+      {/* map + cases side by side from 1024 px (tablet landscape); cases below the map on smaller screens */}
+      <div className="flex flex-1 flex-col lg:flex-row">
+        <div className="relative min-h-[60svh] flex-1">
+          {/* wrapper: maplibre-gl.css sets the map container to position:relative */}
+          <div className="absolute inset-0">
+            <MumbaiMap className="h-full w-full" onLoad={setMap} />
+          </div>
+          <div className="absolute left-2 top-2 z-10 max-w-[75%]">
+            <MapLegend counts={counts} rainFetchedAt={rain.data?.provenance.fetched_at ?? null}
+              visible={visible} onVisibleChange={setVisible} />
+          </div>
         </div>
-        <div className="absolute left-2 top-2 z-10 max-w-[75%]">
-          <MapLegend counts={counts} rainFetchedAt={rain.data?.provenance.fetched_at ?? null}
-            visible={visible} onVisibleChange={setVisible} />
-        </div>
+        <aside className="border-t lg:w-80 lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
+          <CasesPanel cases={activeCases.data?.cases ?? null} failed={activeCases.failed} />
+        </aside>
       </div>
       <HospitalPanel id={selected?.kind === 'hospital' ? selected.id : null} onClose={() => setSelected(null)} />
       <FloodSpotPanel spot={spot} rain={rain.data} onClose={() => setSelected(null)} />

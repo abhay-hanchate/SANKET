@@ -47,7 +47,8 @@
       "hospitalCapabilities": "Hospital capabilities, each with a quoted source",
       "rain": "Live rain at each flood spot (mm per hour)",
       "tunnels": "Road tunnels on the map",
-      "tunnelReports": "Reports of phone-signal loss in tunnels"
+      "tunnelReports": "Reports of phone-signal loss in tunnels",
+      "cases": "Active cases list (none until cases are created)"
     }
   },
   "dispatcher": {
@@ -162,5 +163,14 @@
     },
     "osmWays": "OpenStreetMap records",
     "loadError": "Tunnels could not be loaded. Is the backend running?"
+  },
+  "cases": {
+    "title": "Active cases",
+    "empty": "No active cases",
+    "emptyHint": "Cases appear here as soon as a crew or the desk starts one.",
+    "loadError": "Cases could not be loaded. Is the backend running?",
+    "condition": "Condition",
+    "destination": "Going to",
+    "started": "Started"
   }
 }
