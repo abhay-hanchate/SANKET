@@ -13,6 +13,8 @@ const SOURCES: ScreenSource[] = [
   { id: 'device_geolocation', name: 'This device’s location (browser geolocation)', kind: 'live', usedForKey: 'dataSources.usedFor.pickup' },
   { id: 'graphhopper', name: 'GraphHopper 11.1 routes on OpenStreetMap roads', kind: 'computed', url: 'https://www.graphhopper.com/open-source/', licence: 'Apache 2.0 (software); map data ODbL 1.0', usedForKey: 'dataSources.usedFor.routes' },
   { id: 'tomtom_flow', name: 'TomTom Traffic Flow API (flowSegmentData)', kind: 'live', url: 'https://developer.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data', usedForKey: 'dataSources.usedFor.traffic' },
+  { id: 'open_meteo_rain', name: 'Open-Meteo live rain at each flood spot', kind: 'live', url: 'https://open-meteo.com/', licence: 'CC BY 4.0', usedForKey: 'dataSources.usedFor.floodAvoid' },
+  { id: 'danna_2026', name: "D'Anna et al., JAHA 2026: 43-min stroke bypass threshold", kind: 'real', url: 'https://doi.org/10.1161/JAHA.125.044364', usedForKey: 'dataSources.usedFor.bypass' },
 ]
 
 /** Big single-choice buttons: ≥48 px, selected state shown by colour, a tick and aria-pressed. */

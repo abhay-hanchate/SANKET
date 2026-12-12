@@ -103,6 +103,18 @@ def create_case(case: cases.NewCase, svc: cases.CaseService = Depends(get_case_s
 
 
 @lru_cache
+@app.post("/api/cases/{case_token}/destination")
+def choose_destination(case_token: str, d: cases.Destination, svc: cases.CaseService = Depends(get_case_service)) -> dict:
+    """Record the chosen hospital (recommended or override) and log a destination_chosen event (S3.5)."""
+    try:
+        out = svc.choose(case_token, d)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    if out is None:
+        raise HTTPException(status_code=404, detail="unknown case token")
+    return out
+
+
 def get_candidate_service() -> candidates.CandidateService:
     return candidates.CandidateService()
 

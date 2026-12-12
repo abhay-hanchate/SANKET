@@ -91,6 +91,31 @@ def list_active(conn: sqlite3.Connection) -> list[dict]:
     return [dict(r) for r in rows]
 
 
+def choose_destination(conn: sqlite3.Connection, case_token: str, hospital_id: str,
+                       recommended_id: str | None) -> dict | None:
+    """Crew/dispatcher pick (S3.5). Any hospital may be chosen: the override is always one tap.
+    Returns None for an unknown case; raises ValueError for an unknown hospital."""
+    if conn.execute("SELECT 1 FROM cases WHERE case_token = ?", (case_token,)).fetchone() is None:
+        return None
+    if conn.execute("SELECT 1 FROM hospitals WHERE id = ?", (hospital_id,)).fetchone() is None:
+        raise ValueError("unknown hospital")
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    override = recommended_id is not None and recommended_id != hospital_id
+    with conn:
+        conn.execute("UPDATE cases SET destination_hospital_id = ?, updated_at = ? WHERE case_token = ?",
+                     (hospital_id, now, case_token))
+        conn.execute("INSERT INTO events(case_token, hospital_id, type, actor, payload, created_at) "
+                     "VALUES(?, ?, 'destination_chosen', 'dispatcher', ?, ?)",
+                     (case_token, hospital_id, json.dumps({"recommended_id": recommended_id, "override": override}), now))
+    return {"case_token": case_token, "destination_hospital_id": hospital_id, "override": override, "chosen_at": now}
+
+
+class Destination(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    hospital_id: str = Field(min_length=1, max_length=200)
+    recommended_id: str | None = Field(None, max_length=200)
+
+
 class CaseService:
     def __init__(self, path=db.DEFAULT_DB):
         self.path = path
@@ -99,6 +124,13 @@ class CaseService:
         conn = db.connect(self.path)
         try:
             return create(conn, case)
+        finally:
+            conn.close()
+
+    def choose(self, case_token: str, d: "Destination") -> dict | None:
+        conn = db.connect(self.path)
+        try:
+            return choose_destination(conn, case_token, d.hospital_id, d.recommended_id)
         finally:
             conn.close()
 

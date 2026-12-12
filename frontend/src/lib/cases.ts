@@ -80,6 +80,14 @@ export type RoutedCandidate = {
   straight_line_m: number
   within_limit: boolean | null
   route: RouteInfo
+  tier?: 1 | 2 | 3
+  rank?: number
+  reason?: { tier: number; stabilise_first: boolean; confirmed: string[]; missing: string[]; range_min: [number, number] | null; fastest_in_tier: boolean; flood_avoided: string[] }
+}
+
+export type Bypass = {
+  recommended_id: string; nearest_id: string; nearest_name: string; nearest_gate: string; extra_min: number
+  threshold: { minutes: number; source: string; url: string; note: string } | null; within_threshold: boolean | null
 }
 
 export type CaseRoutes = {
@@ -93,6 +101,9 @@ export type CaseRoutes = {
   unconfirmed?: RoutedCandidate[]
   over_limit?: RoutedCandidate[]
   time_limit_min?: number
+  ranked?: RoutedCandidate[]
+  top?: RoutedCandidate[]
+  bypass?: Bypass | null
   flood?: { active: { spot_id: string; name: string; mm_per_h: number | null }[]; block_radius_m: number; threshold_mm_per_h: number; rain_error: string | null }
 }
 
@@ -100,4 +111,14 @@ export async function fetchCaseRoutes(token: string, signal?: AbortSignal): Prom
   const r = await fetch(`/api/cases/${encodeURIComponent(token)}/routes`, { signal })
   if (!r.ok) throw new Error(`/api/cases/${token}/routes: HTTP ${r.status}`)
   return (await r.json()) as CaseRoutes
+}
+
+export type Chosen = { case_token: string; destination_hospital_id: string; override: boolean; chosen_at: string }
+
+export async function chooseDestination(token: string, hospital_id: string, recommended_id: string | null): Promise<Chosen> {
+  const r = await fetch(`/api/cases/${encodeURIComponent(token)}/destination`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hospital_id, recommended_id }),
+  })
+  if (!r.ok) throw new Error(`/api/cases/${token}/destination: HTTP ${r.status}`)
+  return (await r.json()) as Chosen
 }

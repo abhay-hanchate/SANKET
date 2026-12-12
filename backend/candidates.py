@@ -18,6 +18,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Callable
 
 import db
+import ranking
 import routing
 
 STABILISE_FIRST = {"cardiac_arrest", "airway", "imminent_delivery"}
@@ -177,7 +178,14 @@ class CandidateService:
     def with_routes(self, case_token: str, traffic_get: Callable[[float, float], dict],
                     route_fn: Callable = routing.graphhopper_route, flood_areas: list[dict] | None = None) -> dict | None:
         out = self.get(case_token)
-        return None if out is None else with_ranges(out, traffic_get, route_fn, flood_areas)
+        if out is None:
+            return None
+        out = with_ranges(out, traffic_get, route_fn, flood_areas)
+        conn = db.connect(self.path)
+        try:
+            return ranking.rank(out, ranking.accepted_for_case(conn, case_token))
+        finally:
+            conn.close()
 
     def get(self, case_token: str) -> dict | None:
         conn = db.connect(self.path)

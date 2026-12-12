@@ -108,7 +108,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 10. S3.3 done: `backend/routing.py` + `GET /api/cases/{token}/routes`. Per shortlisted hospital: GraphHopper route, TomTom flow sampled at 3 points along it, range = free-flow ÷ fastest..slowest sampled speed ratio (e.g. "4–7 min"); no usable traffic → free-flow labelled "traffic unknown"; 60-min limit applied to the slow end. Case screen lists the options with ranges. TomTom calls now run outside the cache lock (parallel). Live: stroke from Hindmata 2026-12-12 day: Hinduja 4–7, Reliance 8–11, Bombay 9–14, Kokilaben 20–23 min; night re-run 3–5 … 14–17 min. Each case uses up to 48 TomTom calls (16 routes × 3 samples; 2-min cache).
     Gaps: GraphHopper free-flow is optimistic for Mumbai, so ranges lean short; 3 samples per route cannot see every junction.
 11. S3.4 done: flood avoidance. Live rain ≥ 25 mm/h at a spot blocks a 150 m circle (GraphHopper custom model, priority 0); routes that cross it are re-routed and say "Avoids flooded X"; if no route avoids it, a warning names the spot. 69 backend + 24 frontend tests.
-12. Next: S3.5 tiered ranking T1/T2/T3, one-line reasons, top-3 cards, override, bypass-check text; then open the S3 PR.
+12. S3.5 done: tiered ranking (T1 accepted / T2 confirmed / T3 unconfirmed, then slow end of range), one-line reasons, top-3 cards, bypass-check text (stroke 43 min, D'Anna 2026), one-tap "Send here" override logged as destination_chosen. Live stroke case from Hindmata: Hinduja 3–5, Reliance 6–7, Bombay 7–8 min. 74 backend + 25 frontend tests.
+13. Next: S3 PR to main (awaiting user approval to merge), then S4 hospital handshake.
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.

@@ -52,7 +52,9 @@
       "caseInput": "Condition, age band, sex and vitals typed here",
       "pickup": "Pickup location (only if you allow it)",
       "routes": "Road route and free-flow drive time to each hospital",
-      "traffic": "Live speed on sampled roads along each route (drive-time range)"
+      "traffic": "Live speed on sampled roads along each route (drive-time range)",
+      "floodAvoid": "Flood spots avoided when rain ≥ 25 mm/h",
+      "bypass": "Bypass check threshold (stroke)"
     }
   },
   "dispatcher": {
@@ -244,8 +246,6 @@
     "loading": "Working out routes and live traffic…",
     "error": "Routes could not be worked out. Are the backend and GraphHopper running?",
     "pickupUnknown": "Pickup location is unknown, so drive times cannot be worked out. Share this device’s location when creating the case.",
-    "confirmedTitle": "Capability confirmed",
-    "unconfirmedTitle": "Nearest, capability unconfirmed",
     "overLimit": "Over {{limit}} min at the slow end",
     "noneConfirmed": "No hospital within reach has a confirmed source for this.",
     "confirmed": "Capability confirmed",
@@ -258,6 +258,28 @@
     "floodAvoided": "Avoids flooded {{spots}}",
     "floodNotAvoided": "No route avoids flooded {{spots}}: passes through it",
     "floodBanner": "Live rain ≥ {{mm}} mm/h at {{spots}}. Routes avoid {{r}} m around these spots.",
-    "floodRainUnknown": "Live rain unknown: flood spots are not being avoided."
+    "floodRainUnknown": "Live rain unknown: flood spots are not being avoided.",
+    "tier1": "T1 Accepted",
+    "tier2": "T2 Capable",
+    "tier3": "T3 Unconfirmed",
+    "reason1": "Accepted this case on the hospital screen",
+    "reason2": "Capability confirmed: {{caps}}; readiness unknown",
+    "reasonStab": "Stabilise first: nearest confirmed 24×7 emergency department",
+    "reason3": "Capability not confirmed: {{caps}}",
+    "fastest": "fastest in its tier",
+    "topTitle": "Recommended (top 3)",
+    "othersTitle": "Other options",
+    "sendHere": "Send here",
+    "chosen": "Destination set: {{name}}",
+    "chosenOverride": "Destination set: {{name}} (your choice over the recommendation)",
+    "chooseError": "Could not save the destination. Try again.",
+    "bypass": "{{name}} is {{extra}} min closer, but its capability is {{gate}}.",
+    "bypassClosed": "{{name}} is {{extra}} min closer.",
+    "bypassThreshold": "Published threshold: {{m}} min ({{source}}). This gap is {{verdict}} it.",
+    "within": "within",
+    "over": "over",
+    "bypassNoThreshold": "No published threshold for this condition. The crew decides.",
+    "gate_confirmed": "confirmed",
+    "gate_unconfirmed": "unconfirmed"
   }
 }
