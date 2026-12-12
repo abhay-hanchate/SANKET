@@ -1,6 +1,11 @@
 {
-  "app": { "name": "संकेत", "screensHeading": "संकेत स्क्रीन" },
-  "nav": { "label": "स्क्रीन" },
+  "app": {
+    "name": "संकेत",
+    "screensHeading": "संकेत स्क्रीन"
+  },
+  "nav": {
+    "label": "स्क्रीन"
+  },
   "screens": {
     "dispatcher": "डिस्पैचर",
     "hospital": "अस्पताल",
@@ -9,6 +14,31 @@
     "trust": "विश्वसनीयता",
     "messages": "संदेश लॉग"
   },
-  "placeholder": { "builtIn": "खंड {{section}} में बनेगा" },
-  "language": { "label": "भाषा", "en": "English", "hi": "हिंदी", "mr": "मराठी" }
+  "placeholder": {
+    "builtIn": "खंड {{section}} में बनेगा"
+  },
+  "language": {
+    "label": "भाषा",
+    "en": "English",
+    "hi": "हिंदी",
+    "mr": "मराठी"
+  },
+  "dataSources": {
+    "button": "डेटा स्रोत",
+    "title": "डेटा स्रोत",
+    "description": "इस स्क्रीन की हर जानकारी कहाँ से आती है।",
+    "rule": "हर जानकारी असली डेटा (स्रोत सहित) या लाइव इनपुट है। जो जानकारी उपलब्ध नहीं है, वह “अज्ञात” दिखती है। कुछ भी गढ़ा नहीं गया है।",
+    "empty": "इस स्क्रीन पर अभी कोई डेटा नहीं है।",
+    "usedForLabel": "उपयोग",
+    "fetchedAt": "प्राप्त किया",
+    "licence": "लाइसेंस",
+    "openSource": "स्रोत खोलें",
+    "close": "बंद करें",
+    "unknown": "अज्ञात",
+    "kind": {
+      "real": "असली डेटा",
+      "live": "लाइव इनपुट",
+      "computed": "असली डेटा से गणना"
+    }
+  }
 }

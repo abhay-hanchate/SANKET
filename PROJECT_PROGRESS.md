@@ -11,9 +11,10 @@ _Last updated: 2026-12-12_
 - **S0.1 Backend skeleton:** FastAPI `/health`, `.env` via pydantic-settings (SecretStr), CORS for Vite, `requirements*.txt`, 3 pytest tests passing; live check ok; key never in logs or responses.
 - **S0.2 Frontend skeleton:** Vite 8 + React 19 + TS 7, Tailwind 4, shadcn (radix-nova), React Router 8; launcher + 6 empty screens (`/dispatcher`, `/hospital`, `/driver`, `/family[/:token]`, `/trust`, `/messages`). Build passes; Playwright checked 8 routes × 4 viewports (links ≥ 48 px, no sideways scroll, 0 errors).
 - **S0.3 i18n:** i18next with bundled `src/i18n/{en,hi,mr}.json`; opens in the saved choice, else the phone's language (hi-IN → हिंदी, mr-IN → मराठी, others → English); toggle on every screen (labelled in its own script, 48 px); `<html lang>` kept in sync; Noto Sans Devanagari added; `npm run check:i18n` enforces identical keys. Browser-tested on all routes.
+- **S0.4 Data-sources panel:** `Provenance` format (`id, name, kind, url, fetched_at, licence`) in `backend/models.py` + `frontend/src/lib/provenance.ts`; kind is only `real` / `live` / `computed`, so mock/random sources can't exist. ⓘ button in the shell on every screen; screens register their sources with `useScreenSources()`; panel shows each source's kind (colour + icon + word), what it is used for, fetch time (or "unknown"), licence and verify link. Empty screens say so. Tests: pytest 8/8, Vitest 3/3, Playwright 32/32.
 
 ## Current tasks
-- S0.3 done; waiting for user OK before **S0.4 Data-sources panel** (branch `feat/s0-foundation`), then the S0 PR.
+- **S0 Foundation complete**: PR for `feat/s0-foundation` → `main` awaiting user review. Next: S1 Data and routing.
 
 ## Decisions taken (see BUILD_SECTIONS.md §1)
 - Ranking is lexicographic, with no invented weights: stabilise-first → capability gate (unknown kept as "unconfirmed") → ≤ 60 min → live-readiness tier → slow-end drive time → bypass note.
@@ -31,8 +32,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 - Nav wraps to 3 lines at 390 px; Driver/Family get their own compact layouts in S5/S7.
 
 ## Next steps
-1. User checks S0.3 (see run steps below).
-2. S0.4 Data-sources panel → push branch + PR for S0.
+1. User reviews/merges the S0 PR.
+2. S1.1 OSM extract + MMR crop on `feat/s1-data`.
 
 ## How to run (so far)
 ```
@@ -44,4 +45,6 @@ python -m venv .venv && .venv\Scripts\pip install -r requirements.txt -r require
 cd ..\frontend
 npm install
 npm run dev        # http://localhost:5173 (also on LAN IP for tablets)
+npm test           # Vitest component tests
+npm run check:i18n # en/hi/mr key parity
 ```
