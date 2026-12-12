@@ -21,17 +21,17 @@ const SOURCES: ScreenSource[] = [
   ...BASEMAP_SOURCES,
   { id: 'graphhopper', name: 'GraphHopper 11.1 routes on OpenStreetMap roads', kind: 'computed', url: 'https://www.graphhopper.com/open-source/', licence: 'Apache 2.0 (software); map data ODbL 1.0', usedForKey: 'dataSources.usedFor.routes' },
   { id: 'tomtom_flow', name: 'TomTom Traffic Flow API (flowSegmentData)', kind: 'live', url: 'https://developer.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data', usedForKey: 'dataSources.usedFor.traffic' },
-  { id: 'osm_tunnels', name: 'OpenStreetMap road tunnels (GraphHopper road_environment + SANKET tunnel file)', kind: 'real', url: 'https://www.openstreetmap.org/copyright', licence: 'ODbL 1.0', usedForKey: 'dataSources.usedFor.tunnels' },
-  { id: 'tunnel_reports', name: 'SANKET tunnel signal reports (news, quoted)', kind: 'real', usedForKey: 'dataSources.usedFor.tunnelReports' },
+  { id: 'osm_tunnels', name: 'OpenStreetMap road tunnels (GraphHopper road_environment + Goldline tunnel file)', kind: 'real', url: 'https://www.openstreetmap.org/copyright', licence: 'ODbL 1.0', usedForKey: 'dataSources.usedFor.tunnels' },
+  { id: 'tunnel_reports', name: 'Goldline tunnel signal reports (news, quoted)', kind: 'real', usedForKey: 'dataSources.usedFor.tunnelReports' },
   { id: 'device_geolocation', name: 'This device’s location (browser Geolocation API)', kind: 'live', usedForKey: 'dataSources.usedFor.devicePosition' },
-  { id: 'sanket_events', name: 'SANKET event log (this system’s database)', kind: 'live', usedForKey: 'dataSources.usedFor.handshake' },
+  { id: 'sanket_events', name: 'Goldline event log (this system’s database)', kind: 'live', usedForKey: 'dataSources.usedFor.handshake' },
 ]
 const STORE = 'sanket.driver.case'
 const CHIP_STYLE: Record<Chip, string> = {
   confirmed: 'bg-green-800 text-white', waiting: 'bg-amber-300 text-black', rerouting: 'bg-red-800 text-white', not_asked: 'bg-slate-200 text-black',
 }
 const CHIP_ICON = { confirmed: CircleCheck, waiting: Hourglass, rerouting: CornerUpRight, not_asked: HelpCircle }
-const ROUTE_COLOUR = '#0b5cad'
+const ROUTE_COLOUR = '#1D3FAF'
 const REFRESH_MS = 60_000   // fresh route + traffic from the live position, in step with the 60 s ETA heartbeat
 const TUNNEL_WARN_M = 1000   // our choice: warn (and tell the hospital) this far before a tunnel
 const REROUTE_MIN_MS = 15_000  // off the route: ask again, but not more often than this
@@ -97,7 +97,7 @@ function TokenEntry({ onSet }: { onSet: (t: string) => void }) {
   return (
     <form className="mx-auto flex w-full max-w-md flex-col gap-3 p-6" onSubmit={(e) => { e.preventDefault(); if (v.trim()) onSet(v.trim().toUpperCase()) }}>
       <label className="flex flex-col gap-2 text-lg font-medium">{t('driver.enterToken')}
-        <input className="min-h-14 rounded-md border px-3 font-mono text-2xl" value={v} onChange={(e) => setV(e.target.value)} placeholder="C-XXXXXX" autoCapitalize="characters" />
+        <input className="min-h-14 rounded-md border px-3 token text-2xl" value={v} onChange={(e) => setV(e.target.value)} placeholder="C-XXXXXX" autoCapitalize="characters" />
       </label>
       <Button type="submit" className="min-h-14 text-lg">{t('driver.open')}</Button>
     </form>
@@ -220,7 +220,7 @@ export default function Driver() {
           <span className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-lg font-semibold ${CHIP_STYLE[chip]}`}>
             <ChipIcon aria-hidden className="size-6" />{t(`driver.chip.${chip}`)}
           </span>
-          <span className="font-mono text-base">{token}</span>
+          <span className="token text-base">{token}</span>
           <button type="button" aria-pressed={voiceOn} onClick={() => {
               const on = !voiceOn
               if (on) { said.current = { turn: null, near: false }; saidDest.current = null; speak(t('driver.say.on')) }  // say the destination and current turn again

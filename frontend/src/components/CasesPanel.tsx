@@ -17,7 +17,7 @@ export function CasesPanel({ cases, failed }: { cases: ActiveCase[] | null; fail
         {t('cases.title')}
         {cases ? <span className="text-base font-normal text-muted-foreground">({cases.length})</span> : null}
       </h2>
-      <Link to="/dispatcher/new" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#0b5cad] px-4 text-base font-semibold text-white">
+      <Link to="/dispatcher/new" className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#1D3FAF] px-4 text-base font-semibold text-white">
         <Plus aria-hidden className="size-5" />{t('cases.new')}
       </Link>
       {failed ? (

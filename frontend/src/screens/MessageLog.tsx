@@ -7,14 +7,14 @@ import { useTime } from '@/lib/format'
 import { useLive } from '@/lib/handshake'
 import type { ScreenSource } from '@/lib/provenance'
 
-/** S8.2 Message log (plan.md §5, screen 8): every SMS SANKET would send. No SMS provider. */
+/** S8.2 Message log (plan.md §5, screen 8): every SMS Goldline would send. No SMS provider. */
 type Role = 'family' | 'hospital' | 'crew'
 type Lang = 'en' | 'hi' | 'mr'
 type Msg = { id: number; case_token: string; recipient_role: Role; phone_masked: string; demo_recipient: boolean; language: Lang
   text: string; channel: 'sms' | 'voice'; trigger: string; created_at: string; status: string }
 
 const SOURCES: ScreenSource[] = [
-  { id: 'sanket_sms_log', name: 'SANKET message log (this system’s database)', kind: 'live', usedForKey: 'dataSources.usedFor.messages' },
+  { id: 'sanket_sms_log', name: 'Goldline message log (this system’s database)', kind: 'live', usedForKey: 'dataSources.usedFor.messages' },
 ]
 const REFRESH_MS = 15_000
 const ROLES: Role[] = ['family', 'hospital', 'crew']
@@ -49,7 +49,7 @@ function Chips<T extends string>({ label, value, options, onChange, render }: { 
       <span aria-hidden className="w-full text-base font-medium">{label}</span>
       {[null, ...options].map((o) => (
         <button key={o ?? 'all'} type="button" aria-pressed={value === o} onClick={() => onChange(o)}
-          className={`min-h-12 rounded-md border-2 px-4 text-base font-medium ${value === o ? 'border-black bg-black text-white' : 'border-slate-300'}`}>
+          className={`min-h-12 rounded-md border-2 px-4 text-base font-medium ${value === o ? 'border-black bg-black text-white' : 'border-slate-300 bg-white'}`}>
           {o === null ? t('messages.all') : render(o)}
         </button>
       ))}
@@ -83,7 +83,7 @@ export default function MessageLog() {
         <h1 className="flex items-center gap-2 text-2xl font-bold"><MessageSquareText aria-hidden className="size-7" />{t('messages.title')}</h1>
         <p className="text-base text-muted-foreground">{t('messages.rule')}</p>
         <label className="flex flex-col gap-1 text-base font-medium">{t('messages.case')}
-          <input value={caseQ} onChange={(e) => setCaseQ(e.target.value.toUpperCase())} placeholder="C-XXXXXX" className="min-h-12 max-w-xs rounded-md border px-3 font-mono text-lg" />
+          <input value={caseQ} onChange={(e) => setCaseQ(e.target.value.toUpperCase())} placeholder="C-XXXXXX" className="min-h-12 max-w-xs rounded-md border px-3 token text-lg" />
         </label>
         <Chips label={t('messages.role')} value={role} options={ROLES} onChange={setRole} render={(r) => t(`messages.roles.${r}`)} />
         <Chips label={t('messages.language')} value={language} options={LANGS} onChange={setLanguage} render={(l) => t(`language.${l}`)} />
@@ -95,12 +95,12 @@ export default function MessageLog() {
                 <button type="button" onClick={() => setSelected(m.id)} aria-pressed={shown?.id === m.id}
                   className={`flex w-full flex-col gap-1 rounded-md border-2 p-3 text-start ${shown?.id === m.id ? 'border-black' : 'border-slate-200'}`}>
                   <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base">
-                    <span className="font-mono font-semibold">{m.case_token}</span>
+                    <span className="token font-semibold">{m.case_token}</span>
                     <span>{t(`messages.triggers.${m.trigger}`, { defaultValue: m.trigger })}</span>
                     <span>{t(`messages.roles.${m.recipient_role}`)} · {t(`language.${m.language}`)} · {m.channel.toUpperCase()}</span>
                     <span className="text-muted-foreground">{time(m.created_at)}</span>
                   </span>
-                  <span className="font-mono text-sm">{m.phone_masked}{m.demo_recipient ? ` — ${t('messages.demo')}` : ''} · {t(`messages.status.${m.status}`, { defaultValue: m.status })}</span>
+                  <span className="token text-sm">{m.phone_masked}{m.demo_recipient ? ` — ${t('messages.demo')}` : ''} · {t(`messages.status.${m.status}`, { defaultValue: m.status })}</span>
                 </button>
               </li>
             ))}

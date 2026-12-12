@@ -11,7 +11,7 @@ type Row = Counts & { hospital_id: string; name: string; pending: number }
 export type TrustData = { hospitals: Row[]; overall: Counts; tried: { cases: number; two_plus: number } }
 
 const SOURCES: ScreenSource[] = [
-  { id: 'sanket_events', name: 'SANKET event log (this system’s database)', kind: 'computed', usedForKey: 'dataSources.usedFor.trust' },
+  { id: 'sanket_events', name: 'Goldline event log (this system’s database)', kind: 'computed', usedForKey: 'dataSources.usedFor.trust' },
 ]
 const REFRESH_MS = 30_000
 const LIVE = new Set(['handshake', 'destination', 'arrived', 'turned_away'])

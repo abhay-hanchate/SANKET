@@ -38,7 +38,7 @@ def source_provenance(geojson=db.DEFAULT_HOSPITALS, osm_extract=db.ROOT / "data"
         out.append({"id": "living_atlas", "name": "India Hospital Directory (Esri India Living Atlas)", "kind": "real",
                     "url": la.get("url"), "fetched_at": la.get("fetched_at"), "licence": la.get("licence")})
     if "curated" in inputs:
-        out.append({"id": "curated", "name": "SANKET curated capabilities (hospital web pages, quoted)", "kind": "real",
+        out.append({"id": "curated", "name": "Goldline curated capabilities (hospital web pages, quoted)", "kind": "real",
                     "url": None, "fetched_at": inputs["curated"].get("machine_checked_at"), "licence": None})
     return out
 

@@ -46,9 +46,9 @@ export function DataSourcesButton() {
 
   return (
     <Sheet>
-      <SheetTrigger className="flex min-h-12 items-center gap-2 rounded-md border px-3 text-base font-medium hover:bg-muted">
+      <SheetTrigger className="flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-md border border-white/25 px-3 text-base font-medium text-white hover:bg-white/10">
         <Info aria-hidden className="size-5" />
-        <span>{t('dataSources.button')}</span>
+        <span className="max-[1439px]:sr-only">{t('dataSources.button')}</span>
       </SheetTrigger>
       <SheetContent side="right" showCloseButton={false} className="overflow-y-auto data-[side=right]:w-full data-[side=right]:sm:max-w-md">
         <SheetHeader className="flex-row items-start justify-between gap-2">

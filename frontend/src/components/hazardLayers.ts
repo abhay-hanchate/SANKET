@@ -77,14 +77,14 @@ export function addFloodLayer(map: MlMap, spots: FloodSpotRain[], labelFor: (s: 
   map.addLayer({ id: FLOOD_LAYERS.hit, type: 'circle', source: FLOOD_SOURCE, paint: { 'circle-radius': 24, 'circle-opacity': 0 } }, before)
   map.addLayer({ id: FLOOD_LAYERS.dot, type: 'circle', source: FLOOD_SOURCE,
     paint: { 'circle-color': byLevel(RAIN_COLOURS), 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 10, 14, 15],
-      'circle-stroke-color': '#0b1f5c', 'circle-stroke-width': 2 } }, before)
+      'circle-stroke-color': '#13203A', 'circle-stroke-width': 2 } }, before)
   map.addLayer({ id: FLOOD_LAYERS.glyph, type: 'symbol', source: FLOOD_SOURCE,
     layout: { 'text-field': '≈', 'text-font': FONT, 'text-size': 16, 'text-allow-overlap': true, 'text-ignore-placement': true },
     paint: { 'text-color': byLevel(RAIN_TEXT) } }, before)
   map.addLayer({ id: FLOOD_LAYERS.label, type: 'symbol', source: FLOOD_SOURCE,
     layout: { 'text-field': ['get', 'label'], 'text-font': FONT, 'text-size': 12, 'text-offset': [0, 1.4],
       'text-anchor': 'top', 'text-max-width': 12, 'text-optional': true },
-    paint: { 'text-color': '#0b1f5c', 'text-halo-color': '#ffffff', 'text-halo-width': 2 } }, before)
+    paint: { 'text-color': '#13203A', 'text-halo-color': '#ffffff', 'text-halo-width': 2 } }, before)
   const off = bindClick(map, FLOOD_LAYERS.hit, onSelect)
   return () => { off(); removeAll(map, Object.values(FLOOD_LAYERS), FLOOD_SOURCE) }
 }

@@ -9,9 +9,9 @@ afterEach(() => vi.unstubAllGlobals())
 // Rows as written by S8.1 (sms_log) for a live test case on 2026-12-13.
 const ROWS = [
   { id: 2, case_token: 'C-BR4N3Q', recipient_role: 'family', phone_masked: 'XXXXXXXXXX', demo_recipient: true, language: 'en', channel: 'sms', trigger: 'arrived', created_at: '2026-12-12T21:03:46+00:00', status: 'logged',
-    text: 'SANKET: The ambulance has reached Bombay Hospital & Medical Research Centre. Please go to the emergency department. http://localhost:5173/family/C-BR4N3Q' },
+    text: 'Goldline: The ambulance has reached Bombay Hospital & Medical Research Centre. Please go to the emergency department. http://localhost:5173/family/C-BR4N3Q' },
   { id: 1, case_token: 'C-BR4N3Q', recipient_role: 'family', phone_masked: 'XXXXXXXXXX', demo_recipient: true, language: 'hi', channel: 'sms', trigger: 'destination_set', created_at: '2026-12-12T21:03:45+00:00', status: 'logged',
-    text: 'SANKET: एम्बुलेंस आपके परिजन को P D Hinduja Hospital & Medical Research Centre (Mahim) ले जा रही है। लाइव जानकारी: http://localhost:5173/family/C-BR4N3Q' },
+    text: 'Goldline: एम्बुलेंस आपके परिजन को P D Hinduja Hospital & Medical Research Centre (Mahim) ले जा रही है। लाइव जानकारी: http://localhost:5173/family/C-BR4N3Q' },
 ]
 const renderLog = () => render(<MemoryRouter initialEntries={['/messages']}><DataSourcesProvider><Routes>
   <Route path="/messages" element={<MessageLog />} /><Route path="/family/:token" element={<p>family page</p>} /></Routes></DataSourcesProvider></MemoryRouter>)

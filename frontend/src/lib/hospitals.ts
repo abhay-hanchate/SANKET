@@ -48,4 +48,4 @@ export const fetchHospital = (id: string, signal?: AbortSignal) =>
   getJson<HospitalDetail>(`/api/hospitals/${encodeURI(id)}`, signal)
 
 /** Map colours. Known = at least one capability confirmed by a quoted source; unknown = none confirmed yet. */
-export const HOSPITAL_COLOURS = { known: '#0b5cad', unknown: '#5b6472' } as const
+export const HOSPITAL_COLOURS = { known: '#1D3FAF', unknown: '#5b6472' } as const

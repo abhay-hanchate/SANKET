@@ -25,7 +25,7 @@ function Body({ d }: { d: HospitalDetail }) {
               {d.capabilities.map((c) => (
                 <li key={c.capability} className="flex flex-col gap-1 rounded-lg border p-3">
                   <span className="flex items-center gap-2 text-base font-semibold">
-                    <CircleCheck aria-hidden className="size-5 text-[#0b5cad]" />
+                    <CircleCheck aria-hidden className="size-5 text-[#1D3FAF]" />
                     {t(`capability.${c.capability}`, { defaultValue: c.capability })}
                   </span>
                   <blockquote className="border-l-4 pl-3 text-base italic" lang="en">“{c.evidence_quote}”</blockquote>

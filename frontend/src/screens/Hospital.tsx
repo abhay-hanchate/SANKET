@@ -12,7 +12,7 @@ import type { ScreenSource } from '@/lib/provenance'
 
 const SOURCES: ScreenSource[] = [
   { id: 'crew_input', name: 'Ambulance crew input (case form)', kind: 'live', usedForKey: 'dataSources.usedFor.holdCard' },
-  { id: 'sanket_events', name: 'SANKET event log (this system’s database)', kind: 'live', usedForKey: 'dataSources.usedFor.handshake' },
+  { id: 'sanket_events', name: 'Goldline event log (this system’s database)', kind: 'live', usedForKey: 'dataSources.usedFor.handshake' },
   { id: 'graphhopper', name: 'GraphHopper 11.1 routes on OpenStreetMap roads', kind: 'computed', url: 'https://www.graphhopper.com/open-source/', licence: 'Apache 2.0 (software); map data ODbL 1.0', usedForKey: 'dataSources.usedFor.eta' },
   { id: 'tomtom_flow', name: 'TomTom Traffic Flow API (flowSegmentData)', kind: 'live', url: 'https://developer.tomtom.com/traffic-api/documentation/traffic-flow/flow-segment-data', usedForKey: 'dataSources.usedFor.traffic' },
   { id: 'osm', name: 'OpenStreetMap hospitals', kind: 'real', url: 'https://www.openstreetmap.org/copyright', licence: 'ODbL 1.0', usedForKey: 'dataSources.usedFor.hospitalsOsm' },
@@ -77,12 +77,12 @@ function RequestCard({ r, onAnswer, busy }: { r: InboxItem; onAnswer: (event: 'a
   const c = r.card
   const unknown = t('dataSources.unknown')
   return (
-    <li className={`flex flex-col gap-3 rounded-lg border-2 p-4 ${hold ? 'border-red-800 bg-red-50' : 'border-[#0b5cad] bg-blue-50'}`}>
+    <li className={`flex flex-col gap-3 rounded-lg border-2 p-4 ${hold ? 'border-red-800 bg-red-50' : 'border-[#1D3FAF] bg-blue-50'}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex items-center gap-2 text-lg font-semibold">
           <BellRing aria-hidden className="size-6" />{hold ? t('hospitalScreen.hold') : t('hospitalScreen.headsUp')}
         </span>
-        <span className="font-mono text-base">{c.case_token}</span>
+        <span className="token text-base">{c.case_token}</span>
       </div>
       <p className="text-2xl font-bold">{c.condition ? t(`condition.${c.condition}`, { defaultValue: c.condition }) : unknown}</p>
       {hold ? (
@@ -134,7 +134,7 @@ function IncomingCard({ c, readyMin }: { c: Incoming; readyMin: number }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex items-center gap-2 text-lg font-semibold"><Ambulance aria-hidden className="size-6" />
           {c.condition ? t(`condition.${c.condition}`, { defaultValue: c.condition }) : t('dataSources.unknown')}</span>
-        <span className="font-mono text-base">{c.case_token}</span>
+        <span className="token text-base">{c.case_token}</span>
       </div>
       <p className="text-2xl font-bold">
         {r ? (r[0] === r[1] ? t('incoming.etaOne', { a: r[0] }) : t('incoming.eta', { a: r[0], b: r[1] })) : t('incoming.etaUnknown')}
@@ -230,7 +230,7 @@ export default function Hospital() {
               <ul className="flex flex-col gap-3">{incoming.map((c) => <IncomingCard key={c.case_token} c={c} readyMin={readyMin} />)}</ul>
             </>
           ) : null}
-          {items?.length === 0 && !incoming.length ? <p className="text-lg text-muted-foreground">{t('hospitalScreen.none')}</p> : null}
+          {items?.length === 0 && !incoming.length ? <p className="flex items-center gap-3 rounded-lg border border-dashed border-slate-300 bg-white p-6 text-lg text-slate-600"><BellRing aria-hidden className="size-6 shrink-0 text-slate-500" />{t('hospitalScreen.none')}</p> : null}
           <ul className="flex flex-col gap-3">
             {items?.map((r) => <RequestCard key={`${r.case_token}-${r.state ?? ''}`} r={r} onAnswer={answer(r)} busy={busy} />)}
           </ul>

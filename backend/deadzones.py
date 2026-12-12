@@ -24,7 +24,7 @@ def load(path: Path = DEADZONES, osm_extract: Path = OSM_EXTRACT) -> dict:
                "fetched_at": ex.get("download", {}).get("downloaded_at"),
                "licence": prov.get("inputs", {}).get("osm", {}).get("licence")}]
     if "curated" in prov.get("inputs", {}):
-        inputs.append({"id": "tunnel_reports", "name": "SANKET tunnel signal reports (news, quoted)", "kind": "real",
+        inputs.append({"id": "tunnel_reports", "name": "Goldline tunnel signal reports (news, quoted)", "kind": "real",
                        "url": None, "fetched_at": prov["inputs"]["curated"].get("machine_checked_at"), "licence": None})
     for f in data["features"]:
         # flat copies for map filters/labels; the full records stay in the properties

@@ -9,7 +9,7 @@ ENV_FILE = Path(__file__).resolve().parent / ".env"
 
 
 class Settings(BaseSettings):
-    app_name: str = "SANKET MVP"
+    app_name: str = "Goldline MVP"
     tomtom_api_key: SecretStr | None = None
     graphhopper_url: str = "http://localhost:8989"
     # Frontend dev server origins allowed to call the API (Vite default port).

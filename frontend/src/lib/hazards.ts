@@ -75,10 +75,10 @@ export const RAIN_REFRESH_MS = 5 * 60 * 1000
 export const RAIN_COLOURS: Record<RainLevel, string> = {
   low: '#8ec5ea',
   flood_risk: '#1d4ed8',
-  severe: '#0b1f5c',
+  severe: '#13203A',
   unknown: '#8a929e',
 }
 /** Text drawn on the dot: dark on light blue, white on the dark colours. */
-export const RAIN_TEXT: Record<RainLevel, string> = { low: '#0b1f5c', flood_risk: '#ffffff', severe: '#ffffff', unknown: '#ffffff' }
+export const RAIN_TEXT: Record<RainLevel, string> = { low: '#13203A', flood_risk: '#ffffff', severe: '#ffffff', unknown: '#ffffff' }
 
 export const TUNNEL_COLOUR = '#9a3412'

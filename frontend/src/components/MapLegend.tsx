@@ -22,7 +22,7 @@ function LayerSwitch({ label, on, onChange }: { label: string; on: boolean; onCh
   return (
     <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)}
       className="flex min-h-12 w-full items-center gap-2 rounded-md px-1 text-left text-sm font-semibold hover:bg-muted">
-      <span aria-hidden className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 transition-colors ${on ? 'border-[#0b5cad] bg-[#0b5cad]' : 'border-slate-500 bg-slate-200'}`}>
+      <span aria-hidden className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 transition-colors ${on ? 'border-[#1D3FAF] bg-[#1D3FAF]' : 'border-slate-500 bg-slate-200'}`}>
         <span className={`absolute top-0.5 size-4 rounded-full bg-white shadow transition-all ${on ? 'left-5' : 'left-0.5'}`} />
       </span>
       <span className="flex-1">{label}</span>

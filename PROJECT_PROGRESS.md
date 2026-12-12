@@ -129,7 +129,8 @@ S0 Foundation → S1 Data → S2 Dispatcher map → S3 Recommendation → S4 Han
 29. S8.1 merged (PR #14). S8.2 on feat/s8-message-log-screen (PR open, closes issue #15): message log screen with filters, bubble preview, working family link, demo recipient labelled. Each subtask now also gets a tracking issue closed by its PR (tidiness; no badge effect).
 30. S8.2 merged (PR #16). S9.1 on feat/s9-trust-metrics (PR open, closes #17): trust score from accepted holds settled at the door (Arrived = matched, new Turned away tap = not matched, re-routes at once) and the 2+ hospitals counter. With few settled claims the score is fragile: S9.2 must show counts beside it.
 31. S9.1 merged (PR #18). S9.2 on feat/s9-trust-ui (PR open, closes #19): /trust dashboard with counts always beside each score, unknown when unsettled, 2+ counter, live reload.
-32. Next: S10 polish (S10.1 viewport tests).
+32. S9.2 merged (PR #20). UI redesign on feat/s10-ui-design (PR open): product renamed Goldline (user choice: English name; internal ids keep sanket), navy/gold palette, Anek Latin+Devanagari, home hero with live counts, phone-friendly header, README + docs/DESIGN.md + screenshots. User asked to keep test time minimal: suites still pass (101 + 59).
+33. Next: S10 remaining polish per BUILD_SECTIONS.md.
 
 ## How to run (so far)
 Dispatcher map: start the backend (`cd backend; .venv\Scripts\python -m uvicorn app:app --port 8000`) and the frontend (`cd frontend; npm run dev`), then open /dispatcher.

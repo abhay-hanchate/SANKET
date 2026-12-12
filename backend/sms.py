@@ -1,4 +1,4 @@
-"""S8.1 message log (plan.md §5): every SMS SANKET would send is written to sms_log. No SMS provider.
+"""S8.1 message log (plan.md §5): every SMS Goldline would send is written to sms_log. No SMS provider.
 
 send_sms() is the single swap-in point: a provider (MSG91, Twilio) would be called here later.
 Family messages are written in the family's language and never mention a diagnosis or payment.
@@ -18,15 +18,15 @@ DEMO_RECIPIENT = "XXXXXXXXXX"
 TRIGGERS = ("destination_set", "hospital_changed", "arrived")
 
 TEXT = {
-    "en": {"destination_set": "SANKET: The ambulance is taking your family member to {hospital}. Live updates: {link}",
-           "hospital_changed": "SANKET: Change of hospital. The ambulance is now going to {hospital}. Live updates: {link}",
-           "arrived": "SANKET: The ambulance has reached {hospital}. Please go to the emergency department. {link}"},
-    "hi": {"destination_set": "SANKET: एम्बुलेंस आपके परिजन को {hospital} ले जा रही है। लाइव जानकारी: {link}",
-           "hospital_changed": "SANKET: अस्पताल बदला गया है। एम्बुलेंस अब {hospital} जा रही है। लाइव जानकारी: {link}",
-           "arrived": "SANKET: एम्बुलेंस {hospital} पहुँच गई है। कृपया इमरजेंसी विभाग में जाएँ। {link}"},
-    "mr": {"destination_set": "SANKET: रुग्णवाहिका तुमच्या कुटुंबातील व्यक्तीला {hospital} येथे नेत आहे. लाइव्ह माहिती: {link}",
-           "hospital_changed": "SANKET: रुग्णालय बदलले आहे. रुग्णवाहिका आता {hospital} येथे जात आहे. लाइव्ह माहिती: {link}",
-           "arrived": "SANKET: रुग्णवाहिका {hospital} येथे पोहोचली आहे. कृपया आपत्कालीन विभागात जा. {link}"},
+    "en": {"destination_set": "Goldline: The ambulance is taking your family member to {hospital}. Live updates: {link}",
+           "hospital_changed": "Goldline: Change of hospital. The ambulance is now going to {hospital}. Live updates: {link}",
+           "arrived": "Goldline: The ambulance has reached {hospital}. Please go to the emergency department. {link}"},
+    "hi": {"destination_set": "Goldline: एम्बुलेंस आपके परिजन को {hospital} ले जा रही है। लाइव जानकारी: {link}",
+           "hospital_changed": "Goldline: अस्पताल बदला गया है। एम्बुलेंस अब {hospital} जा रही है। लाइव जानकारी: {link}",
+           "arrived": "Goldline: एम्बुलेंस {hospital} पहुँच गई है। कृपया इमरजेंसी विभाग में जाएँ। {link}"},
+    "mr": {"destination_set": "Goldline: रुग्णवाहिका तुमच्या कुटुंबातील व्यक्तीला {hospital} येथे नेत आहे. लाइव्ह माहिती: {link}",
+           "hospital_changed": "Goldline: रुग्णालय बदलले आहे. रुग्णवाहिका आता {hospital} येथे जात आहे. लाइव्ह माहिती: {link}",
+           "arrived": "Goldline: रुग्णवाहिका {hospital} येथे पोहोचली आहे. कृपया आपत्कालीन विभागात जा. {link}"},
 }
 
 
