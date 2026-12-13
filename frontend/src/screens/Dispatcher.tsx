@@ -128,8 +128,11 @@ export default function Dispatcher() {
               visible={visible} onVisibleChange={setVisible} />
           </div>
         </div>
-        <aside className="border-t lg:w-80 lg:shrink-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
-          <CasesPanel cases={activeCases.data?.cases ?? null} failed={activeCases.failed} />
+        <aside className="border-t lg:relative lg:w-80 lg:shrink-0 lg:border-t-0 lg:border-l">
+          {/* absolute from 1024 px: a long case list scrolls here and never stretches the map */}
+          <div className="lg:absolute lg:inset-0 lg:overflow-y-auto">
+            <CasesPanel cases={activeCases.data?.cases ?? null} failed={activeCases.failed} />
+          </div>
         </aside>
       </div>
       <HospitalPanel id={selected?.kind === 'hospital' ? selected.id : null} onClose={() => setSelected(null)} />

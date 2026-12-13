@@ -217,9 +217,9 @@ export default function Driver() {
       <div className="flex flex-col gap-2 bg-black p-3 text-white sm:p-4">
         <p className="text-2xl font-bold leading-tight sm:text-4xl" aria-live="polite">{headline}</p>
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-lg font-semibold ${CHIP_STYLE[chip]}`}>
+          {view ? <span className={`inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-lg font-semibold ${CHIP_STYLE[chip]}`}>
             <ChipIcon aria-hidden className="size-6" />{t(`driver.chip.${chip}`)}
-          </span>
+          </span> : null}
           <span className="token text-base">{token}</span>
           <button type="button" aria-pressed={voiceOn} onClick={() => {
               const on = !voiceOn

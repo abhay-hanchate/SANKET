@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 import { AppShell } from '@/components/AppShell'
 import Home from '@/screens/Home'
 import Dispatcher from '@/screens/Dispatcher'
@@ -20,6 +20,8 @@ export default function App() {
         <Route path="driver" element={<Driver />} />
         <Route path="trust" element={<Trust />} />
         <Route path="messages" element={<MessageLog />} />
+        {/* a mistyped address lands on home, not on a blank page */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
       {/* Family link from the logged SMS (S7): the family sees no staff screens */}
       <Route element={<AppShell minimal />}>

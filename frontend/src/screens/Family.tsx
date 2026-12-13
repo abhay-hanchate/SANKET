@@ -59,7 +59,7 @@ function TokenEntry() {
 function SourceLink({ s }: { s: Sourced }) {
   const { t } = useTranslation()
   if (!s) return null
-  return s.url ? <a className="text-sm text-blue-800 underline" href={s.url} target="_blank" rel="noreferrer">{t('family.source', { source: s.source })}</a>
+  return s.url ? <a className="inline-flex min-h-12 items-center text-sm text-blue-800 underline" href={s.url} target="_blank" rel="noreferrer">{t('family.source', { source: s.source })}</a>
     : <span className="text-sm text-muted-foreground">{t('family.source', { source: s.source })}</span>
 }
 

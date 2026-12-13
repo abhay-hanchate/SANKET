@@ -175,7 +175,6 @@ def create_case(case: cases.NewCase, svc: cases.CaseService = Depends(get_case_s
     return svc.create(case)
 
 
-@lru_cache
 @app.post("/api/cases/{case_token}/destination")
 async def choose_destination(case_token: str, d: cases.Destination, svc: cases.CaseService = Depends(get_case_service)) -> dict:
     """Record the chosen hospital (recommended or override), log destination_chosen (S3.5),
