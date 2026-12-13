@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: goldline-api
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: deploy-render
+    healthCheckPath: /health
+    envVars:
+      - key: TOMTOM_API_KEY
+        sync: false
+      - key: PUBLIC_URL
+        sync: false

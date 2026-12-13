@@ -61,7 +61,7 @@ export function useLive(path: string | null, onMessage: (m: LiveMsg) => void): b
     let stopped = false
     const open = () => {
       const proto = location.protocol === 'https:' ? 'wss' : 'ws'
-      ws = new WebSocket(`${proto}://${location.host}${path}`)
+      ws = new WebSocket(`${import.meta.env.VITE_WS_ORIGIN || `${proto}://${location.host}`}${path}`)
       ws.onopen = () => setLive(true)
       ws.onmessage = (e) => { try { cb.current(JSON.parse(String(e.data))) } catch (err) { console.error(err) } }
       ws.onclose = () => { setLive(false); if (!stopped) timer = setTimeout(open, RECONNECT_MS) }

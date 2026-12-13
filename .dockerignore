@@ -1,0 +1,12 @@
+**
+!backend
+!data
+!deploy
+!routing/config.yml
+backend/.env
+backend/.venv
+backend/*.sqlite
+backend/tests
+**/__pycache__
+**/.pytest_cache
+data/raw
